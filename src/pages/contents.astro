@@ -725,39 +725,93 @@ import Layout from '../layouts/Layout.astro';
 
       <!-- ── LARGE FRAME SHAPES ── -->
       <div class="section-label" style="margin-top: 80px;" data-reveal>
-        <span class="section-label__text">Frame Shapes — Large containers</span>
+        <span class="section-label__text">Frame Shapes — Event cards</span>
         <div class="section-label__line"></div>
       </div>
       <div class="frames-grid" data-reveal data-delay="1">
 
-        <!-- Ticket frame large -->
+        <!-- Ticket frame -->
         <div class="frame frame-ticket-lg">
-          <span class="frame-label text-caption">Ticket Frame</span>
+          <div class="frame-inner">
+            <span class="frame-venue">Sala Principal</span>
+            <p class="frame-title">Mimus</p>
+            <p class="frame-sub">Jazz · Electrónica</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">21 MAY</span>
+            <span class="frame-time">23:59</span>
+          </div>
+          <span class="frame-tag">Ticket</span>
         </div>
 
         <!-- Arch frame -->
         <div class="frame frame-arch-lg">
-          <span class="frame-label text-caption">Arch Frame</span>
+          <div class="frame-inner">
+            <span class="frame-venue">Sala B</span>
+            <p class="frame-title">Tardet</p>
+            <p class="frame-sub">Pop · Dance</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">23 MAY</span>
+            <span class="frame-time">22:00</span>
+          </div>
+          <span class="frame-tag">Arch</span>
         </div>
 
         <!-- Corner arc frame -->
         <div class="frame frame-corner-arc-lg">
-          <span class="frame-label text-caption">Corner Arc Frame</span>
+          <div class="frame-inner">
+            <span class="frame-venue">Sala Principal</span>
+            <p class="frame-title">Closing<br/><em>Temporada</em></p>
+            <p class="frame-sub">All genres</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">31 MAY</span>
+            <span class="frame-time">00:00</span>
+          </div>
+          <span class="frame-tag">Corner Arc</span>
         </div>
 
         <!-- Double border frame -->
         <div class="frame frame-double-lg">
-          <span class="frame-label text-caption">Double Border Frame</span>
+          <div class="frame-inner">
+            <span class="frame-venue">Jardín</span>
+            <p class="frame-title">Jazz<br/>Night</p>
+            <p class="frame-sub">Entrada libre</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">15 JUN</span>
+            <span class="frame-time">21:00</span>
+          </div>
+          <span class="frame-tag">Double Border</span>
         </div>
 
         <!-- Cut corner frame -->
         <div class="frame frame-cut-lg">
-          <span class="frame-label text-caption">Cut Corner Frame</span>
+          <div class="frame-inner">
+            <span class="frame-venue">Sala Principal</span>
+            <p class="frame-title">Opening<br/>Night</p>
+            <p class="frame-sub">Rock · Indie</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">01 JUN</span>
+            <span class="frame-time">23:00</span>
+          </div>
+          <span class="frame-tag">Cut Corner</span>
         </div>
 
-        <!-- Stamp frame -->
+        <!-- Stamp frame (Belle Époque light) -->
         <div class="frame frame-stamp-lg">
-          <span class="frame-label text-caption">Stamp / Perforated Frame</span>
+          <div class="frame-inner frame-inner--light">
+            <span class="frame-venue frame-venue--light">Sala B</span>
+            <p class="frame-title frame-title--light">Nit de<br/><em>Flamenco</em></p>
+            <p class="frame-sub frame-sub--light">Tradicional</p>
+          </div>
+          <div class="frame-foot frame-foot--light">
+            <span class="frame-date">07 JUN</span>
+            <span class="frame-time">20:30</span>
+          </div>
+          <span class="frame-tag frame-tag--light">Perforated</span>
         </div>
 
       </div>
@@ -1764,38 +1818,114 @@ import Layout from '../layouts/Layout.astro';
   }
   .btn-pill-ghost:hover { border-color: var(--color-tungsten); color: var(--color-tungsten); }
 
-  /* ── Large frame shapes ── */
+  /* ── Large frame shapes — portrait event cards ── */
   .frames-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
     margin-top: 8px;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
+    .frames-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 640px) {
     .frames-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
   .frame {
-    height: 160px;
+    aspect-ratio: 2 / 3;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: space-between;
     position: relative;
+    padding: 20px 18px 16px;
+    overflow: hidden;
   }
 
-  .frame-label {
+  /* Inner content layout */
+  .frame-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .frame-venue {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: var(--color-smoke);
+    display: block;
+  }
+
+  .frame-title {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--color-ghost);
+    margin: 4px 0 0;
+  }
+
+  .frame-sub {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-shadow);
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  .frame-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 1px solid var(--color-shadow);
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+
+  .frame-date {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: var(--color-tungsten);
+  }
+
+  .frame-time {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    color: var(--color-smoke);
+  }
+
+  .frame-tag {
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    color: var(--color-shadow);
     position: absolute;
-    bottom: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    font-size: 0.55rem;
+    bottom: 10px;
+    right: 14px;
   }
 
+  /* Light variants */
+  .frame-inner--light .frame-venue,
+  .frame-venue--light  { color: #B0A898; }
+  .frame-inner--light .frame-title,
+  .frame-title--light  { color: #1A1714; font-family: "Cormorant Garamond", serif; font-weight: 300; font-style: italic; }
+  .frame-inner--light .frame-sub,
+  .frame-sub--light    { color: #D6C9B8; }
+  .frame-foot--light   { border-top-color: #D6C9B8; }
+  .frame-foot--light .frame-date { color: #8B1C3A; }
+  .frame-foot--light .frame-time { color: #B0A898; }
+  .frame-tag--light    { color: #B0A898; }
+
+  /* Frame shape styles */
   .frame-ticket-lg {
     background:
       radial-gradient(circle at 0    0,    #0F0F0F 14px, #6A665E 14px 17px, #1A1814 17px) 0    0    / 36px 36px no-repeat,
@@ -1825,27 +1955,20 @@ import Layout from '../layouts/Layout.astro';
     background: var(--color-stage);
     border: 1px solid var(--color-tungsten);
     outline: 1px solid var(--color-shadow);
-    outline-offset: 6px;
+    outline-offset: 5px;
   }
 
   .frame-cut-lg {
     background: var(--color-stage);
     border: 1px solid var(--color-shadow);
     clip-path: polygon(20px 0%, calc(100% - 20px) 0%, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0% calc(100% - 20px), 0% 20px);
+    padding: 28px 24px 22px;
   }
 
   .frame-stamp-lg {
-    background: transparent;
-    border: 2px dashed var(--color-shadow);
-    padding: 6px;
-  }
-  .frame-stamp-lg::after {
-    content: '';
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 1px solid var(--color-shadow);
-    opacity: 0.4;
+    background: #FAF8F2;
+    border: 2px dashed #B0A898;
+    padding: 18px 16px 14px;
   }
 
   /* ── Hero ── */
