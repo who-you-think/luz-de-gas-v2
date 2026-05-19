@@ -1,0 +1,147 @@
+---
+import { getDictionary, locales, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const path = Astro.url.pathname;
+
+const links = [
+  { href: `/${locale}/agenda/`,   label: t.nav.agenda   },
+  { href: `/${locale}/venues/`,   label: t.nav.venues   },
+  { href: `/${locale}/heritage/`, label: t.nav.heritage },
+];
+
+function isActive(href: string) {
+  return path.startsWith(href) && href !== `/${locale}/`;
+}
+---
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <!-- Background overlay (appears on scroll) -->
+    <div class="nav__bg" aria-hidden="true"></div>
+
+    <!-- Mobile hamburger -->
+    <button class="nav__hamburger" aria-label="Abrir menú" aria-expanded="false" id="hamburger">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <!-- Left: nav links -->
+    <nav class="nav__links" aria-label="Navegación principal">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={['nav__link', { 'is-active': isActive(link.href) }]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Center: Logo -->
+    <a href={`/${locale}/`} class="nav__logo" aria-label="Luz de Gas — Inicio">
+      <svg width="120" height="32" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- LUZ DE GAS wordmark — stylized text -->
+        <text
+          x="0" y="24"
+          font-family="'Playfair Display', Georgia, serif"
+          font-size="22"
+          font-weight="400"
+          letter-spacing="-0.5"
+          fill="#EDEAE2"
+        >Luz de Gas</text>
+      </svg>
+    </a>
+
+    <!-- Right: actions -->
+    <div class="nav__actions">
+      <!-- Locale switcher -->
+      <div class="nav__locale">
+        {locales.map((l, i) => (
+          <>
+            {i > 0 && <span class="sep">/</span>}
+            {l === locale
+              ? <span style="color: var(--color-mist)">{l.toUpperCase()}</span>
+              : <a href={path.replace(`/${locale}/`, `/${l}/`)}>{l.toUpperCase()}</a>
+            }
+          </>
+        ))}
+      </div>
+
+      <!-- Tickets CTA -->
+      <a href={`/${locale}/agenda/`} class="btn btn-primary">
+        <span class="c1" aria-hidden="true"></span>
+        <span class="c2" aria-hidden="true"></span>
+        <span class="c3" aria-hidden="true"></span>
+        <span class="c4" aria-hidden="true"></span>
+        {t.nav.tickets}
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="nav__mobile" id="mobile-menu" hidden>
+    <nav aria-label="Menú móvil">
+      {links.map((link) => (
+        <a href={link.href} class="nav__mobile-link">
+          {link.label}
+        </a>
+      ))}
+      <a href={`/${locale}/agenda/`} class="nav__mobile-link nav__mobile-link--cta">
+        {t.nav.tickets}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav__mobile {
+    background: var(--color-velvet);
+    border-bottom: 1px solid var(--color-shadow);
+    padding: 24px var(--side-pad) 32px;
+  }
+
+  .nav__mobile-link {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-mist);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-shadow);
+    transition: color 150ms var(--ease-hover);
+  }
+
+  .nav__mobile-link:hover {
+    color: var(--color-ghost);
+  }
+
+  .nav__mobile-link--cta {
+    color: var(--color-tungsten);
+    border-bottom: none;
+    margin-top: 16px;
+  }
+</style>
+
+<script>
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.hasAttribute('hidden');
+    if (open) {
+      menu?.removeAttribute('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+    } else {
+      menu?.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>

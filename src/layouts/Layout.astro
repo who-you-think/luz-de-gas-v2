@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Ribbon from '../components/Ribbon.astro';
+import Footer from '../components/Footer.astro';
+import { getDictionary, getLocaleFromPath, type Locale } from '../i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+  locale?: Locale;
+  ogImage?: string;
+}
+
+const {
+  title = 'Luz de Gas — Barcelona',
+  description = 'Sala de concerts, club i teatre al cor de Barcelona des de 1995. Música en viu, sessions de club i programació cultural.',
+  locale = getLocaleFromPath(Astro.url.pathname),
+  ogImage = '/og.jpg',
+} = Astro.props;
+
+const t = getDictionary(locale);
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://luzdegas.com');
+---
+
+<!doctype html>
+<html lang={locale} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- Favicons -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- OG -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="Luz de Gas" />
+    <meta property="og:locale" content={locale === 'ca' ? 'ca_ES' : locale === 'en' ? 'en_US' : 'es_ES'} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@luzdegas_bcn" />
+
+    <!-- Fonts: Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MusicVenue",
+        "name": "Luz de Gas",
+        "description": "Sala de concerts, club i teatre al cor de Barcelona des de 1995.",
+        "url": "https://luzdegas.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "C/ Muntaner 246",
+          "addressLocality": "Barcelona",
+          "postalCode": "08021",
+          "addressCountry": "ES"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 41.3925,
+          "longitude": 2.1484
+        },
+        "telephone": "+34 934 144 411",
+        "openingHours": "Th-Su 21:00-06:00",
+        "foundingDate": "1995",
+        "sameAs": [
+          "https://www.instagram.com/luzdegas_barcelona",
+          "https://www.facebook.com/luzdegas"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <Ribbon locale={locale} />
+    <Nav locale={locale} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+
+    <script>
+      import { initReveal, initNavScroll, initLenis } from '../lib/motion';
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.querySelector<HTMLElement>('.nav');
+        if (nav) initNavScroll(nav);
+        initReveal();
+        initLenis();
+      });
+    </script>
+  </body>
+</html>

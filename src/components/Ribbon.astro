@@ -1,0 +1,33 @@
+---
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const items = t.home.ribbon;
+
+// Duplicate for seamless loop
+const doubled = [...items, ...items];
+---
+
+<div class="ribbon" aria-label="Próximos eventos">
+  <div class="ribbon__track">
+    {doubled.map((item) => (
+      <div class="ribbon__content">
+        <a href={item.href} class="ribbon__item">
+          <!-- Diagonal arrow (SIC signature icon) -->
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M1.571 1.571L14.429 1.571M14.429 1.571L14.429 14.429M14.429 1.571L1.571 14.429"
+              stroke="currentColor" stroke-width="1.8" />
+          </svg>
+          <span>
+            <strong>{item.label}</strong>&nbsp;&mdash;&nbsp;{item.text}
+          </span>
+        </a>
+      </div>
+    ))}
+  </div>
+</div>

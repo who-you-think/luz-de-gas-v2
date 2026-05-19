@@ -1,0 +1,75 @@
+---
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const f = t.footer;
+---
+
+<footer class="footer">
+  <div class="layout-container">
+    <div class="footer__grid">
+      <!-- Col 1: Brand -->
+      <div>
+        <!-- Logo -->
+        <div style="margin-bottom: 20px;">
+          <svg width="100" height="28" viewBox="0 0 100 28" fill="none" aria-label="Luz de Gas">
+            <text x="0" y="22"
+              font-family="'Playfair Display', Georgia, serif"
+              font-size="19"
+              font-weight="400"
+              letter-spacing="-0.4"
+              fill="#EDEAE2">Luz de Gas</text>
+          </svg>
+        </div>
+        <p class="text-caption" style="color: var(--color-smoke); max-width: 200px; line-height: 1.6;">
+          {f.tagline}<br />
+          {f.venue}
+        </p>
+      </div>
+
+      <!-- Col 2: Programme -->
+      <div>
+        <p class="footer__col-title">{f.cols.program}</p>
+        <a href={`/${locale}/agenda/`} class="footer__link">{f.links.agenda}</a>
+        <a href={`/${locale}/agenda/`} class="footer__link">{f.links.calendar}</a>
+      </div>
+
+      <!-- Col 3: The Space -->
+      <div>
+        <p class="footer__col-title">{f.cols.venue}</p>
+        <a href={`/${locale}/venues/luz-de-gas/`} class="footer__link">Sala Principal</a>
+        <a href={`/${locale}/venues/sala-b/`} class="footer__link">Sala B</a>
+        <a href={`/${locale}/venues/el-club/`} class="footer__link">El Club</a>
+        <a href={`/${locale}/heritage/`} class="footer__link" style="margin-top: 8px;">{f.links.heritage}</a>
+      </div>
+
+      <!-- Col 4: Info + Social -->
+      <div>
+        <p class="footer__col-title">{f.cols.info}</p>
+        <a href={`/${locale}/contact/`} class="footer__link">{f.links.contact}</a>
+        <a href={`/${locale}/press/`} class="footer__link">{f.links.press}</a>
+        <a href={`/${locale}/access/`} class="footer__link">{f.links.access}</a>
+
+        <p class="footer__col-title" style="margin-top: 28px;">{f.cols.social}</p>
+        <a href="https://instagram.com/luzdegas_barcelona" class="footer__link" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://facebook.com/luzdegas" class="footer__link" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://spotify.com" class="footer__link" target="_blank" rel="noopener">Spotify</a>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer__bottom">
+      <p class="footer__copy">{f.copy}</p>
+      <p class="footer__copy">
+        <a href={`/${locale}/privacy/`} style="color: var(--color-shadow); transition: color 150ms;">Privacidad</a>
+        &nbsp;&middot;&nbsp;
+        <a href={`/${locale}/cookies/`} style="color: var(--color-shadow); transition: color 150ms;">Cookies</a>
+      </p>
+    </div>
+  </div>
+</footer>

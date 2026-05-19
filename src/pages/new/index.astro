@@ -1,0 +1,956 @@
+---
+import BelleEpoqueLayout from '../../layouts/BelleEpoqueLayout.astro';
+
+const events = [
+  {
+    slug: '2026-05-21-mimus',
+    date: '21 MAY', day: 'JUE',
+    title: 'MIMUS',
+    venue: 'Sala Principal',
+    time: '23:59 — 05:00', age: '+21', badge: 'Club',
+    img: '/referencia/mock-event-1.webp',
+    shaderMode: 'waves',
+    shaderChars: ' ·░▒▓█▀',
+    shaderScale: 0.12,
+    shaderSpeed: 0.013,
+  },
+  {
+    slug: '2026-05-22-olimpo',
+    date: '22 MAY', day: 'VIE',
+    title: 'OLIMPO',
+    venue: 'Sala Principal',
+    time: '00:00 — 06:00', age: '+25', badge: 'Techno',
+    img: '/referencia/mock-event-2.webp',
+    shaderMode: 'waves',
+    shaderChars: ' ·:░▒▓',
+    shaderScale: 0.10,
+    shaderSpeed: 0.017,
+  },
+  {
+    slug: '2026-05-23-nacar',
+    date: '23 MAY', day: 'SÁB',
+    title: 'NÁCAR',
+    venue: 'Sala Principal',
+    time: '00:30 — 06:00', age: '+18', badge: 'Live',
+    img: '/referencia/mock-event-3.webp',
+    shaderMode: 'waves',
+    shaderChars: ' ·░▒▓▀▄',
+    shaderScale: 0.09,
+    shaderSpeed: 0.010,
+  },
+  {
+    slug: '2026-05-23-tardet',
+    date: '23 MAY', day: 'SÁB',
+    title: 'TARDET',
+    venue: 'Sala B',
+    time: '18:00 — 23:30', age: '+18', badge: 'Pop',
+    img: '/referencia/mock-event-4.webp',
+    shaderMode: 'waves',
+    shaderChars: '  · ░▒▓',
+    shaderScale: 0.11,
+    shaderSpeed: 0.012,
+  },
+];
+
+const venues = [
+  {
+    name: 'Sala Principal',
+    slug: 'luz-de-gas',
+    cap: '850 personas',
+    desc: 'La sala principal. L-Acoustics KARA II, GrandMA3. Teatro con butacas y zona de pie.',
+    ascii: `
+  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·
+  ┌──────────────────────────────────┐
+  │  ┌────────────────────────────┐  │
+  │  │  ▌▌▌  E S C E N A  ▐▐▐   │  │
+  │  │  ▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▐▐▐   │  │
+  │  └────────────────────────────┘  │
+  │                                  │
+  │  ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░  │
+  │  ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░  │
+  │  ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░  │
+  │  ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░  │
+  │  ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ ░  │
+  └──────────────────────────────────┘
+  · · · ·  850 BUTACAS  · · · · · ·`,
+  },
+  {
+    name: 'Sala B',
+    slug: 'sala-b',
+    cap: '300 personas',
+    desc: 'Sala anexa. Funktion-One. Escenario modular.',
+    ascii: `
+  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·
+  ┌──────────────────────────────────┐
+  │  ┌──────────────────────────┐   │
+  │  │  ▌▌▌  S A L A  B  ▐▐▐  │   │
+  │  └──────────────────────────┘   │
+  │                                  │
+  │  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  │
+  │  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  │
+  │  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  │
+  └──────────────────────────────────┘
+  ·  ·  ·  ·  300 CAP  ·  ·  ·  ·  ·`,
+  },
+  {
+    name: 'El Club',
+    slug: 'el-club',
+    cap: '80 personas',
+    desc: 'Bar de cócteles. Segunda planta. El espacio más íntimo.',
+    ascii: `
+  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·
+  ┌──────────────────────────────────┐
+  │                                  │
+  │   ┌────────────────────────┐    │
+  │   │   ·  E L  C L U B  ·  │    │
+  │   │   ·  ·  ·  ·  ·  ·   │    │
+  │   │   ·  ─────────────  · │    │
+  │   │   ·  ─────────────  · │    │
+  │   └────────────────────────┘    │
+  │                                  │
+  └──────────────────────────────────┘
+  ·  ·  ·  ·  80 CAP  ·  ·  ·  ·  ·`,
+  },
+];
+
+const heroCrowd = `
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⡤⣲⢸⢸⢘⢔⠤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⡴⣶⢶⣾⣶⣶⣦⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡼⡽⡽⡮⡳⡱⡱⡡⡳⡘⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣻⣯⡿⣯⣿⢷⣿⢾⣯⣿⢿⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡺⣽⣪⡳⡹⡸⡘⡸⡐⠕⡰⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠎⠠⡢⢵⣿⢿⡿⣟⣿⡿⣯⣿⣻⣯⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠜⡮⡳⡕⡝⡜⢔⠨⢐⠠⠡⠸⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢘⣀⡱⡹⡽⣞⡿⣽⡻⣗⣿⢿⣽⣟⣿⡯⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢘⢸⠨⡎⡇⢇⠅⠊⠀⠠⠁⣸⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢘⢗⠭⠮⠪⡪⡪⣗⢟⣭⢝⣿⣺⡽⣾⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠄⣄⠀⠀⣀⠀⣀⢀⣠⢤⡠⣄⢄⠠⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⡮⣊⢪⢈⠂⠅⠀⠄⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠂⢪⠈⢀⡐⡕⡝⡮⡳⣝⢵⣳⡳⣯⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⡒⣓⡉⡩⡄⡂⢄⢉⡁⠄⠈⢀⠙⢯⡯⣫⢎⡮⢝⡢⣕⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣧⢗⡆⡕⡀⠀⠀⠀⠀⢅⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢩⡋⡄⡣⢕⢝⡵⡝⡮⣞⣝⢮⡺⢺⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣎⣜⢮⣖⢽⣕⢯⡺⣸⡪⠲⡁⡈⠠⠀⢼⢞⣷⡫⣪⠃⠀⠀⠑⡯⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⡯⣇⣎⠦⠥⠐⡂⠒⠘⡂⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠨⢭⢪⡪⡎⡧⣓⡽⣝⢵⢝⣕⢯⠘⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣷⡫⣟⣮⢷⢽⣳⢵⡑⡜⡩⣊⢊⠔⢠⣻⣟⣵⢣⡇⡣⡢⡄⢠⣳⢡⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠴⠱⢕⠖⠃⠓⠈⠉⠁⡀⠀⠉⠒⠤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠧⠽⠮⠟⢏⢯⣪⢮⡣⣗⠯⢧⢜⠤⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢳⣫⣟⣮⣫⢝⡮⣣⡫⢜⢔⢥⢣⡀⣞⣞⢮⡪⣏⢎⠈⠉⢘⠀⡉⣞⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠔⠊⠄⠢⠁⠂⠀⠀⠀⠂⠁⡀⠠⢀⠠⠀⠀⠀⠉⠒⠤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠤⠊⠁⠁⡂⡃⡇⢭⢹⢨⢪⠠⣉⠑⠢⢄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠠⡐⡆⣯⣫⣣⢯⢯⣖⢦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣺⣗⣟⣞⡾⡽⡝⡮⡪⡣⣓⢗⢑⢄⡷⡯⣳⣹⡺⡢⡄⠀⢑⣉⣨⢳⢸⠀⠀⠀⠀⠀⠀⠀⠀⡰⢡⡐⢄⢄⠠⠀⠀⠀⠀⠀⠄⠂⢀⠠⠐⠀⠀⠀⠀⠀⠀⠀⢀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠔⠊⠀⢀⠠⡰⣐⢅⢇⢕⢕⢕⢕⢕⢅⢆⠊⢀⢀⠈⠑⠢⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡰⢊⢜⢮⢞⣞⢾⣺⡽⣯⢾⣻⣺⢥⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢾⢵⣻⣺⢽⣝⢞⡮⡯⣪⢇⠇⡼⣝⣞⢇⢷⡩⡪⡢⡀⠌⠂⡺⠐⡌⠀⠀⠀⠀⠀⠀⠀⢠⠡⣲⠸⢔⠠⡁⠌⡀⢀⠂⠀⠀⠀⠀⢀⠀⢀⠀⠀⠀⠀⠀⠀⡂⠐⠈⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠊⠁⠀⢠⢐⢬⢪⢪⡪⣲⢱⡱⡱⡱⡱⢱⢱⢱⢱⢅⢇⢆⡣⡒⡄⠄⠙⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢐⠨⡪⡳⣫⢯⣳⢿⢽⡯⡯⣿⣺⣳⢯⢆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⢽⣳⢯⢷⢝⡝⢎⠫⠪⠚⣠⢟⡮⣺⢞⢕⢝⢼⠈⣺⣺⡲⡹⡀⡅⠀⠀⠀⠀⠀⠀⠀⡌⢰⡣⡣⡣⠡⢂⠨⢐⢠⠑⠀⠀⠠⠐⢀⠊⢀⠐⡨⠀⠀⠀⠀⠠⡂⡄⠘⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠃⠠⡂⡎⣎⢎⢮⢳⡱⡝⣜⢵⡱⡕⡕⡮⡳⣱⢣⡳⡕⢇⢇⢇⠪⡪⢊⠆⢰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠇⠥⠑⠫⡑⡝⡽⣝⢾⣝⣗⢯⢿⢽⣳⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡸⣹⢞⣽⠣⡣⡣⠁⠄⠠⢠⢯⢟⣞⢵⢫⠣⠡⠀⠀⡟⠶⢵⣑⣕⢡⠀⠀⠀⠀⠀⠀⢀⠃⡧⡫⡇⡇⠕⠀⠀⢅⢇⠅⡁⠀⡀⠂⠰⢁⢐⢠⢑⢄⠅⠀⠀⠡⡺⡐⠀⠱⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡎⠀⡎⢵⣍⢎⡯⣞⢵⢕⡝⡼⡸⡸⡜⡎⡞⣜⢎⢧⡓⡕⡝⡬⢢⠡⡩⢰⡣⠀⠇⠀⠀⠀⠀⡀⣀⢀⡀⠀⠀⠀⠀⠀⠀⠡⡂⢗⡝⡮⣳⣳⡫⡳⢽⣝⣞⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡴⣱⡳⣝⡊⢌⠎⠄⠂⠀⡇⡞⡨⢊⢆⠣⡁⠑⠀⠠⠀⠘⢄⠀⠀⠈⠣⡄⠀⠀⠀⠀⠀⠸⠀⠳⡹⠸⡈⠑⢁⢠⢇⢅⢆⠪⠠⠐⡈⡜⢀⠂⢅⠣⢂⢂⠨⠀⠨⡯⣒⠌⠀⡱⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡸⠀⡨⡪⡪⣪⢗⣟⢮⣳⢳⡹⡪⡪⡎⢎⢎⠮⡒⡍⣇⢗⢜⡪⣪⠣⡃⡗⣽⠨⠀⣡⠴⣲⣻⣽⣿⣻⣿⣻⣿⣶⣦⣄⡀⠀⢳⠪⠊⠪⡪⡳⡝⡮⣣⡳⡧⣟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⢤⢒⢝⢴⢽⢭⣻⡪⡦⣇⠥⢄⡂⢸⠞⢌⠢⠡⡑⣅⠀⠀⠀⠀⠀⠀⠇⠨⢀⠀⠀⣈⡤⣒⣲⢹⡙⣍⡓⡓⠢⡥⣢⠀⠡⣸⢣⡫⡢⡡⢀⠂⢰⠁⢐⠈⠄⢕⠌⢢⠁⡁⠠⡏⣎⡮⠞⠙⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠇⢠⡘⢜⢮⢞⣽⢮⣳⢳⢝⢮⡪⢎⢎⢮⢣⢣⡳⣱⠳⡑⡕⡪⡊⡜⢠⢿⡝⢠⢞⡵⣟⣿⣿⣟⣿⣻⣿⣻⣿⣾⡿⣿⣿⣬⠐⡁⠀⡈⢎⡳⣹⡪⣳⢹⣪⡳⡕⡦⠠⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣖⢝⢜⢜⢎⣗⢵⢙⢕⢑⢝⢸⠸⡑⡁⠂⠉⠒⢥⡈⢂⢂⠈⢦⠁⠀⠀⠀⠀⠇⠀⢀⡴⣟⣷⢽⣺⣮⢷⣫⣗⡭⣎⢇⣕⢜⠝⢆⡧⢣⠣⡑⡈⠄⢂⢃⢐⠔⢀⠩⢂⢜⢐⠅⠠⠨⣟⢽⣘⠠⠀⢣⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡜⠀⡆⡻⣬⡱⡽⡜⣯⢾⢝⡽⡕⡕⡕⣝⢪⢪⢪⢪⠪⡪⢪⢪⢪⠐⢠⡾⣳⢁⡯⣯⣿⢿⣿⣻⣽⣿⣿⡿⣿⣿⣯⣿⣿⡿⣿⣧⠒⠐⠨⡘⠜⠢⡣⢳⢹⢲⢱⡝⡎⡆⡄⢈⠑⠂⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣴⡶⣟⣯⡿⣕⣖⡦⣄⡀⠀⠀⠀⣰⢹⣸⢪⡳⢝⣕⢗⢥⡳⡱⡱⡱⡱⡱⡐⡀⢀⠀⠄⠀⠈⠢⣀⠀⠀⠑⠢⠠⠠⠘⠀⠀⣞⡽⣟⣾⢿⣽⡾⣟⣿⢾⣻⣺⡵⣕⡥⣝⡌⣇⠨⢊⢔⠥⡑⡜⢀⡒⠈⠀⢂⠊⠆⡊⢄⠃⢸⢕⢧⠪⠀⡀⠀⢃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠃⠠⡣⡑⣎⢾⢽⣝⣯⡳⣝⢮⡣⡣⣓⢕⢕⢕⢔⢕⢕⢕⠕⡕⠄⠈⠈⣯⠗⢸⣺⣵⣿⢿⡿⣿⡿⣿⣻⣿⣿⣿⣽⣿⣟⣿⣿⣿⣇⠈⠈⠈⠀⠄⠀⠅⠱⢑⢱⢸⠸⡨⠢⡁⠠⠀⠀⠁⠀⢀⣀⣀⣀⣀⣀⣀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⣴⣿⣿⣿⣻⣿⢯⣿⢯⣗⣟⡮⡺⣆⠀⢠⢇⣯⡺⡸⡌⣇⢗⢝⢕⢜⢜⢜⢜⢜⠐⠕⡐⡡⠊⢐⢀⠀⢀⠈⠒⢄⠀⠀⠀⠀⠀⠀⣸⣗⡿⣯⡿⣽⣾⣻⡿⣽⣟⣯⢿⢽⣺⢜⢆⢷⡸⡄⡃⡇⣃⠎⡰⠕⠠⢈⠐⢀⢊⠂⢌⠎⠀⡸⣍⢗⡝⣅⠄⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡜⢀⠕⡜⡌⡆⡏⡧⣗⡿⡺⣝⢗⡧⡣⡣⡣⡇⣇⢇⢇⢇⠕⢅⠇⡅⠄⢀⣯⠇⣼⣹⡷⣿⢿⣟⣿⣿⣿⡿⣟⣿⣿⣯⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀⠀⠀⠀⠀⠂⠁⠂⢁⠎⡌⠆⣁⣨⡴⣾⢿⣻⣵⣿⣻⣯⣿⣯⣿⢶⣦⣄⡀
+⠀⠀⠀⠀⠀⠀⢀⣾⣿⣿⣷⣿⣿⣾⣿⢿⣽⣻⢮⡯⣗⠜⡆⢸⢸⡳⣝⢜⡜⡎⡗⣇⢧⢱⡸⣸⢸⢘⢜⢐⠌⢔⢈⠂⡤⠪⢐⠠⠀⠀⢣⠀⠀⠄⢀⣠⡷⡯⣟⢗⠿⣗⠿⠽⣿⡽⣯⡿⣯⡷⣯⢯⡳⣝⠆⡇⠐⠑⡂⡎⠎⢈⠐⠀⠀⠂⢂⢎⢂⠎⠄⡪⡊⢮⢪⢂⢇⠁⡸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⠁⡡⢕⣎⣎⣪⣚⢮⢷⣗⢝⢎⢗⢽⢮⡳⡝⡝⡸⡸⡸⡔⡇⡣⡊⡔⡈⠠⡷⡁⡷⣽⣻⣿⢿⣻⣽⣿⣾⣿⣿⣿⣿⣿⣿⣽⣿⣽⣾⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⡂⠜⣨⣾⢯⣿⢿⣻⡿⣿⣟⣿⣯⣷⣿⣿⣿⣿⢿⣷
+⠀⠀⠀⠀⠀⠀⣼⣿⣻⣿⣽⣿⣾⢿⣾⡿⣯⢿⡯⣾⡺⡨⡇⡜⣜⢝⢞⢸⠰⣱⠹⡜⡪⡣⡫⡪⡎⣎⢧⢱⢱⢕⢡⡊⡢⢑⠀⠂⢀⠀⠈⣆⣤⣾⣿⣽⣿⣿⡿⣟⣿⢾⣻⣏⢆⢛⠿⣻⣽⣽⢽⣳⢯⢮⢃⠇⠈⡐⡑⠁⠈⢀⠀⠄⠀⠐⢁⠎⡂⢞⠀⢸⢱⢑⢅⠕⠄⢀⠇⠀⠀⠀⠀⠀⢀⣀⠤⢠⠤⡠⣀⠀⠀⠀⠀⠀⠀⢸⠀⠈⢑⢵⣳⡳⣽⢱⠇⣗⠕⠝⠜⡜⡐⡅⡣⢱⠱⢙⠜⡕⡎⣜⢴⠕⠠⠂⣟⣵⠘⣗⢿⣽⡿⣿⣟⣷⣿⣿⣻⣯⣷⣿⣿⣿⣻⣿⣿⣿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠁⠀⣼⣟⣾⢿⣟⣿⢿⣿⢿⣻⣿⣟⣿⣿⣯⣿⣽⣿⣿
+⠀⠀⠀⠀⠀⠀⢿⣾⣿⣿⣽⣷⣿⣟⣷⣿⣟⣿⣻⢳⡩⡞⠀⡇⣇⢏⢧⡃⢭⡒⡝⡜⡜⡜⢬⢣⢳⢸⢕⠇⢪⢣⡳⡌⡆⡂⡈⠀⢀⣠⣾⣿⣿⣿⣽⡿⣯⣿⣻⣿⣻⣟⣯⢿⣫⣳⣥⣭⡛⣾⣟⣞⣗⡝⡼⠀⠁⠄⠐⡈⠈⠄⠀⢀⠄⡨⢂⠅⢪⠘⠀⢨⢣⢣⢃⠕⠀⡜⠀⠀⠀⣠⢔⣍⢧⢧⡻⣼⣸⢸⢔⣍⠲⠤⣀⠀⠀⠜⠀⣊⠬⡰⣜⢝⠎⣿⠀⡞⡄⠨⠐⡨⡊⢦⠑⠠⠨⠀⡌⢘⠜⡇⠇⡊⠌⡄⣟⢮⣳⠘⡧⣻⢽⣿⡽⣿⣾⢿⣻⣿⣿⣿⣟⣿⣿⡿⣿⢿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⢿⢾⣯⡿⣟⣿⢿⣿⢿⡿⣷⣿⡿⣿⣽⣿⣿⣿⣻
+⠀⠀⠀⠀⠀⠀⢹⡿⣿⣽⣯⣿⣾⣿⣟⣾⣳⡽⡪⡫⡜⡅⠠⡃⡗⣝⢽⢰⢡⣚⠬⣃⣓⠭⡕⡣⡣⣣⢫⢎⣸⢪⢇⢇⢇⢕⠐⣰⣾⣿⣿⣽⣿⣾⡿⣿⣿⣯⣷⣿⣻⣽⡿⣿⣻⢿⣞⡷⡵⣐⢹⣾⡺⡸⠃⠀⢀⠀⠁⠀⡀⠐⠀⠡⠐⠀⢂⠐⠀⡁⠀⠈⡆⠑⠀⠀⠠⠁⠀⣴⢭⣬⣗⡷⡯⡯⡯⣞⣮⡳⣎⠮⣣⡍⢎⠣⡄⢑⠀⠀⠫⠱⠡⢑⠡⡗⠀⡑⠀⠀⠌⠀⠅⠁⠀⠈⠄⠊⡀⠂⠈⢀⠢⠨⡀⠀⡗⠝⠜⠀⣯⡺⣟⣷⣿⢿⣽⣿⣿⢿⣿⣾⣿⣿⣿⣿⣿⣿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣞⢼⡯⣷⡿⣿⣻⡿⣽⣿⡿⣿⡿⣿⣿⣟⣯⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⠐⣿⣿⣿⢿⣿⣻⣷⡿⣾⡳⡯⣺⢜⡞⠁⠀⡇⢎⢎⢞⢕⣕⠢⠩⣲⠰⡹⣘⠌⡮⣒⠽⣕⢧⣻⢜⢜⢔⢁⣼⣿⣿⣟⣿⣿⣻⣷⣿⣿⣿⣽⣷⢿⣿⣟⣿⣻⡽⣟⣷⣻⣽⡵⣧⣸⢺⡁⠀⠀⠂⠀⡁⠀⠄⠀⠐⢀⣀⡤⡤⡤⡤⡤⣄⣀⡁⠀⠀⠀⠂⠀⣸⣽⢿⡾⣾⢽⣽⢽⢽⣳⣗⡯⡯⡧⣗⢽⡢⣳⡘⣂⠀⠀⠀⠊⠈⠀⢘⠅⠀⠀⠀⠀⠀⠐⠀⢀⠀⠀⠂⠁⠀⢀⠀⠅⠌⠂⠀⠀⢁⠀⠀⢀⡷⣹⣽⢿⣾⣿⣿⣽⣾⣿⡿⣿⣿⣯⣿⣯⣷⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢐⡇⣯⢿⢽⣯⣟⣷⢿⣻⣷⡿⣿⣿⣿⣿⣯⣿⣿⡿⣿
+⠀⠀⠀⠀⠀⠀⢀⣿⣿⣻⣿⣟⣯⣷⢿⡳⢯⢯⢇⡗⠁⠀⠀⡇⢱⠱⡹⡸⡸⡨⢕⢒⠭⣑⢒⠭⡪⡢⢝⡜⡮⣺⠕⡕⢡⣾⣿⣯⣟⣿⣿⣿⡿⣿⣿⣿⢿⣽⣾⣿⣻⣽⣾⣟⣯⣿⡿⣽⢾⢽⣳⢮⢷⡹⡄⠀⠀⠀⠀⠀⣠⣴⣾⣿⡾⣯⣿⣟⣯⡷⣮⢮⣝⡳⡦⣄⠀⠀⣷⣿⣻⣟⣯⣿⣽⣟⣿⣺⣺⡽⣽⢽⠾⣜⠇⡗⡝⡔⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠀⠀⡼⡪⣹⣞⣿⡿⣯⣿⣿⡿⣷⣿⣿⢿⣿⡿⣟⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢳⡽⡽⣿⣺⣽⣻⢯⡿⣾⢿⣟⣿⣿⡾⣿⣿⡿⣿⣿
+⠀⠀⠀⠀⣀⣀⣾⡿⣟⣿⣽⡯⣟⡮⡳⢍⣮⠯⠚⠀⠀⠀⠀⠥⠘⡜⡔⡱⡡⡃⢇⢃⠧⣒⢅⢕⡱⠬⡣⢫⡫⣞⡦⡄⣿⡿⣿⢿⣿⣿⣿⣽⣿⣿⣯⣿⣿⡿⣿⣽⢿⣻⣷⡿⣯⣷⢿⣻⣽⢿⣽⣟⣯⡧⢳⠀⠀⠀⢀⣾⡽⣿⣟⣿⣟⣿⡿⣟⣿⣿⢿⣿⣿⣟⣿⣮⡳⣬⣿⣽⡿⣾⣻⡾⣞⣯⡯⣯⢷⢯⡳⣣⢣⢃⠪⡀⡍⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⡫⣪⣿⢾⣯⣿⣿⣻⣷⣿⡿⣿⣿⣿⠿⠿⠿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣫⣯⣗⡷⡯⡾⡽⣯⣿⢿⣟⣿⣾⣿⢿⣿⣿⣿⣿
+⢀⣀⣠⡴⣿⢽⡷⣿⣻⢿⢾⣽⣳⡫⣣⠏⠀⠀⠀⠀⠀⠀⠀⠸⠠⡑⢕⠅⡕⡘⡌⢆⢍⢎⠎⡆⠣⡱⡘⢔⢝⢮⣇⢃⢺⣿⣿⣿⢿⣷⣿⣿⣿⣿⣿⣿⣿⣻⣿⣽⣿⣿⡷⣿⣯⣷⣟⡿⣞⡯⣷⡻⣾⢽⣺⠀⠀⣰⣿⣯⣿⣿⣻⣽⣯⣿⣿⣿⣟⣿⣿⣯⣿⣿⣯⣿⣿⣺⣻⣽⢿⣟⣿⣽⢿⢵⣻⣽⣫⡳⢍⢎⠪⡨⡊⡂⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠴⡋⢿⣕⣭⡿⣾⢿⣻⣽⣟⣿⣟⣿⣿⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡯⣳⣟⣞⢮⢏⡯⣟⣿⢾⣿⣻⣯⣿⣽⣿⣿⣿⣽⣿
+⣯⣷⢿⣽⣟⣿⣻⣾⢾⡽⣽⣺⡪⡫⡪⣄⠀⠀⠀⠀⠀⠀⠀⠈⡆⡂⡑⢕⠌⡆⠕⢄⠪⢠⠑⠢⢁⠀⠘⡔⢕⣓⣗⠔⠀⣿⣿⣽⣿⣿⣿⢿⣽⣿⣾⣷⣿⣿⣿⣷⢿⣷⡿⣿⣽⣻⣞⣿⣻⢽⣳⡿⣯⢇⡏⠀⢐⣯⣷⣿⢾⣯⣿⣟⣿⣻⣽⣾⢿⣽⣾⡿⣿⣽⣿⣿⣽⣿⡮⣿⢵⢯⡷⣿⣻⡽⣳⡳⣳⢝⣞⢼⡌⣔⢼⣢⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⠴⣚⢯⡦⣏⡿⣞⣞⡷⣟⡿⣿⣻⣿⢿⣻⣿⣿⣿⢿⡾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⢻⢮⢯⢯⣗⡽⡽⣾⣻⣽⢿⣽⡿⣿⣿⣿⣾⣿⣿
+⡷⣯⣟⣵⣿⣞⣟⡾⣯⣟⣶⣵⣽⡳⣥⡞⠀⠀⠀⠀⠀⠀⠀⠀⡇⠐⠠⠈⢂⠠⠉⢆⠪⠰⡑⠄⠠⠈⠐⠨⡒⣎⢾⢈⠀⣿⣯⣿⣿⣿⣾⣿⣿⣿⢿⣟⣯⣿⣷⣿⣿⣟⣿⣯⣷⣿⣳⣟⣯⡿⣫⢟⣚⢾⠀⠀⣸⣿⣽⣿⢿⣿⣻⣽⣿⡿⣟⣿⣿⣟⣯⣿⣿⣟⣯⣿⣿⢿⣿⣚⣯⢯⡯⡿⣵⡻⡜⡜⡕⡯⣺⢵⢯⢸⡣⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡤⣖⣏⢥⣖⡿⣽⣻⣿⡽⣷⣻⣻⣻⣷⣻⣽⣻⢿⣿⡿⣯⣿⣾⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⡯⡿⣝⢞⡽⡽⣯⡷⣟⣯⣿⣿⢿⣯⣿⣯⣿⣿
+⣟⣮⢾⡷⣷⣻⣯⣟⣷⣟⡷⣗⣟⢾⣲⢍⡱⢤⡀⠀⠀⠀⠀⢠⠃⠈⠌⠌⡀⠂⢉⠢⠨⣀⠐⠁⠂⠀⠂⠈⢕⠜⣺⠠⠀⢻⣽⣿⢿⡿⣿⣽⣿⣿⣿⣿⣿⣿⣿⣿⣷⣿⣿⣽⣯⣿⣷⢿⣯⢯⢟⢯⣊⡇⠀⠀⢸⡾⣷⣿⣻⣿⣻⣯⣷⣿⣿⣻⣷⣿⢿⣯⣷⣿⡿⣿⡿⣿⣿⣯⣻⣽⡽⡯⡷⣝⣞⣜⢜⢜⢮⢯⢯⡇⡲⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢺⣕⣳⣳⣟⣟⣿⣽⣻⣷⡿⣿⣫⣟⣯⣳⡯⣿⡿⣾⣿⣾⣻⡿⣟⣷⣿⣳⢤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣪⣯⣟⣿⠽⢿⡿⢏⢚⢿⡿⣿⢿⣯⣷⣿
+⣗⣟⣯⣟⡷⣿⣳⣽⣾⡷⣟⣷⣫⢟⡮⡯⡯⡢⡌⠲⣀⠀⠀⢨⠀⠂⠁⠂⠄⡀⠂⠀⡡⠐⠡⡑⠄⠀⠀⠀⠁⠊⠼⡀⠄⠀⠙⣿⣿⣿⡿⣿⣷⣿⣷⣿⣯⣿⣿⣿⣽⣿⣯⣿⣿⣻⣽⡿⣽⣯⣟⡟⣔⡳⣤⣄⣘⣿⢿⣽⢿⣾⣻⣾⣷⣿⣟⡿⣯⣿⡿⣟⣿⣯⣿⡿⣿⣿⢿⣯⣿⣾⣻⣽⢽⣞⡮⣞⢮⡳⣳⣝⢵⢩⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⢋⢦⣟⡽⡾⣽⣻⣾⣻⡷⣿⣻⢿⣻⣾⢷⣻⣯⢿⣟⣿⣿⣿⣽⣿⣟⣯⣿⣿⡽⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠁⠁⠀⠀⠀⠡⡑⢔⢅⣫⣿⢿⡿⣟⣯
+⣺⣵⢿⣳⡿⡽⣾⢷⣟⣿⢽⣷⢻⣳⣝⣵⣫⢯⣺⡑⡎⢦⠀⠀⠀⠀⠀⠀⠀⠀⠅⠂⠀⠐⡀⠀⠄⠂⠀⠀⠀⠀⠀⠱⠀⠀⣀⣽⡷⣿⣿⣻⣿⣻⣽⣿⣻⣿⣻⣽⣿⣟⣯⣷⣿⣟⣽⣿⣯⣷⣻⣾⣿⢽⣞⣦⡊⢿⡯⣿⣽⣾⣯⣷⡿⣷⣻⣿⣟⣯⣿⢿⣿⣿⣽⣿⢿⣻⣿⣿⣾⣷⣻⡽⣷⢯⣯⣳⣳⣫⢞⢮⢣⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⢞⣡⢞⣗⣿⡻⣿⣽⣻⣽⣷⢿⣟⣿⡿⣿⣿⣿⣻⣟⣿⣯⡿⣿⣻⣽⣿⣻⣿⣻⣿⣽⡽⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢧⢢⣿⣽⣾⣿⣿⣿⣿
+⣷⣻⣽⣳⣯⢿⣯⣿⣯⣿⡽⣗⣿⣳⣟⡾⣞⡯⣗⢇⢎⢜⠆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠐⠀⠀⠀⠀⠀⠀⢠⣼⣟⣷⣿⣿⣿⣿⣿⣿⣿⡿⣿⣟⣿⣿⣿⣿⣿⣟⣿⣯⣿⣿⣷⣿⣿⣟⣷⣟⢷⣳⣟⡌⢿⣷⣻⣾⢷⡿⣻⣟⣟⣿⣟⣿⣻⣿⣿⣷⣟⣿⣿⣿⣿⢿⡾⣟⣮⢿⢽⣻⢮⠎⠚⠺⠝⠎⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡼⢑⡼⣞⡿⣽⢷⣿⢿⣾⣳⡿⣾⢿⣻⣟⣿⣿⣻⣾⣿⣿⣟⣿⣿⢿⣻⣿⣿⣯⣿⡿⣟⣯⣿⡽⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⢞⣟⡾⡯⣟⣾⣿⣽⣿
+⣗⡿⣵⢟⣾⣻⢮⣿⣗⣯⢿⣟⣿⣽⢯⡿⣝⢯⡫⣏⢎⠰⠅⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣿⣿⡿⣿⣿⣻⣾⣷⣿⣾⣿⣿⣿⣿⣿⣿⣿⣾⣿⡿⣿⣻⣿⢷⡯⣷⣯⣿⣿⣽⢿⣻⣞⢷⡩⣿⢾⣿⣻⣿⢽⣾⣻⣾⡿⣯⣿⣿⣻⣿⣿⢿⣾⣷⣿⡿⡿⣿⡿⡽⡯⣻⢺⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠟⣰⡯⡿⣽⣟⣯⣟⣿⡿⣯⣷⣿⣿⣿⣿⢿⣿⣟⣿⣟⣿⡿⣿⣟⣿⣿⡿⣿⣿⣿⣽⣿⡿⣿⢷⣟⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⢞⡵⣟⣽⡽⣫⣿⣳⣿⢷⣿`;
+---
+
+<BelleEpoqueLayout
+  title="Luz de Gas — Belle Époque"
+  description="La escena es aquí. Sala de concerts, club i teatre — Barcelona, desde 1995."
+>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO — full viewport, ASCII crowd background, huge centered title
+       ═══════════════════════════════════════════════════════ -->
+  <section class="be-hero" id="top">
+
+    <!-- ASCII crowd — fills hero from bottom, bordeaux etching -->
+    <div class="be-hero__crowd-wrap" aria-hidden="true">
+      <pre class="be-hero__crowd">{heroCrowd}</pre>
+    </div>
+
+    <!-- Very subtle animated noise texture over crowd -->
+    <div
+      class="be-hero__shader"
+      id="hero-shader"
+      aria-hidden="true"
+      data-shader-mode="noise"
+      data-shader-chars="    · . ,"
+      data-shader-scale="0.07"
+      data-shader-speed="0.004"
+      style="color: var(--color-or);"
+    ></div>
+
+    <!-- Centered editorial content -->
+    <div class="be-hero__center">
+      <p class="be-caption be-hero__eyebrow" data-reveal>
+        BARCELONA &nbsp;&middot;&nbsp; V &middot; XIX &middot; MMXXVI
+      </p>
+
+      <h1 class="be-hero__display" data-reveal data-delay="1">
+        Luz de Gas
+      </h1>
+
+      <div class="be-hero__rule" data-reveal data-delay="2">
+        <span class="be-hero__rule-line"></span>
+        <span class="be-hero__rule-gem">◆</span>
+        <span class="be-hero__rule-line"></span>
+      </div>
+
+      <p class="be-caption be-hero__sub" data-reveal data-delay="3">
+        SALA DE CONCIERTOS &nbsp;&middot;&nbsp; CLUB &nbsp;&middot;&nbsp; TEATRO
+      </p>
+
+      <div class="be-hero__ctas" data-reveal data-delay="4">
+        <a href="/es/agenda/" class="be-btn be-btn-bordeaux">
+          <span class="c1"></span><span class="c2"></span>
+          <span class="c3"></span><span class="c4"></span>
+          Ver Agenda
+        </a>
+        <a href="/es/venues/" class="be-btn be-btn-ghost">
+          <span class="c1"></span><span class="c2"></span>
+          <span class="c3"></span><span class="c4"></span>
+          Nuestros Locales
+        </a>
+      </div>
+
+      <a href="#eventos" class="be-hero__scroll" aria-label="Scroll hacia abajo" data-reveal data-delay="5">
+        <svg width="14" height="22" viewBox="0 0 14 22" fill="none" aria-hidden="true">
+          <path d="M7 1v20M1 15l6 6 6-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UPCOMING EVENTS — dark charbon, ASCII shader card images
+       ═══════════════════════════════════════════════════════ -->
+  <section class="be-section be-pattern-dark-grain" id="eventos">
+    <div class="be-container">
+      <div class="be-section-label" data-reveal style="color: var(--color-or);">
+        <span class="be-section-label__text" style="color: var(--color-or);">Próximas Fechas</span>
+        <div class="be-section-label__line"></div>
+        <a href="/es/agenda/" class="be-caption" style="color: var(--color-or); opacity: 0.6; white-space: nowrap;">
+          Ver todo
+          <svg width="9" height="9" viewBox="0 0 16 16" fill="none" style="display:inline;vertical-align:middle;margin-left:4px;">
+            <path d="M1.571 1.571L14.429 1.571M14.429 1.571L14.429 14.429M14.429 1.571L1.571 14.429" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="be-events-grid">
+        {events.map((event, i) => (
+          <article class="be-card-event" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+            {/* Base photo — sepia + dim, warms on hover */}
+            <img
+              src={event.img}
+              alt=""
+              class="be-card-event__img"
+              draggable="false"
+              loading="lazy"
+            />
+
+            {/* ASCII wave texture blended over photo */}
+            <div
+              class="be-card-event__shader"
+              aria-hidden="true"
+              data-shader-mode={event.shaderMode}
+              data-shader-chars={event.shaderChars}
+              data-shader-scale={String(event.shaderScale)}
+              data-shader-speed={String(event.shaderSpeed)}
+              style="color: var(--color-or-glow); opacity: 0.55;"
+            ></div>
+
+            {/* Gradient + text overlay */}
+            <div class="be-card-event__overlay">
+              <p class="be-card-event__meta">
+                <span>{event.day}</span>
+                <span class="sep">—</span>
+                <span>{event.date}</span>
+                <span class="sep">·</span>
+                <span>{event.venue}</span>
+              </p>
+
+              <h2 class="be-card-event__title">
+                <a href={`/es/agenda/${event.slug}/`}>{event.title}</a>
+              </h2>
+
+              <div class="be-card-event__foot">
+                <span class="be-badge be-badge-or">{event.badge}</span>
+                <span class="be-card-event__time">{event.time}</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TYPOGRAPHIC STATEMENT — ornate quote, ivoire
+       ═══════════════════════════════════════════════════════ -->
+  <section class="be-section be-pattern-lattice">
+    <div class="be-narrow">
+      <div class="be-section-label" data-reveal style="color: var(--color-sepia);">
+        <span class="be-section-label__text" style="color: var(--color-sepia);">El Espacio</span>
+        <div class="be-section-label__line" style="background: var(--color-dentelle);"></div>
+      </div>
+
+      <div class="be-quote be-quote-corners" data-reveal="scale" style="border-color: rgba(200,168,75,0.2);">
+        <p class="be-subhead" style="color: var(--color-sepia); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 24px;">
+          — C/ Muntaner 246, Barcelona
+        </p>
+
+        <blockquote class="be-headline" style="color: var(--color-noir); font-style: italic; border: none; margin: 0; padding: 0;">
+          "No es un nightclub.<br />
+          Es una <em style="color: var(--color-bordeaux);">sala de concerts</em><br />
+          con alma de teatro."
+        </blockquote>
+
+        <div style="margin-top: 32px; font-size: 0.65rem; letter-spacing: 0.4em; color: var(--color-or); opacity: 0.7;">
+          ✦ ✦ ✦ ✦ ✦
+        </div>
+
+        <p class="be-body" style="color: var(--color-sepia); max-width: 480px; margin-top: 24px; font-size: 1rem;">
+          Desde 1995, Luz de Gas ha sido el escenario íntimo de Barcelona
+          donde artistas internacionales y escena local se encuentran en
+          tres espacios únicos, bajo una misma atmósfera.
+        </p>
+
+        <div style="margin-top: 36px;">
+          <a href="/es/heritage/" class="be-btn be-btn-ghost">
+            <span class="c1"></span><span class="c2"></span>
+            <span class="c3"></span><span class="c4"></span>
+            Historia del local
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       THEATER SECTION — ASCII curtain shader, dark
+       ═══════════════════════════════════════════════════════ -->
+  <section class="be-theater-section be-pattern-dark-grain">
+    <div class="be-container">
+      <div class="be-section-label" data-reveal style="color: var(--color-or);">
+        <span class="be-section-label__text" style="color: var(--color-or);">La Sala</span>
+        <div class="be-section-label__line"></div>
+      </div>
+
+      <div class="be-theater-layout">
+        <!-- Left copy -->
+        <div class="be-theater-copy" data-reveal="left">
+          <p class="be-caption" style="color: var(--color-or); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 20px;">
+            Sala Principal · 850 pax
+          </p>
+          <h2 class="be-headline" style="color: var(--color-ivoire); margin-bottom: 24px;">
+            Donde la<br />
+            <em style="color: var(--color-or);">música toma</em><br />
+            cuerpo.
+          </h2>
+          <p class="be-body" style="color: var(--color-poussiere); font-size: 1rem; max-width: 340px; margin-bottom: 36px;">
+            L-Acoustics KARA II. GrandMA3. Teatro con butacas
+            y zona de pie. Capacidad para 850 personas en la
+            sala principal, una de las más longevas de Barcelona.
+          </p>
+          <a href="/es/venues/luz-de-gas/" class="be-btn be-btn-or">
+            <span class="c1"></span><span class="c2"></span>
+            <span class="c3"></span><span class="c4"></span>
+            Conocer la sala
+          </a>
+        </div>
+
+        <!-- Right: animated ASCII curtain shader -->
+        <div class="be-theater-art" data-reveal="right">
+          <div
+            class="be-theater-shader"
+            id="theater-shader"
+            aria-hidden="true"
+            data-shader-mode="curtain"
+            data-shader-chars=" ·:;|▏▎▍▌▋▊▉█"
+            data-shader-scale="0.12"
+            data-shader-speed="0.012"
+            style="color: var(--color-or);"
+          ></div>
+
+          <div class="be-ornament" style="margin-top: 20px; color: var(--color-or);">
+            <div class="be-ornament__line"></div>
+            <span class="be-caption" style="color: var(--color-poussiere); white-space: nowrap;">L-Acoustics KARA II · GrandMA3</span>
+            <div class="be-ornament__line be-ornament__line--right"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       VENUES — light section, ASCII architectural drawings
+       ═══════════════════════════════════════════════════════ -->
+  <section class="be-section" style="background: var(--color-craie);">
+    <div class="be-container">
+      <div class="be-section-label" data-reveal style="color: var(--color-sepia);">
+        <span class="be-section-label__text" style="color: var(--color-sepia);">Locales</span>
+        <div class="be-section-label__line" style="background: var(--color-dentelle);"></div>
+      </div>
+
+      <div class="be-venues-grid">
+        {venues.map((venue, i) => (
+          <a href={`/es/venues/${venue.slug}/`} class="be-venue-card" data-reveal data-delay={String(i + 1)}>
+            <div class="be-venue-card__ascii">
+              <pre class="be-venue-ascii">{venue.ascii}</pre>
+            </div>
+
+            <div class="be-venue-card__body">
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--color-or);">
+                <div style="width: 20px; height: 1px; background: currentColor; opacity: 0.5;"></div>
+                <span style="font-size: 0.4rem; opacity: 0.6;">◆</span>
+                <div style="flex: 1; height: 1px; background: currentColor; opacity: 0.15;"></div>
+              </div>
+              <p class="be-caption" style="color: var(--color-sepia); text-transform: uppercase; margin-bottom: 6px;">{venue.cap}</p>
+              <h3 class="be-headline" style="font-size: clamp(1.2rem, 2vw, 1.6rem); color: var(--color-noir); margin-bottom: 10px;">{venue.name}</h3>
+              <p class="be-body" style="font-size: 0.95rem; color: var(--color-sepia);">{venue.desc}</p>
+              <div style="margin-top: 16px; display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.1em; color: var(--color-bordeaux); text-transform: uppercase;">
+                Ver más
+                <svg width="9" height="9" viewBox="0 0 16 16" fill="none">
+                  <path d="M1.571 1.571L14.429 1.571M14.429 1.571L14.429 14.429M14.429 1.571L1.571 14.429" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERITAGE TIMELINE — dark, gold italic years
+       ═══════════════════════════════════════════════════════ -->
+  <section class="be-section be-pattern-dark-grain">
+    <div class="be-container">
+      <div class="be-section-label" data-reveal style="color: var(--color-or);">
+        <span class="be-section-label__text" style="color: var(--color-or);">Historia</span>
+        <div class="be-section-label__line"></div>
+        <a href="/es/heritage/" class="be-caption" style="color: var(--color-or); opacity: 0.5; white-space: nowrap;">
+          Toda la historia
+          <svg width="9" height="9" viewBox="0 0 16 16" fill="none" style="display:inline;vertical-align:middle;margin-left:4px;">
+            <path d="M1.571 1.571L14.429 1.571M14.429 1.571L14.429 14.429M14.429 1.571L1.571 14.429" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </a>
+      </div>
+
+      <div>
+        {[
+          { year: '1995', title: 'Apertura',    desc: 'Luz de Gas abre sus puertas en Muntaner 246. Primera actuación: jazz de cámara. La sala, entonces una antigua sala de baile, abre la nueva era.' },
+          { year: '2000', title: 'Sala B',      desc: 'Se inaugura Sala B como espacio autónomo con capacidad para 300 personas. Funktion-One. La programación de club gana una nueva dimensión.' },
+          { year: '2010', title: 'El Club',     desc: 'El bar de cócteles de la segunda planta abre como sala independiente. 80 personas. El espacio más íntimo de Luz de Gas.' },
+          { year: '2020', title: 'Renovación',  desc: 'Instalación del sistema L-Acoustics KARA II y consola GrandMA3. La acústica de la sala principal alcanza nivel de referencia europeo.' },
+          { year: '2026', title: 'Belle Époque',desc: 'Nueva identidad visual. Misma alma. Este diseño es la versión Belle Époque del rebrand v2.' },
+        ].map((m, i) => (
+          <div class="be-heritage-item" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+            <div class="be-heritage-item__year">{m.year}</div>
+            <div class="be-heritage-item__bar"></div>
+            <div>
+              <h3 class="be-heritage-item__title">{m.title}</h3>
+              <p class="be-heritage-item__desc">{m.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       LARGE ASCII SIGNATURE — animated noise behind logotype
+       ═══════════════════════════════════════════════════════ -->
+  <section style="background: var(--color-charbon); padding-block: clamp(48px, 7vw, 96px); overflow: hidden; position: relative;">
+    <!-- Fullwidth animated ASCII noise bg -->
+    <div
+      id="sig-shader"
+      aria-hidden="true"
+      style="position: absolute; inset: 0; color: var(--color-or); opacity: 0.08; overflow: hidden;"
+      data-shader-mode="waves"
+      data-shader-chars="    · . ,"
+      data-shader-scale="0.06"
+      data-shader-speed="0.004"
+    ></div>
+
+    <div class="be-container" style="text-align: center; position: relative;">
+      <div data-reveal="scale">
+        <p style="font-family: var(--font-garamond); font-size: clamp(2.5rem, 5vw, 4rem); font-style: italic; font-weight: 300; color: var(--color-ivoire); letter-spacing: -0.03em; line-height: 1;">
+          Luz de Gas
+        </p>
+        <p class="be-caption" style="color: var(--color-or); letter-spacing: 0.3em; text-transform: uppercase; margin-top: 16px; opacity: 0.6;">
+          C/ Muntaner 246 · Barcelona · Desde 1995
+        </p>
+
+        <div style="margin-top: 28px; display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--color-or); opacity: 0.4;">
+          <div style="width: 60px; height: 1px; background: currentColor;"></div>
+          <span style="font-size: 0.5rem;">◆</span>
+          <div style="width: 60px; height: 1px; background: currentColor;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SUBSCRIBE — bordeaux, animated ASCII bg
+       ═══════════════════════════════════════════════════════ -->
+  <section class="be-section" style="background: var(--color-bordeaux); position: relative; overflow: hidden;">
+    <div
+      id="sub-shader"
+      aria-hidden="true"
+      style="position: absolute; inset: 0; color: rgba(255,255,255,0.06); overflow: hidden;"
+      data-shader-mode="waves"
+      data-shader-chars="     · . ,"
+      data-shader-scale="0.07"
+      data-shader-speed="0.007"
+    ></div>
+
+    <div class="be-narrow" style="text-align: center; position: relative;">
+      <div class="be-ornament" data-reveal style="color: var(--color-or); margin-bottom: 32px;">
+        <div class="be-ornament__line"></div>
+        <span class="be-ornament__gem">❧</span>
+        <div class="be-ornament__line be-ornament__line--right"></div>
+      </div>
+
+      <p class="be-caption" style="color: var(--color-or-glow); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px;" data-reveal data-delay="1">
+        Newsletter
+      </p>
+
+      <h2 class="be-display" style="color: var(--color-ivoire); margin-bottom: 20px;" data-reveal data-delay="2">
+        Sé el primero<br />en saberlo.
+      </h2>
+
+      <p class="be-subhead" style="color: rgba(250,248,242,0.55); font-size: 1rem; font-style: normal; margin-bottom: 40px;" data-reveal data-delay="3">
+        Programación, entradas anticipadas y noticias exclusivas.
+      </p>
+
+      <form class="be-subscribe-form" data-reveal data-delay="4" onsubmit="return false;">
+        <input
+          type="email"
+          placeholder="tu@email.com"
+          class="be-subscribe-input"
+          autocomplete="email"
+          aria-label="Email"
+        />
+        <button type="submit" class="be-btn be-btn-or">
+          <span class="c1"></span><span class="c2"></span>
+          <span class="c3"></span><span class="c4"></span>
+          Suscribirse
+        </button>
+      </form>
+
+      <div class="be-ornament" data-reveal data-delay="5" style="color: var(--color-or); margin-top: 40px;">
+        <div class="be-ornament__line"></div>
+        <span class="be-ornament__gem">❦</span>
+        <div class="be-ornament__line be-ornament__line--right"></div>
+      </div>
+    </div>
+  </section>
+
+</BelleEpoqueLayout>
+
+<style>
+  /* ─── Hero ───────────────────────────────────────── */
+  .be-hero {
+    position: relative;
+    min-height: 100svh;
+    background: var(--color-charbon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* ASCII crowd — anchored to bottom, fades in upward */
+  .be-hero__crowd-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  @keyframes be-crowd-drift {
+    0%   { transform: translateY(0px);  }
+    50%  { transform: translateY(-9px); }
+    100% { transform: translateY(0px);  }
+  }
+
+  .be-hero__crowd {
+    font-family: var(--font-mono);
+    /* 200 chars × 0.602 char-width-ratio fills viewport exactly at 0.83vw */
+    font-size: clamp(0.38rem, 0.83vw, 0.88rem);
+    line-height: 1.28;
+    color: var(--color-bordeaux);
+    opacity: 0.55;
+    white-space: pre;
+    margin: 0;
+    user-select: none;
+    display: block;
+    will-change: transform;
+    animation: be-crowd-drift 22s ease-in-out infinite;
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 28%, black 56%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 28%, black 56%);
+  }
+
+  /* Subtle animated texture behind crowd */
+  .be-hero__shader {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.07;
+  }
+
+  .be-hero__shader pre {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    display: block;
+  }
+
+  /* Centered editorial block */
+  .be-hero__center {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 24px;
+    padding-top: 120px;
+  }
+
+  .be-hero__eyebrow {
+    color: var(--color-or);
+    letter-spacing: 0.28em;
+    margin-bottom: 32px;
+    opacity: 0.80;
+  }
+
+  .be-hero__display {
+    font-family: var(--font-garamond);
+    font-size: clamp(5rem, 16vw, 14rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--color-ivoire);
+    margin: 0;
+  }
+
+  .be-hero__rule {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--color-or);
+    opacity: 0.55;
+    margin: 36px 0 28px;
+  }
+
+  .be-hero__rule-line {
+    display: block;
+    width: 72px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .be-hero__rule-gem { font-size: 0.48rem; }
+
+  .be-hero__sub {
+    color: var(--color-poussiere);
+    letter-spacing: 0.18em;
+    margin-bottom: 44px;
+    opacity: 0.9;
+  }
+
+  .be-hero__ctas {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 52px;
+  }
+
+  .be-hero__scroll {
+    color: var(--color-or);
+    opacity: 0.38;
+    transition: opacity var(--be-dur-swift) var(--be-ease-hover);
+    display: inline-flex;
+  }
+
+  .be-hero__scroll:hover { opacity: 0.85; }
+
+  /* ─── Event cards ────────────────────────────────── */
+  .be-events-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--be-gap);
+    align-items: start;
+  }
+
+  @media (max-width: 1024px) { .be-events-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px)  { .be-events-grid { grid-template-columns: 1fr; } }
+
+  /* ─── Theater section ────────────────────────────── */
+  .be-theater-section {
+    padding-block: clamp(72px, 11vw, 140px);
+  }
+
+  .be-theater-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 7vw, 96px);
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .be-theater-layout { grid-template-columns: 1fr; }
+  }
+
+  .be-theater-art { overflow: hidden; }
+
+  .be-theater-shader {
+    height: clamp(260px, 38vw, 420px);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(200, 168, 75, 0.15);
+  }
+
+  .be-theater-shader pre {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    display: block;
+  }
+
+  /* ─── Venues ─────────────────────────────────────── */
+  .be-venues-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--be-gap);
+  }
+
+  @media (max-width: 900px) { .be-venues-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .be-venues-grid { grid-template-columns: 1fr; } }
+
+  .be-venue-card {
+    display: block;
+    background: var(--color-ivoire);
+    border: 1px solid var(--color-dentelle);
+    transition:
+      border-color 150ms var(--be-ease-hover),
+      box-shadow   150ms var(--be-ease-hover);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .be-venue-card:hover {
+      border-color: var(--color-or);
+      box-shadow: 0 0 0 1px rgba(200,168,75,0.2);
+    }
+    .be-venue-card:hover .be-venue-ascii {
+      color: var(--color-or-dim);
+    }
+  }
+
+  .be-venue-card__ascii {
+    background: var(--color-craie);
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-dentelle);
+  }
+
+  .be-venue-ascii {
+    font-family: var(--font-mono);
+    font-size: clamp(0.42rem, 0.7vw, 0.56rem);
+    line-height: 1.45;
+    color: var(--color-sepia);
+    white-space: pre;
+    margin: 0;
+    transition: color 150ms var(--be-ease-hover);
+  }
+
+  .be-venue-card__body { padding: 20px; }
+
+  /* ─── Subscribe form ─────────────────────────────── */
+  .be-subscribe-form {
+    display: flex;
+    gap: 12px;
+    max-width: 460px;
+    margin-inline: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+</style>
+
+<script>
+  // ═══════════════════════════════════════════════════════════════
+  // ASCII SHADER ENGINE
+  // Each shader is a <pre> element inside a container div.
+  // Characters are chosen by mapping a noise/pattern function
+  // (0→1) to a character density palette, creating a live texture.
+  // ═══════════════════════════════════════════════════════════════
+
+  type ShaderState = {
+    container: HTMLElement;
+    pre: HTMLPreElement;
+    mode: string;
+    chars: string;
+    scale: number;
+    speed: number;
+    t: number;
+  };
+
+  const shaders: ShaderState[] = [];
+  let rafId: number | null = null;
+  let frameCount = 0;
+
+  function noise(x: number, y: number, t: number, s: number): number {
+    return (
+      Math.sin(x * s       + t)           * 0.35 +
+      Math.cos(y * s * 0.8 + t * 0.65)   * 0.30 +
+      Math.sin((x + y) * s * 0.5 + t * 1.1) * 0.20 +
+      Math.cos(x * s * 0.3 - y * s * 0.45 + t * 0.38) * 0.15
+    );
+  }
+
+  function sample(
+    mode: string, x: number, y: number,
+    cols: number, rows: number, t: number, s: number
+  ): number {
+    switch (mode) {
+      case 'noise':
+        return (noise(x, y, t, s) + 1) / 2;
+
+      case 'waves': {
+        // Two sine layers at different frequencies for organic depth
+        const w1 = Math.sin(x * s + t) * Math.cos(y * s * 0.6 + t * 0.45);
+        const w2 = Math.sin(x * s * 0.5 - y * s * 0.3 + t * 0.7) * 0.4;
+        return Math.max(0, Math.min(0.9999, (w1 + w2 + 1.4) / 2.8));
+      }
+
+      case 'radial': {
+        const cx = cols / 2, cy = rows / 2;
+        const dx = (x - cx) / (cols * 0.5);
+        const dy = (y - cy) / (rows * 0.5);
+        const d  = Math.sqrt(dx * dx + dy * dy);
+        return (Math.sin(d * 7 - t * 2 + noise(x, y, t * 0.3, s) * 1.5) + 1) / 2;
+      }
+
+      case 'diagonal':
+        return ((Math.sin((x - y) * s * 0.9 + t) + noise(x, y, t * 0.7, s) * 0.6) + 1.6) / 3.2;
+
+      case 'scanlines': {
+        const scan  = (Math.sin(y * 0.5) + 1) / 2;
+        const n     = (noise(x, y, t, s) + 1) / 2;
+        return scan * 0.55 + n * 0.45;
+      }
+
+      case 'curtain': {
+        // Heavy draping curtains pulled to each side
+        const leftEdge  = Math.max(0, 1 - x / (cols * 0.32));
+        const rightEdge = Math.max(0, 1 - (cols - 1 - x) / (cols * 0.32));
+        const ripple    = Math.sin(y * s * 2.8 + t) * 0.14 + Math.sin(y * s * 1.2 - t * 0.6) * 0.08;
+        const side      = Math.max(leftEdge, rightEdge);
+        const centre    = (noise(x, y, t * 0.4, s * 0.4) + 1) / 2 * 0.12;
+        return Math.min(1, side + ripple + centre);
+      }
+
+      default:
+        return (noise(x, y, t, s) + 1) / 2;
+    }
+  }
+
+  function renderShader(state: ShaderState): void {
+    const rect = state.container.getBoundingClientRect();
+    if (rect.width < 4 || rect.height < 4) return;
+
+    // Derive char cell size from computed font-size
+    const fsPx  = parseFloat(getComputedStyle(state.pre).fontSize) || 7.5;
+    const charW = fsPx * 0.602;   // JetBrains Mono width ratio
+    const charH = fsPx * 1.1;     // matching line-height
+
+    const cols = Math.max(1, Math.floor(rect.width  / charW));
+    const rows = Math.max(1, Math.floor(rect.height / charH));
+
+    const clen = state.chars.length;
+    let buf = '';
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const v = Math.max(0, Math.min(0.9999,
+          sample(state.mode, x, y, cols, rows, state.t, state.scale)
+        ));
+        buf += state.chars[Math.floor(v * clen)];
+      }
+      buf += '\n';
+    }
+    state.pre.textContent = buf;
+    state.t += state.speed;
+  }
+
+  function loop(): void {
+    frameCount++;
+    for (let i = 0; i < shaders.length; i++) {
+      // Hero + theater: every frame. Cards: every other frame. Bg shaders: every 3rd.
+      const divisor = i < 2 ? 1 : i < 6 ? 2 : 3;
+      if (frameCount % divisor === 0) renderShader(shaders[i]);
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function initShader(container: HTMLElement): void {
+    const mode  = container.dataset.shaderMode  ?? 'noise';
+    const chars = container.dataset.shaderChars ?? ' .,:░▒▓';
+    const scale = parseFloat(container.dataset.shaderScale ?? '0.1');
+    const speed = parseFloat(container.dataset.shaderSpeed ?? '0.008');
+
+    const pre = document.createElement('pre');
+    pre.setAttribute('aria-hidden', 'true');
+    pre.style.cssText = [
+      "font-family:'JetBrains Mono',monospace",
+      'font-size:0.48rem',
+      'line-height:1.1',
+      'color:inherit',
+      'white-space:pre',
+      'pointer-events:none',
+      'user-select:none',
+      'margin:0',
+      'width:100%',
+      'height:100%',
+      'overflow:hidden',
+      'display:block',
+    ].join(';');
+
+    container.appendChild(pre);
+
+    shaders.push({ container, pre, mode, chars, scale, speed, t: Math.random() * 80 });
+
+    if (rafId === null) rafId = requestAnimationFrame(loop);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Full-page shaders (hero, theater, signature, subscribe bg)
+    const staticIds = ['hero-shader', 'theater-shader', 'sig-shader', 'sub-shader'];
+    staticIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) initShader(el);
+    });
+
+    // Event card wave texture shaders
+    document.querySelectorAll<HTMLElement>('.be-card-event__shader[data-shader-mode]').forEach(el => {
+      initShader(el);
+    });
+  });
+</script>

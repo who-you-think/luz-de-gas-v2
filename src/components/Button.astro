@@ -1,0 +1,32 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'sold-out';
+  tag?: 'a' | 'button';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  tag = href ? 'a' : 'button',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const Tag = tag;
+const variantClass = `btn-${variant}`;
+---
+
+<Tag
+  href={href}
+  class:list={['btn', variantClass, className]}
+  {...rest}
+>
+  <span class="c1" aria-hidden="true"></span>
+  <span class="c2" aria-hidden="true"></span>
+  <span class="c3" aria-hidden="true"></span>
+  <span class="c4" aria-hidden="true"></span>
+  <slot />
+</Tag>

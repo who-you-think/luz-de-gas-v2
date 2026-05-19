@@ -1,0 +1,194 @@
+---
+import '../styles/belle-epoque.css';
+import { locales, type Locale } from '../i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+  locale?: Locale;
+}
+
+const {
+  title = 'Luz de Gas — Barcelona',
+  description = 'Sala de concerts, club i teatre al cor de Barcelona des de 1995.',
+  locale = 'es',
+} = Astro.props;
+
+const path = Astro.url.pathname;
+
+const navLinks = [
+  { href: `/es/agenda/`,   label: 'Agenda'   },
+  { href: `/es/venues/`,   label: 'Locales'  },
+  { href: `/es/heritage/`, label: 'Historia' },
+];
+
+const ribbonItems = [
+  { label: 'PRÓXIMAMENTE', text: 'OLIMPO — 22 Mayo, 00:00–06:00',     href: '/es/agenda/' },
+  { label: 'ESTA SEMANA',  text: 'MIMUS — 21 Mayo, 23:59',            href: '/es/agenda/' },
+  { label: 'SALA B',       text: 'TARDET CLOSING TEMPORADA — 23 Mayo', href: '/es/agenda/' },
+];
+
+const doubled = [...ribbonItems, ...ribbonItems];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Cormorant Garamond — Belle Époque primary face -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- ─── Ribbon ─────────────────────────────────────────── -->
+    <div class="be-ribbon" aria-label="Próximos eventos">
+      <div class="be-ribbon__track">
+        {doubled.map((item) => (
+          <div class="be-ribbon__content">
+            <a href={item.href} class="be-ribbon__item">
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M1.571 1.571L14.429 1.571M14.429 1.571L14.429 14.429M14.429 1.571L1.571 14.429"
+                  stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+              <span><strong>{item.label}</strong>&nbsp;&mdash;&nbsp;{item.text}</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- ─── Nav (exact SIC structure) ──────────────────────── -->
+    <header class="be-nav-bar" id="be-nav">
+      <div class="be-nav-bar__inner">
+        <div class="be-nav-bar__bg" aria-hidden="true"></div>
+
+        <button class="be-nav-bar__hamburger" aria-label="Abrir menú" id="be-hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <nav class="be-nav-bar__links" aria-label="Principal">
+          {navLinks.map((link) => (
+            <a href={link.href} class="be-nav-bar__link">{link.label}</a>
+          ))}
+        </nav>
+
+        <!-- Centered logo — italic Cormorant, exact SIC centering -->
+        <a href="/new/" class="be-nav-bar__logo" aria-label="Luz de Gas">
+          <em>Luz de Gas</em>
+        </a>
+
+        <div class="be-nav-bar__actions">
+          <div class="be-nav-bar__locale">
+            {locales.map((l, i) => (
+              <>
+                {i > 0 && <span class="sep">/</span>}
+                <span style={l === locale ? 'color: var(--color-sepia)' : ''}>
+                  {l === locale ? l.toUpperCase() : <a href={path}>{l.toUpperCase()}</a>}
+                </span>
+              </>
+            ))}
+          </div>
+
+          <a href="/es/agenda/" class="be-btn be-btn-bordeaux">
+            <span class="c1" aria-hidden="true"></span>
+            <span class="c2" aria-hidden="true"></span>
+            <span class="c3" aria-hidden="true"></span>
+            <span class="c4" aria-hidden="true"></span>
+            Entradas
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <!-- ─── Footer ──────────────────────────────────────────── -->
+    <footer class="be-footer">
+      <div class="be-container">
+        <div class="be-footer__grid">
+          <div>
+            <div style="margin-bottom: 24px;">
+              <span style="font-family: var(--font-garamond); font-size: 1.5rem; font-style: italic; color: var(--color-ivoire);">
+                Luz de Gas
+              </span>
+            </div>
+            <p class="be-caption" style="color: var(--color-poussiere); max-width: 200px; line-height: 1.8; text-transform: uppercase; letter-spacing: 0.08em;">
+              Barcelona, desde 1995.<br />
+              C/ Muntaner 246, 08021
+            </p>
+            <!-- Gold ornamental divider -->
+            <div style="margin-top: 28px; display: flex; align-items: center; gap: 12px; color: var(--color-or);">
+              <div style="width: 32px; height: 1px; background: currentColor; opacity: 0.4;"></div>
+              <span style="font-size: 0.5rem; opacity: 0.6;">◆</span>
+              <div style="width: 32px; height: 1px; background: currentColor; opacity: 0.4;"></div>
+            </div>
+          </div>
+
+          <div>
+            <p class="be-footer__col-title">Programación</p>
+            <a href="/es/agenda/" class="be-footer__link">Agenda</a>
+            <a href="/es/agenda/" class="be-footer__link">Calendario</a>
+            <a href="/es/press/" class="be-footer__link">Prensa</a>
+          </div>
+
+          <div>
+            <p class="be-footer__col-title">El Espacio</p>
+            <a href="/es/venues/luz-de-gas/" class="be-footer__link">Sala Principal</a>
+            <a href="/es/venues/sala-b/" class="be-footer__link">Sala B</a>
+            <a href="/es/venues/el-club/" class="be-footer__link">El Club</a>
+            <a href="/es/heritage/" class="be-footer__link" style="margin-top: 6px;">Historia</a>
+          </div>
+
+          <div>
+            <p class="be-footer__col-title">Información</p>
+            <a href="/es/contact/" class="be-footer__link">Contacto</a>
+            <a href="/es/access/" class="be-footer__link">Cómo llegar</a>
+            <p class="be-footer__col-title" style="margin-top: 24px;">Redes</p>
+            <a href="https://instagram.com/luzdegas_barcelona" class="be-footer__link" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://facebook.com/luzdegas" class="be-footer__link" target="_blank" rel="noopener">Facebook</a>
+          </div>
+        </div>
+
+        <div class="be-footer__bottom">
+          <p class="be-footer__copy">© 2026 Luz de Gas. Todos los derechos reservados.</p>
+          <p class="be-footer__copy" style="font-style: italic; font-family: var(--font-garamond); font-size: 0.75rem; color: rgba(176,168,152,0.25);">
+            Belle Époque variant — /new
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import { initReveal, initNavScroll, initLenis } from '../lib/motion';
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.querySelector<HTMLElement>('.be-nav-bar');
+        if (nav) initNavScroll(nav, 40);
+        initReveal();
+        initLenis();
+
+        const btn = document.getElementById('be-hamburger');
+        const menu = document.getElementById('be-mobile');
+        btn?.addEventListener('click', () => {
+          const isOpen = menu?.hasAttribute('hidden');
+          menu?.[isOpen ? 'removeAttribute' : 'setAttribute']('hidden', '');
+          btn.setAttribute('aria-expanded', String(!!isOpen));
+        });
+      });
+    </script>
+  </body>
+</html>

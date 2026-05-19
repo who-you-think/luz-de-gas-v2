@@ -1,0 +1,597 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+
+const locale = 'es';
+
+const events = [
+  {
+    slug: '2026-05-21-mimus',
+    date: '21 MAY',
+    day: 'JUE',
+    title: 'MIMUS',
+    venue: 'Sala Principal',
+    time: '23:59 — 05:00',
+    age: '+21',
+    soldOut: false,
+    image: '/referencia/mock-event-1.webp',
+  },
+  {
+    slug: '2026-05-22-olimpo',
+    date: '22 MAY',
+    day: 'VIE',
+    title: 'OLIMPO',
+    venue: 'Sala Principal',
+    time: '00:00 — 06:00',
+    age: '+25',
+    soldOut: false,
+    image: '/referencia/mock-event-2.webp',
+  },
+  {
+    slug: '2026-05-23-nacar',
+    date: '23 MAY',
+    day: 'SÁB',
+    title: 'NÁCAR',
+    venue: 'Sala Principal',
+    time: '00:30 — 06:00',
+    age: '+18',
+    soldOut: false,
+    image: '/referencia/mock-event-3.webp',
+  },
+  {
+    slug: '2026-05-23-tardet',
+    date: '23 MAY',
+    day: 'SÁB',
+    title: 'TARDET CLOSING TEMPORADA',
+    venue: 'Sala B',
+    time: '18:00 — 23:30',
+    age: '+18',
+    soldOut: false,
+    image: '/referencia/mock-event-4.webp',
+  },
+];
+
+const venues = [
+  {
+    name: 'Sala Principal',
+    slug: 'luz-de-gas',
+    cap: '850 personas',
+    desc: 'La sala principal. L-Acoustics KARA II, GrandMA3. Teatro con butacas y zona de pie.',
+    image: '/referencia/mock-event-1.webp',
+  },
+  {
+    name: 'Sala B',
+    slug: 'sala-b',
+    cap: '300 personas',
+    desc: 'Sala anexa. Funktion-One. Escenario modular. Sesiones de club y conciertos íntimos.',
+    image: '/referencia/mock-event-2.webp',
+  },
+  {
+    name: 'El Club',
+    slug: 'el-club',
+    cap: '80 personas',
+    desc: 'Bar de cócteles. Segunda planta. El espacio más íntimo de Luz de Gas.',
+    image: '/referencia/mock-event-3.webp',
+  },
+];
+---
+
+<Layout
+  title="Luz de Gas — Barcelona"
+  description="Sala de concerts, club i teatre al cor de Barcelona des de 1995. Música en viu, sessions de club i programació cultural."
+  locale={locale}
+>
+  <!-- ═══════════════════════════════════════════════════════
+       HERO — SIC-pattern: large serif + subline + dual CTA
+       ═══════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <!-- Ambient spotlight (CSS only, no JS) -->
+    <div class="hero__spotlight" aria-hidden="true"></div>
+
+    <div class="layout-container hero__inner">
+      <div class="hero__content" data-reveal>
+        <p class="text-caption hero__tagline">Desde 1995 &mdash; Barcelona</p>
+
+        <h1 class="text-display hero__headline">
+          La escena<br />
+          <em>es aquí.</em>
+        </h1>
+
+        <p class="text-subhead hero__sub" data-reveal data-delay="1">
+          Música en vivo, club y teatro<br />
+          en el corazón de Barcelona.
+        </p>
+
+        <div class="hero__ctas" data-reveal data-delay="2">
+          <Button href="/es/agenda/" variant="primary">Ver Agenda</Button>
+          <Button href="/es/venues/" variant="secondary">Nuestros Locales</Button>
+        </div>
+      </div>
+
+      <!-- Hero ambient stat strip (SIC-style detail) -->
+      <div class="hero__stats" data-reveal data-delay="3">
+        <div class="hero__stat">
+          <span class="hero__stat-num">1995</span>
+          <span class="hero__stat-label">Fundación</span>
+        </div>
+        <div class="hero__stat-sep"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num">850</span>
+          <span class="hero__stat-label">Aforo principal</span>
+        </div>
+        <div class="hero__stat-sep"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num">3</span>
+          <span class="hero__stat-label">Espacios</span>
+        </div>
+        <div class="hero__stat-sep"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num">30+</span>
+          <span class="hero__stat-label">Años de historia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UPCOMING EVENTS — SIC investment grid pattern
+       ═══════════════════════════════════════════════════════ -->
+  <section class="layout-section" style="background: var(--color-velvet);">
+    <div class="layout-container">
+      <!-- Section label (SIC: section identifier + line) -->
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Próximas Fechas</span>
+        <div class="section-label__line"></div>
+        <a href="/es/agenda/" class="text-caption" style="color: var(--color-smoke); transition: color 150ms; white-space: nowrap;">
+          Ver todo
+          <svg width="10" height="10" viewBox="0 0 16 16" fill="none" style="display:inline; vertical-align: middle; margin-left: 4px;">
+            <path d="M1.571 1.571L14.429 1.571M14.429 1.571L14.429 14.429M14.429 1.571L1.571 14.429"
+              stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Events grid -->
+      <div class="events-grid">
+        {events.map((event, i) => (
+          <article class="card-event" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+            <a href={`/es/agenda/${event.slug}/`} class="card-event__image">
+              <img
+                src={event.image}
+                alt={event.title}
+                loading="lazy"
+                width="400"
+                height="533"
+              />
+            </a>
+            <div class="card-event__body">
+              <div class="card-event__meta">
+                <span>{event.day}</span>
+                <span class="sep">&mdash;</span>
+                <span>{event.date}</span>
+                <span class="sep">&middot;</span>
+                <span>{event.venue}</span>
+              </div>
+
+              <h2 class="card-event__title">
+                <a href={`/es/agenda/${event.slug}/`}>{event.title}</a>
+              </h2>
+
+              <div class="card-event__badges">
+                {event.soldOut && <span class="badge badge-sold-out">Agotado</span>}
+                <span class="badge badge-age">{event.age}</span>
+              </div>
+
+              <div class="card-event__time">{event.time}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       EDITORIAL BAND — "The Experience" (SIC: mission statement)
+       ═══════════════════════════════════════════════════════ -->
+  <section class="layout-section editorial-band">
+    <div class="layout-narrow">
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">El Espacio</span>
+        <div class="section-label__line"></div>
+      </div>
+
+      <blockquote class="text-headline editorial-quote" data-reveal data-delay="1">
+        <em>
+          "No es un nightclub.<br />
+          Es una <span style="color: var(--color-tungsten);">sala de concerts</span><br />
+          con alma de teatro."
+        </em>
+      </blockquote>
+
+      <p class="text-body editorial-body" data-reveal data-delay="2" style="color: var(--color-mist); max-width: 520px; margin-top: 32px;">
+        Desde 1995, Luz de Gas ha sido el escenario íntimo de Barcelona donde
+        artistas internacionales y escena local se encuentran. Tres espacios únicos,
+        un solo espíritu: el momento justo antes de que caiga el telón.
+      </p>
+
+      <div style="margin-top: 40px;" data-reveal data-delay="3">
+        <Button href="/es/heritage/" variant="secondary">Historia del local</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       VENUES — SIC team/portfolio pattern
+       ═══════════════════════════════════════════════════════ -->
+  <section class="layout-section" style="background: var(--color-velvet);">
+    <div class="layout-container">
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Locales</span>
+        <div class="section-label__line"></div>
+      </div>
+
+      <div class="venues-grid">
+        {venues.map((venue, i) => (
+          <a href={`/es/venues/${venue.slug}/`} class="venue-card" data-reveal data-delay={String(i + 1)}>
+            <div class="venue-card__image">
+              <img src={venue.image} alt={venue.name} loading="lazy" width="400" height="260" />
+            </div>
+            <div class="venue-card__body">
+              <div class="venue-card__meta text-caption" style="color: var(--color-smoke);">{venue.cap}</div>
+              <h3 class="venue-card__name text-subhead">{venue.name}</h3>
+              <p class="venue-card__desc text-caption" style="color: var(--color-mist); margin-top: 8px; line-height: 1.6;">{venue.desc}</p>
+              <div class="venue-card__link text-caption" style="color: var(--color-tungsten); margin-top: 16px; display: flex; align-items: center; gap: 6px;">
+                Ver más
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
+                  <path d="M1.571 1.571L14.429 1.571M14.429 1.571L14.429 14.429M14.429 1.571L1.571 14.429"
+                    stroke="currentColor" stroke-width="1.8" />
+                </svg>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERITAGE TIMELINE — SIC press/logos pattern
+       ═══════════════════════════════════════════════════════ -->
+  <section class="layout-section heritage-section">
+    <div class="layout-container">
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Historia</span>
+        <div class="section-label__line"></div>
+        <a href="/es/heritage/" class="text-caption" style="color: var(--color-smoke); white-space: nowrap;">
+          Toda la historia
+          <svg width="10" height="10" viewBox="0 0 16 16" fill="none" style="display:inline; vertical-align: middle; margin-left: 4px;">
+            <path d="M1.571 1.571L14.429 1.571M14.429 1.571L14.429 14.429M14.429 1.571L1.571 14.429"
+              stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="heritage-timeline">
+        {[
+          { year: '1995', title: 'Apertura', desc: 'Luz de Gas abre sus puertas en Muntaner 246. Primera actuación: jazz.' },
+          { year: '2000', title: 'Sala B', desc: 'Se inaugura Sala B, expandiendo la capacidad a 300 personas adicionales.' },
+          { year: '2010', title: 'El Club', desc: 'El bar de cócteles de la segunda planta abre como espacio independiente.' },
+          { year: '2020', title: 'Renovación', desc: 'Instalación del sistema L-Acoustics KARA II y consola GrandMA3.' },
+          { year: '2026', title: 'Rebrand v2', desc: 'Nueva identidad visual. Misma alma.' },
+        ].map((milestone, i) => (
+          <div class="heritage-item" data-reveal data-delay={String(Math.min(i + 1, 4))}>
+            <div class="heritage-item__year">{milestone.year}</div>
+            <div class="heritage-item__bar"></div>
+            <div class="heritage-item__content">
+              <h3 class="heritage-item__title">{milestone.title}</h3>
+              <p class="heritage-item__desc">{milestone.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SUBSCRIBE CTA — SIC contact pattern
+       ═══════════════════════════════════════════════════════ -->
+  <section class="layout-section subscribe-section" style="background: var(--color-velvet); border-top: 1px solid var(--color-shadow);">
+    <div class="layout-narrow" style="text-align: center;">
+      <p class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px;" data-reveal>
+        Newsletter
+      </p>
+      <h2 class="text-headline" style="color: var(--color-ghost);" data-reveal data-delay="1">
+        Sé el primero<br />
+        en saberlo.
+      </h2>
+      <p class="text-caption" style="color: var(--color-mist); margin-top: 16px; margin-bottom: 40px;" data-reveal data-delay="2">
+        Programación, entradas anticipadas y noticias exclusivas.
+      </p>
+
+      <form class="subscribe-form" data-reveal data-delay="3" onsubmit="return false;">
+        <input
+          type="email"
+          placeholder="tu@email.com"
+          class="subscribe-input"
+          autocomplete="email"
+          aria-label="Dirección de email"
+        />
+        <Button variant="primary" tag="button" type="submit">Suscribirse</Button>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ─── Hero ─── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding-top: 120px;
+    padding-bottom: clamp(64px, 10vw, 128px);
+    overflow: hidden;
+    background: var(--color-void);
+  }
+
+  .hero__spotlight {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 60% 50% at 30% 40%,
+      color-mix(in srgb, var(--color-tungsten) 8%, transparent),
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+  }
+
+  .hero__content {
+    max-width: 700px;
+  }
+
+  .hero__tagline {
+    color: var(--color-smoke);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .hero__headline {
+    color: var(--color-ghost);
+    margin-bottom: 24px;
+  }
+
+  .hero__headline em {
+    color: var(--color-tungsten);
+    font-style: italic;
+  }
+
+  .hero__sub {
+    color: var(--color-mist);
+    margin-bottom: 40px;
+  }
+
+  .hero__ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero__stats {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-shadow);
+    flex-wrap: wrap;
+  }
+
+  .hero__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero__stat-num {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 400;
+    color: var(--color-ghost);
+    letter-spacing: -0.02em;
+  }
+
+  .hero__stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-smoke);
+  }
+
+  .hero__stat-sep {
+    width: 1px;
+    height: 40px;
+    background: var(--color-shadow);
+  }
+
+  /* ─── Events grid ─── */
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--grid-gap);
+  }
+
+  @media (max-width: 1024px) {
+    .events-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .events-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── Editorial band ─── */
+  .editorial-band {
+    background: var(--color-void);
+  }
+
+  .editorial-quote {
+    color: var(--color-ghost);
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .editorial-body {
+    color: var(--color-mist);
+  }
+
+  /* ─── Venues grid ─── */
+  .venues-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--grid-gap);
+  }
+
+  @media (max-width: 900px) {
+    .venues-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .venues-grid { grid-template-columns: 1fr; }
+  }
+
+  .venue-card {
+    display: block;
+    background: var(--color-stage);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: background-color 200ms var(--ease-hover);
+  }
+
+  .venue-card:hover {
+    background: var(--color-curtain);
+  }
+
+  .venue-card__image {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .venue-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 200ms var(--ease-hover);
+  }
+
+  .venue-card:hover .venue-card__image img {
+    transform: scale(1.03);
+  }
+
+  .venue-card__body {
+    padding: 20px;
+  }
+
+  .venue-card__meta {
+    color: var(--color-smoke);
+    margin-bottom: 6px;
+  }
+
+  .venue-card__name {
+    color: var(--color-ghost);
+    font-size: 1.1rem;
+  }
+
+  /* ─── Heritage timeline ─── */
+  .heritage-section {
+    background: var(--color-void);
+  }
+
+  .heritage-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .heritage-item {
+    display: grid;
+    grid-template-columns: 80px 1px 1fr;
+    gap: 24px;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--color-shadow);
+    align-items: start;
+  }
+
+  .heritage-item__year {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--color-tungsten);
+    letter-spacing: -0.02em;
+    padding-top: 2px;
+  }
+
+  .heritage-item__bar {
+    width: 1px;
+    height: 100%;
+    min-height: 40px;
+    background: var(--color-shadow);
+  }
+
+  .heritage-item__title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--color-ghost);
+    margin-bottom: 6px;
+  }
+
+  .heritage-item__desc {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--color-mist);
+    line-height: 1.6;
+  }
+
+  /* ─── Subscribe ─── */
+  .subscribe-form {
+    display: flex;
+    gap: 12px;
+    max-width: 440px;
+    margin-inline: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .subscribe-input {
+    flex: 1;
+    min-width: 200px;
+    height: 44px;
+    background: var(--color-stage);
+    border: 1px solid var(--color-shadow);
+    border-radius: 2px;
+    padding-inline: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--color-ghost);
+    outline: none;
+    transition: border-color 150ms var(--ease-hover);
+  }
+
+  .subscribe-input::placeholder {
+    color: var(--color-smoke);
+  }
+
+  .subscribe-input:focus {
+    border-color: var(--color-tungsten);
+  }
+</style>

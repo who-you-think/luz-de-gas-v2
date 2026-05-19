@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+
+const locale = 'ca';
+---
+
+<Layout
+  title="Luz de Gas — Barcelona"
+  description="Sala de concerts, club i teatre al cor de Barcelona des de 1995."
+  locale={locale}
+>
+  <section style="min-height: 100svh; display: flex; align-items: center; justify-content: center; padding-top: 120px;">
+    <div class="layout-container" style="text-align: center;">
+      <p class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px;">Des de 1995 &mdash; Barcelona</p>
+      <h1 class="text-display" style="color: var(--color-ghost); margin-bottom: 24px;">
+        L'escena<br /><em style="color: var(--color-tungsten); font-style: italic;">és aquí.</em>
+      </h1>
+      <p class="text-subhead" style="color: var(--color-mist); margin-bottom: 40px;">
+        Música en directe, club i teatre al cor de Barcelona.
+      </p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <Button href="/ca/agenda/" variant="primary">Veure Agenda</Button>
+        <Button href="/ca/venues/" variant="secondary">Els Nostres Locals</Button>
+      </div>
+    </div>
+  </section>
+</Layout>
