@@ -89,6 +89,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 01</span>
       <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Arch Lattice</span>
       <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">CSS SVG · Belle Époque · or #C4952A</span>
+      <button class="copy-svg-btn">Copy SVG</button>
     </div>
   </section>
 
@@ -103,6 +104,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 02</span>
       <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Damask Lattice</span>
       <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">CSS gradient · ivoire bg · or 10% overlay</span>
+      <button class="copy-svg-btn" data-copy-css="damask">Copy PNG</button>
     </div>
   </section>
 
@@ -117,6 +119,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 03</span>
       <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Pinstripe</span>
       <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">CSS repeating-linear-gradient · dentelle 15% · 40px</span>
+      <button class="copy-svg-btn" data-copy-css="pinstripe">Copy PNG</button>
     </div>
   </section>
 
@@ -131,6 +134,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 04</span>
       <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Grain</span>
       <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">CSS repeating-linear-gradient noise · dark sections</span>
+      <button class="copy-svg-btn" data-copy-css="grain">Copy PNG</button>
     </div>
   </section>
 
@@ -162,6 +166,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 05</span>
       <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Arch Lattice Fabric</span>
       <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">SVG nested arcs · 4 layers · warm beige</span>
+      <button class="copy-svg-btn">Copy SVG</button>
     </div>
   </section>
 
@@ -191,6 +196,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 06</span>
       <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Arch Lattice Dark</span>
       <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">SVG nested arcs · or gradient · void</span>
+      <button class="copy-svg-btn">Copy SVG</button>
     </div>
   </section>
 
@@ -220,6 +226,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 07</span>
       <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Arch Lattice Bordeaux</span>
       <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">SVG nested arcs · or-glow gradient · bordeaux</span>
+      <button class="copy-svg-btn">Copy SVG</button>
     </div>
   </section>
 
@@ -249,6 +256,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 08</span>
       <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Arch Lattice Belle Époque</span>
       <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">SVG nested arcs · dentelle + or · ivoire</span>
+      <button class="copy-svg-btn">Copy SVG</button>
     </div>
   </section>
 
@@ -287,6 +295,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 09</span>
       <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Diamond Trellis</span>
       <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">SVG nested diamonds · or · charbon · Belle Époque</span>
+      <button class="copy-svg-btn">Copy SVG</button>
     </div>
   </section>
 
@@ -1146,6 +1155,254 @@ import Layout from '../layouts/Layout.astro';
   } else {
     requestAnimationFrame(initHalftone);
   }
+}());
+</script>
+
+<script is:inline>
+(function () {
+
+  /* ── Helpers ── */
+  function flash(btn, label) {
+    var orig = btn.textContent;
+    btn.textContent = label || 'Copied!';
+    btn.classList.add('is-copied');
+    setTimeout(function () { btn.textContent = orig; btn.classList.remove('is-copied'); }, 2000);
+  }
+
+  function copyText(str, btn) {
+    navigator.clipboard.writeText(str)
+      .then(function () { flash(btn); })
+      .catch(function () { flash(btn, 'Error'); });
+  }
+
+  function copyPNG(canvas, btn) {
+    canvas.toBlob(function (blob) {
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+        .then(function () { flash(btn); })
+        .catch(function () { flash(btn, 'Error'); });
+    });
+  }
+
+  function makeMicro(label, isLight) {
+    var b = document.createElement('button');
+    b.className = 'copy-micro' + (isLight ? ' is-light' : '');
+    b.textContent = label || 'Copy';
+    return b;
+  }
+
+  /* ── 1. SVG patterns: flat tiled SVG copy ── */
+  function initSVGCopy() {
+    document.querySelectorAll('.copy-svg-btn:not([data-copy-css])').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var origSvg = btn.closest('.pattern-block').querySelector('.pattern-block__canvas svg');
+        if (!origSvg) return;
+        var patternEl = origSvg.querySelector('pattern');
+        if (!patternEl) return;
+
+        var tileW = parseFloat(patternEl.getAttribute('width'));
+        var tileH = parseFloat(patternEl.getAttribute('height'));
+        var W = 1600, H = 900;
+        var bgRect  = patternEl.querySelector('rect');
+        var bgColor = bgRect ? bgRect.getAttribute('fill') : '#0F0F0F';
+        var ser = new XMLSerializer();
+        var tileContent = Array.from(patternEl.children)
+          .filter(function (el) { return el !== bgRect; })
+          .map(function (el) { return ser.serializeToString(el); }).join('');
+
+        var cols = Math.ceil(W / tileW) + 1, rows = Math.ceil(H / tileH) + 1;
+        var tiles = '';
+        for (var r = 0; r < rows; r++)
+          for (var c = 0; c < cols; c++)
+            tiles += '<g transform="translate(' + (c*tileW) + ',' + (r*tileH) + ')">' + tileContent + '</g>';
+
+        var str = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '">'
+          + '<rect width="' + W + '" height="' + H + '" fill="' + bgColor + '"/>'
+          + '<clipPath id="c"><rect width="' + W + '" height="' + H + '"/></clipPath>'
+          + '<g clip-path="url(#c)">' + tiles + '</g></svg>';
+
+        copyText(str, btn);
+        var orig = btn.textContent;
+        btn.textContent = 'Copied SVG!';
+        btn.classList.add('is-copied');
+        setTimeout(function () { btn.textContent = orig; btn.classList.remove('is-copied'); }, 2000);
+      });
+    });
+  }
+
+  /* ── 2. CSS patterns: render to canvas → PNG ── */
+  function drawCSSPattern(type, ctx, W, H) {
+    if (type === 'damask') {
+      ctx.fillStyle = '#FAF8F2'; ctx.fillRect(0, 0, W, H);
+      var s = 20;
+      for (var y = -s; y < H + s; y += s) {
+        for (var x = -s; x < W + s; x += s) {
+          ctx.strokeStyle = 'rgba(200,168,75,0.18)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x+s, y+s); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x+s, y); ctx.lineTo(x, y+s); ctx.stroke();
+          ctx.strokeStyle = 'rgba(200,168,75,0.08)';
+          ctx.beginPath(); ctx.moveTo(x+10, y); ctx.lineTo(x+s, y+10); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x, y+10); ctx.lineTo(x+10, y+s); ctx.stroke();
+        }
+      }
+    } else if (type === 'pinstripe') {
+      ctx.fillStyle = '#0F0F0F'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(214,201,184,0.14)'; ctx.lineWidth = 1;
+      for (var px = 0; px < W; px += 40) {
+        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+      }
+    } else if (type === 'grain') {
+      ctx.fillStyle = '#141210'; ctx.fillRect(0, 0, W, H);
+      for (var gy = 0; gy < H; gy += 3) {
+        ctx.fillStyle = 'rgba(200,168,75,0.035)';
+        ctx.fillRect(0, gy+2, W, 1);
+      }
+      for (var gx = 0; gx < W; gx += 4) {
+        ctx.fillStyle = 'rgba(200,168,75,0.02)';
+        ctx.fillRect(gx+3, 0, 1, H);
+      }
+    }
+  }
+
+  function initCSSPatternCopy() {
+    document.querySelectorAll('[data-copy-css]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var type = btn.getAttribute('data-copy-css');
+        var cv = document.createElement('canvas');
+        cv.width = 1600; cv.height = 900;
+        drawCSSPattern(type, cv.getContext('2d'), 1600, 900);
+        copyPNG(cv, btn);
+      });
+    });
+  }
+
+  /* ── 3. Halftone cards: inject Copy PNG button ── */
+  function initHalftoneCopy() {
+    document.querySelectorAll('.halftone-card').forEach(function (card) {
+      var canvas = card.querySelector('canvas');
+      if (!canvas) return;
+      var isLight = card.classList.contains('halftone-card--light');
+      var btn = makeMicro('Copy PNG', isLight);
+      card.style.position = 'relative';
+      card.appendChild(btn);
+      btn.addEventListener('click', function () {
+        if (!canvas.width) return;
+        copyPNG(canvas, btn);
+      });
+    });
+  }
+
+  /* ── 4. Color swatches: click chip → copy hex ── */
+  function initSwatchCopy() {
+    document.querySelectorAll('.color-swatch').forEach(function (swatch) {
+      var hexEl = swatch.querySelector('.color-swatch__hex');
+      if (!hexEl) return;
+      var hex = hexEl.textContent.trim();
+      var btn = makeMicro('Copy hex');
+      swatch.style.position = 'relative';
+      swatch.appendChild(btn);
+      swatch.addEventListener('click', function () { copyText(hex, btn); });
+    });
+  }
+
+  /* ── 5. ASCII cards: inject copy text button ── */
+  function initASCIICopy() {
+    document.querySelectorAll('.ascii-card').forEach(function (card) {
+      var pre = card.querySelector('pre');
+      if (!pre) return;
+      var isLight = card.classList.contains('ascii-card--light');
+      var btn = makeMicro('Copy', isLight);
+      card.style.position = 'relative';
+      card.appendChild(btn);
+      btn.addEventListener('click', function () { copyText(pre.textContent, btn); });
+    });
+  }
+
+  /* ── 6. Badges: click to copy HTML ── */
+  function initBadgeCopy() {
+    document.querySelectorAll('.badge').forEach(function (badge) {
+      badge.addEventListener('click', function () {
+        navigator.clipboard.writeText(badge.outerHTML).then(function () {
+          var orig = badge.textContent;
+          badge.textContent = '✓';
+          setTimeout(function () { badge.textContent = orig; }, 1200);
+        });
+      });
+      badge.title = 'Click to copy HTML';
+    });
+  }
+
+  /* ── 7. Button variants: wrap + hover copy micro ── */
+  function initButtonCopy() {
+    document.querySelectorAll('.btn-section .btn').forEach(function (el) {
+      var wrap = document.createElement('span');
+      wrap.style.cssText = 'position:relative;display:inline-flex;';
+      el.parentNode.insertBefore(wrap, el);
+      wrap.appendChild(el);
+      var btn = makeMicro('HTML');
+      wrap.appendChild(btn);
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        copyText(el.outerHTML, btn);
+      });
+    });
+  }
+
+  /* ── 8. Frame cards: click to copy HTML ── */
+  function initFrameCopy() {
+    document.querySelectorAll('.frame').forEach(function (frame) {
+      frame.style.cursor = 'pointer';
+      frame.title = 'Click to copy HTML';
+      var tag = frame.querySelector('.frame-tag');
+      frame.addEventListener('click', function () {
+        navigator.clipboard.writeText(frame.outerHTML).then(function () {
+          if (tag) {
+            var orig = tag.textContent;
+            tag.style.color = 'var(--color-tungsten)';
+            tag.textContent = 'Copied!';
+            setTimeout(function () { tag.textContent = orig; tag.style.color = ''; }, 1800);
+          }
+        });
+      });
+    });
+  }
+
+  /* ── 9. Dividers: click rule area → copy CSS class name ── */
+  function initDividerCopy() {
+    document.querySelectorAll('.divider-row').forEach(function (row) {
+      var rule = row.querySelector('.divider-rule');
+      var meta = row.querySelector('.divider-meta');
+      if (!rule) return;
+      rule.style.cursor = 'pointer';
+      rule.title = 'Click to copy CSS class';
+      rule.addEventListener('click', function () {
+        var cls = Array.from(rule.classList).find(function (c) { return c !== 'divider-rule'; });
+        if (!cls) return;
+        navigator.clipboard.writeText('.' + cls).then(function () {
+          if (meta) {
+            var orig = meta.textContent;
+            meta.style.color = 'var(--color-tungsten)';
+            meta.textContent = '.' + cls + ' — copied!';
+            setTimeout(function () { meta.textContent = orig; meta.style.color = ''; }, 2000);
+          }
+        });
+      });
+    });
+  }
+
+  /* ── Init all ── */
+  document.addEventListener('DOMContentLoaded', function () {
+    initSVGCopy();
+    initCSSPatternCopy();
+    initHalftoneCopy();
+    initSwatchCopy();
+    initASCIICopy();
+    initBadgeCopy();
+    initButtonCopy();
+    initFrameCopy();
+    initDividerCopy();
+  });
+
 }());
 </script>
 
@@ -2073,7 +2330,7 @@ import Layout from '../layouts/Layout.astro';
   }
 
   .pattern-block__label {
-    padding: 12px var(--side-pad);
+    padding: 10px var(--side-pad);
     background: var(--color-stage);
     border-bottom: 1px solid var(--color-shadow);
     display: flex;
@@ -2081,6 +2338,70 @@ import Layout from '../layouts/Layout.astro';
     gap: 0;
     flex-wrap: wrap;
   }
+
+  .copy-svg-btn {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-mist);
+    background: transparent;
+    border: 1px solid var(--color-smoke);
+    padding: 3px 9px;
+    cursor: pointer;
+    border-radius: 1px;
+    transition: color 120ms, border-color 120ms;
+    flex-shrink: 0;
+  }
+  .copy-svg-btn:hover {
+    color: var(--color-tungsten);
+    border-color: var(--color-tungsten);
+  }
+  .copy-svg-btn.is-copied {
+    color: var(--color-tungsten);
+    border-color: var(--color-tungsten);
+  }
+
+  /* ── Injected micro copy buttons (halftone, ASCII, badges, etc.) ── */
+  .copy-micro {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-smoke);
+    background: rgba(15,15,15,0.75);
+    border: 1px solid var(--color-shadow);
+    padding: 3px 7px;
+    cursor: pointer;
+    border-radius: 1px;
+    opacity: 0;
+    transition: opacity 120ms, color 120ms, border-color 120ms;
+    backdrop-filter: blur(4px);
+    z-index: 2;
+  }
+  .copy-micro.is-light {
+    background: rgba(250,248,242,0.8);
+    color: #9B8E82;
+    border-color: #D6C9B8;
+  }
+  *:hover > .copy-micro,
+  .halftone-card:hover .copy-micro,
+  .ascii-card:hover .copy-micro { opacity: 1; }
+  .copy-micro:hover { color: var(--color-tungsten); border-color: var(--color-tungsten); }
+  .copy-micro.is-copied { opacity: 1; color: var(--color-tungsten); border-color: var(--color-tungsten); }
+
+  /* ── Color swatch click-to-copy ── */
+  .color-swatch { cursor: pointer; position: relative; }
+  .color-swatch .copy-micro { top: 4px; right: 0; }
+  .color-swatch:hover .color-swatch__chip { outline: 1px solid var(--color-shadow); outline-offset: 2px; }
+
+  /* ── Badge / btn copy on hover ── */
+  .badge  { position: relative; cursor: pointer; }
+  .btn[class] { position: relative; }
 
   /* ── ASCII sections ── */
   .ascii-section--dark {
