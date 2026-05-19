@@ -1,0 +1,2139 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Contents — Luz de Gas Design Lab"
+  description="Design lab: patterns, ASCII art, typography, and color tokens for Luz de Gas v2."
+  locale="es"
+>
+
+  <!-- ══════════════════════════════════════════════════════
+       HEADER
+       ══════════════════════════════════════════════════════ -->
+  <section class="contents-hero">
+    <div class="layout-container contents-hero__inner">
+      <p class="text-caption contents-hero__label" data-reveal>
+        Design Lab &nbsp;/&nbsp; v2.0
+      </p>
+      <h1 class="text-display contents-hero__title" data-reveal data-delay="1">
+        Contents
+      </h1>
+      <p class="text-subhead contents-hero__sub" data-reveal data-delay="2">
+        Patterns, ASCII art, typography &amp; tokens.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       PATTERN 01 — ARCH LATTICE (Belle Époque, gold)
+       ══════════════════════════════════════════════════════ -->
+  <section class="pattern-block" data-reveal>
+    <div class="pattern-block__canvas">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="archLattice" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+            <rect width="120" height="120" fill="#C4952A"/>
+
+            <!-- ─── Pair 1 (x=2, x=28) — down arc at y=80 ─── -->
+            <line x1="2"  y1="0" x2="2"  y2="120" stroke="#7A5010" stroke-width="2.8"/>
+            <line x1="28" y1="0" x2="28" y2="120" stroke="#7A5010" stroke-width="2.8"/>
+            <path d="M2,80 Q15,96 28,80"  fill="none" stroke="#7A5010" stroke-width="2.8"/>
+            <!-- inner lines pair 1 -->
+            <line x1="7"  y1="0" x2="7"  y2="120" stroke="#7A5010" stroke-width="1.5" opacity="0.45"/>
+            <line x1="23" y1="0" x2="23" y2="120" stroke="#7A5010" stroke-width="1.5" opacity="0.45"/>
+            <path d="M7,80 Q15,93 23,80"  fill="none" stroke="#7A5010" stroke-width="1.5" opacity="0.45"/>
+            <!-- innermost pair 1 -->
+            <line x1="12" y1="0" x2="12" y2="120" stroke="#7A5010" stroke-width="1" opacity="0.22"/>
+            <line x1="18" y1="0" x2="18" y2="120" stroke="#7A5010" stroke-width="1" opacity="0.22"/>
+            <path d="M12,80 Q15,90 18,80"  fill="none" stroke="#7A5010" stroke-width="1" opacity="0.22"/>
+
+            <!-- ─── Pair 2 (x=32, x=58) — up arc at y=40 ─── -->
+            <line x1="32" y1="0" x2="32" y2="120" stroke="#7A5010" stroke-width="2.8"/>
+            <line x1="58" y1="0" x2="58" y2="120" stroke="#7A5010" stroke-width="2.8"/>
+            <path d="M32,40 Q45,24 58,40" fill="none" stroke="#7A5010" stroke-width="2.8"/>
+            <line x1="37" y1="0" x2="37" y2="120" stroke="#7A5010" stroke-width="1.5" opacity="0.45"/>
+            <line x1="53" y1="0" x2="53" y2="120" stroke="#7A5010" stroke-width="1.5" opacity="0.45"/>
+            <path d="M37,40 Q45,27 53,40" fill="none" stroke="#7A5010" stroke-width="1.5" opacity="0.45"/>
+            <line x1="42" y1="0" x2="42" y2="120" stroke="#7A5010" stroke-width="1" opacity="0.22"/>
+            <line x1="48" y1="0" x2="48" y2="120" stroke="#7A5010" stroke-width="1" opacity="0.22"/>
+            <path d="M42,40 Q45,30 48,40" fill="none" stroke="#7A5010" stroke-width="1" opacity="0.22"/>
+
+            <!-- ─── Pair 3 (x=62, x=88) — down arc at y=80 ─── -->
+            <line x1="62" y1="0" x2="62" y2="120" stroke="#7A5010" stroke-width="2.8"/>
+            <line x1="88" y1="0" x2="88" y2="120" stroke="#7A5010" stroke-width="2.8"/>
+            <path d="M62,80 Q75,96 88,80" fill="none" stroke="#7A5010" stroke-width="2.8"/>
+            <line x1="67" y1="0" x2="67" y2="120" stroke="#7A5010" stroke-width="1.5" opacity="0.45"/>
+            <line x1="83" y1="0" x2="83" y2="120" stroke="#7A5010" stroke-width="1.5" opacity="0.45"/>
+            <path d="M67,80 Q75,93 83,80" fill="none" stroke="#7A5010" stroke-width="1.5" opacity="0.45"/>
+            <line x1="72" y1="0" x2="72" y2="120" stroke="#7A5010" stroke-width="1" opacity="0.22"/>
+            <line x1="78" y1="0" x2="78" y2="120" stroke="#7A5010" stroke-width="1" opacity="0.22"/>
+            <path d="M72,80 Q75,90 78,80" fill="none" stroke="#7A5010" stroke-width="1" opacity="0.22"/>
+
+            <!-- ─── Pair 4 (x=92, x=118) — up arc at y=40 ─── -->
+            <line x1="92"  y1="0" x2="92"  y2="120" stroke="#7A5010" stroke-width="2.8"/>
+            <line x1="118" y1="0" x2="118" y2="120" stroke="#7A5010" stroke-width="2.8"/>
+            <path d="M92,40 Q105,24 118,40" fill="none" stroke="#7A5010" stroke-width="2.8"/>
+            <line x1="97"  y1="0" x2="97"  y2="120" stroke="#7A5010" stroke-width="1.5" opacity="0.45"/>
+            <line x1="113" y1="0" x2="113" y2="120" stroke="#7A5010" stroke-width="1.5" opacity="0.45"/>
+            <path d="M97,40 Q105,27 113,40" fill="none" stroke="#7A5010" stroke-width="1.5" opacity="0.45"/>
+            <line x1="102" y1="0" x2="102" y2="120" stroke="#7A5010" stroke-width="1" opacity="0.22"/>
+            <line x1="108" y1="0" x2="108" y2="120" stroke="#7A5010" stroke-width="1" opacity="0.22"/>
+            <path d="M102,40 Q105,30 108,40" fill="none" stroke="#7A5010" stroke-width="1" opacity="0.22"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#archLattice)"/>
+      </svg>
+    </div>
+    <div class="pattern-block__label">
+      <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 01</span>
+      <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Arch Lattice</span>
+      <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">CSS SVG · Belle Époque · or #C4952A</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       PATTERN 02 — DAMASK LATTICE (Belle Époque, ivoire)
+       ══════════════════════════════════════════════════════ -->
+  <section class="pattern-block pattern-damask" data-reveal>
+    <div class="pattern-block__canvas pattern-block__canvas--light">
+      <div class="damask-fill"></div>
+    </div>
+    <div class="pattern-block__label">
+      <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 02</span>
+      <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Damask Lattice</span>
+      <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">CSS gradient · ivoire bg · or 10% overlay</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       PATTERN 03 — PINSTRIPE (dark)
+       ══════════════════════════════════════════════════════ -->
+  <section class="pattern-block pattern-pinstripe" data-reveal>
+    <div class="pattern-block__canvas">
+      <div class="pinstripe-fill"></div>
+    </div>
+    <div class="pattern-block__label">
+      <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 03</span>
+      <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Pinstripe</span>
+      <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">CSS repeating-linear-gradient · dentelle 15% · 40px</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       PATTERN 04 — GRAIN (dark, noise texture)
+       ══════════════════════════════════════════════════════ -->
+  <section class="pattern-block" data-reveal>
+    <div class="pattern-block__canvas">
+      <div class="grain-fill"></div>
+    </div>
+    <div class="pattern-block__label">
+      <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 04</span>
+      <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Grain</span>
+      <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">CSS repeating-linear-gradient noise · dark sections</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       PATTERN 05 — ARCH LATTICE FABRIC (warm beige)
+       ══════════════════════════════════════════════════════ -->
+  <section class="pattern-block" data-reveal>
+    <div class="pattern-block__canvas">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="archFabric" x="0" y="0" width="120" height="150" patternUnits="userSpaceOnUse">
+            <rect width="120" height="150" fill="#C8BEAD"/>
+            <!-- DOWN ARCH cx=30: 4 nested U-paths, deepest outer -->
+            <path d="M5,0 L5,100 Q5,125 30,125 Q55,125 55,100 L55,0"   fill="none" stroke="#DDD5C8" stroke-width="2.4"/>
+            <path d="M11,0 L11,100 Q11,120 30,120 Q49,120 49,100 L49,0" fill="none" stroke="#E5DED3" stroke-width="1.7"/>
+            <path d="M16,0 L16,100 Q16,115 30,115 Q44,115 44,100 L44,0" fill="none" stroke="#ECE8E0" stroke-width="1.2"/>
+            <path d="M21,0 L21,101 Q21,110 30,110 Q39,110 39,101 L39,0" fill="none" stroke="#F4F1EB" stroke-width="0.8"/>
+            <!-- UP ARCH cx=90: 4 nested inverted-U paths -->
+            <path d="M65,150 L65,50 Q65,25 90,25 Q115,25 115,50 L115,150"   fill="none" stroke="#DDD5C8" stroke-width="2.4"/>
+            <path d="M71,150 L71,50 Q71,31 90,31 Q109,31 109,50 L109,150" fill="none" stroke="#E5DED3" stroke-width="1.7"/>
+            <path d="M76,150 L76,50 Q76,37 90,37 Q104,37 104,50 L104,150" fill="none" stroke="#ECE8E0" stroke-width="1.2"/>
+            <path d="M81,150 L81,50 Q81,42 90,42 Q99,42 99,50 L99,150"   fill="none" stroke="#F4F1EB" stroke-width="0.8"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#archFabric)"/>
+      </svg>
+    </div>
+    <div class="pattern-block__label">
+      <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 05</span>
+      <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Arch Lattice Fabric</span>
+      <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">SVG nested arcs · 4 layers · warm beige</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       PATTERN 06 — ARCH LATTICE DARK (void + or)
+       ══════════════════════════════════════════════════════ -->
+  <section class="pattern-block" data-reveal>
+    <div class="pattern-block__canvas">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="archDark" x="0" y="0" width="120" height="150" patternUnits="userSpaceOnUse">
+            <rect width="120" height="150" fill="#0F0F0F"/>
+            <path d="M5,0 L5,100 Q5,125 30,125 Q55,125 55,100 L55,0"   fill="none" stroke="#4A3820" stroke-width="2.4"/>
+            <path d="M11,0 L11,100 Q11,120 30,120 Q49,120 49,100 L49,0" fill="none" stroke="#7A6030" stroke-width="1.7"/>
+            <path d="M16,0 L16,100 Q16,115 30,115 Q44,115 44,100 L44,0" fill="none" stroke="#A4843C" stroke-width="1.2"/>
+            <path d="M21,0 L21,101 Q21,110 30,110 Q39,110 39,101 L39,0" fill="none" stroke="#C9A96E" stroke-width="0.8"/>
+            <path d="M65,150 L65,50 Q65,25 90,25 Q115,25 115,50 L115,150"   fill="none" stroke="#4A3820" stroke-width="2.4"/>
+            <path d="M71,150 L71,50 Q71,31 90,31 Q109,31 109,50 L109,150" fill="none" stroke="#7A6030" stroke-width="1.7"/>
+            <path d="M76,150 L76,50 Q76,37 90,37 Q104,37 104,50 L104,150" fill="none" stroke="#A4843C" stroke-width="1.2"/>
+            <path d="M81,150 L81,50 Q81,42 90,42 Q99,42 99,50 L99,150"   fill="none" stroke="#C9A96E" stroke-width="0.8"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#archDark)"/>
+      </svg>
+    </div>
+    <div class="pattern-block__label">
+      <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 06</span>
+      <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Arch Lattice Dark</span>
+      <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">SVG nested arcs · or gradient · void</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       PATTERN 07 — ARCH LATTICE BORDEAUX (theatrical)
+       ══════════════════════════════════════════════════════ -->
+  <section class="pattern-block" data-reveal>
+    <div class="pattern-block__canvas">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="archBordeaux" x="0" y="0" width="120" height="150" patternUnits="userSpaceOnUse">
+            <rect width="120" height="150" fill="#8B1C3A"/>
+            <path d="M5,0 L5,100 Q5,125 30,125 Q55,125 55,100 L55,0"   fill="none" stroke="#6B1030" stroke-width="2.4"/>
+            <path d="M11,0 L11,100 Q11,120 30,120 Q49,120 49,100 L49,0" fill="none" stroke="#C4905A" stroke-width="1.7"/>
+            <path d="M16,0 L16,100 Q16,115 30,115 Q44,115 44,100 L44,0" fill="none" stroke="#D9AE5C" stroke-width="1.2"/>
+            <path d="M21,0 L21,101 Q21,110 30,110 Q39,110 39,101 L39,0" fill="none" stroke="#EDD98A" stroke-width="0.8"/>
+            <path d="M65,150 L65,50 Q65,25 90,25 Q115,25 115,50 L115,150"   fill="none" stroke="#6B1030" stroke-width="2.4"/>
+            <path d="M71,150 L71,50 Q71,31 90,31 Q109,31 109,50 L109,150" fill="none" stroke="#C4905A" stroke-width="1.7"/>
+            <path d="M76,150 L76,50 Q76,37 90,37 Q104,37 104,50 L104,150" fill="none" stroke="#D9AE5C" stroke-width="1.2"/>
+            <path d="M81,150 L81,50 Q81,42 90,42 Q99,42 99,50 L99,150"   fill="none" stroke="#EDD98A" stroke-width="0.8"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#archBordeaux)"/>
+      </svg>
+    </div>
+    <div class="pattern-block__label">
+      <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 07</span>
+      <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Arch Lattice Bordeaux</span>
+      <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">SVG nested arcs · or-glow gradient · bordeaux</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       PATTERN 08 — ARCH LATTICE BELLE ÉPOQUE (ivory + or)
+       ══════════════════════════════════════════════════════ -->
+  <section class="pattern-block pattern-damask" data-reveal>
+    <div class="pattern-block__canvas pattern-block__canvas--light">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="archBE" x="0" y="0" width="120" height="150" patternUnits="userSpaceOnUse">
+            <rect width="120" height="150" fill="#FAF8F2"/>
+            <path d="M5,0 L5,100 Q5,125 30,125 Q55,125 55,100 L55,0"   fill="none" stroke="#D6C9B8" stroke-width="2.4"/>
+            <path d="M11,0 L11,100 Q11,120 30,120 Q49,120 49,100 L49,0" fill="none" stroke="#C8A84B" stroke-width="1.7" opacity="0.7"/>
+            <path d="M16,0 L16,100 Q16,115 30,115 Q44,115 44,100 L44,0" fill="none" stroke="#C8A84B" stroke-width="1.2" opacity="0.5"/>
+            <path d="M21,0 L21,101 Q21,110 30,110 Q39,110 39,101 L39,0" fill="none" stroke="#9B7A2E" stroke-width="0.8" opacity="0.6"/>
+            <path d="M65,150 L65,50 Q65,25 90,25 Q115,25 115,50 L115,150"   fill="none" stroke="#D6C9B8" stroke-width="2.4"/>
+            <path d="M71,150 L71,50 Q71,31 90,31 Q109,31 109,50 L109,150" fill="none" stroke="#C8A84B" stroke-width="1.7" opacity="0.7"/>
+            <path d="M76,150 L76,50 Q76,37 90,37 Q104,37 104,50 L104,150" fill="none" stroke="#C8A84B" stroke-width="1.2" opacity="0.5"/>
+            <path d="M81,150 L81,50 Q81,42 90,42 Q99,42 99,50 L99,150"   fill="none" stroke="#9B7A2E" stroke-width="0.8" opacity="0.6"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#archBE)"/>
+      </svg>
+    </div>
+    <div class="pattern-block__label">
+      <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 08</span>
+      <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Arch Lattice Belle Époque</span>
+      <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">SVG nested arcs · dentelle + or · ivoire</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       PATTERN 09 — DIAMOND TRELLIS (Belle Époque, or on charbon)
+       ══════════════════════════════════════════════════════ -->
+  <section class="pattern-block" data-reveal>
+    <div class="pattern-block__canvas">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="trellis" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+            <rect width="80" height="80" fill="#1A1714"/>
+            <!-- Main diagonal grid -->
+            <line x1="0" y1="0" x2="80" y2="80" stroke="#6A5530" stroke-width="1.8"/>
+            <line x1="80" y1="0" x2="0" y2="80" stroke="#6A5530" stroke-width="1.8"/>
+            <!-- Tile-edge continuations -->
+            <line x1="0" y1="80" x2="80" y2="160" stroke="#6A5530" stroke-width="1.8"/>
+            <line x1="80" y1="80" x2="160" y2="0" stroke="#6A5530" stroke-width="1.8"/>
+            <!-- Nested diamonds at center (40,40) -->
+            <polygon points="40,12 68,40 40,68 12,40" fill="none" stroke="#A4843C" stroke-width="1.5"/>
+            <polygon points="40,22 58,40 40,58 22,40" fill="none" stroke="#C8A84B" stroke-width="1.1"/>
+            <polygon points="40,30 50,40 40,50 30,40" fill="none" stroke="#EDD98A" stroke-width="0.7"/>
+            <!-- Corner diamonds (appear at tile edges) -->
+            <polygon points="0,-28 28,0 0,28 -28,0"  fill="none" stroke="#A4843C" stroke-width="1.5"/>
+            <polygon points="80,-28 108,0 80,28 52,0" fill="none" stroke="#A4843C" stroke-width="1.5"/>
+            <polygon points="0,52 28,80 0,108 -28,80" fill="none" stroke="#A4843C" stroke-width="1.5"/>
+            <polygon points="80,52 108,80 80,108 52,80" fill="none" stroke="#A4843C" stroke-width="1.5"/>
+            <!-- Center accent dot -->
+            <circle cx="40" cy="40" r="2" fill="#C8A84B" opacity="0.6"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#trellis)"/>
+      </svg>
+    </div>
+    <div class="pattern-block__label">
+      <span class="text-caption" style="color: var(--color-smoke); letter-spacing: 0.14em;">PATTERN 09</span>
+      <span class="text-caption" style="color: var(--color-ghost); margin-left: 16px;">Diamond Trellis</span>
+      <span class="text-caption" style="color: var(--color-smoke); margin-left: 16px;">SVG nested diamonds · or · charbon · Belle Époque</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       ASCII ART — DARK SECTION (gold on charbon)
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section ascii-section ascii-section--dark">
+    <div class="layout-container">
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">ASCII Frames — Dark</span>
+        <div class="section-label__line"></div>
+      </div>
+
+      <div class="ascii-grid" data-reveal data-delay="1">
+
+        <!-- Event frame, gold stroke -->
+        <div class="ascii-card">
+          <pre class="ascii ascii--or">╔══════════════════════════════╗
+║ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ║
+║                              ║
+║   ✦  LUZ DE GAS   ✦        ║
+║   SALA PRINCIPAL             ║
+║                              ║
+║   21 MAY — 23:59             ║
+║   MIMUS                      ║
+║                              ║
+║ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ║
+╚══════════════════════════════╝</pre>
+          <p class="ascii-label">Event frame · or stroke</p>
+        </div>
+
+        <!-- Stage ASCII art -->
+        <div class="ascii-card">
+          <pre class="ascii ascii--or-dim">     · · · · · · · · · · · ·
+    ·                         ·
+   ·   ╔═══════════════════╗   ·
+  ·    ║  ▌▌  ESCENA  ▐▐   ║    ·
+  ·    ║  ▌▌▌▌▌▌▌▌▌▌▌▐▐   ║    ·
+  ·    ╚═══════════════════╝    ·
+   ·                           ·
+    ·   ░ ░ ░ ░ ░ ░ ░ ░ ░ ░   ·
+     · ░ ░ ░ ░ ░ ░ ░ ░ ░ ░ · ·
+      · · · · · · · · · · · ·</pre>
+          <p class="ascii-label">Stage diagram · or-dim</p>
+        </div>
+
+        <!-- Venue capacity box -->
+        <div class="ascii-card">
+          <pre class="ascii ascii--or">┌─────────────────────────────┐
+│                             │
+│   SALA PRINCIPAL            │
+│   ─────────────────         │
+│   Aforo   850 personas      │
+│   Sound   L-Acoustics KARA  │
+│   Light   GrandMA3          │
+│   Stage   Teatro + pie      │
+│                             │
+│   C/ Muntaner 246  ·  BCN   │
+└─────────────────────────────┘</pre>
+          <p class="ascii-label">Info card · dentelle stroke</p>
+        </div>
+
+        <!-- Ornamental frame -->
+        <div class="ascii-card">
+          <pre class="ascii ascii--glow">
+╔══╦════════════════════╦══╗
+╠══╣                    ╠══╣
+║  ║  ✦  BARCELONA  ✦  ║  ║
+║  ║   Desde 1995       ║  ║
+║  ║   30+ años         ║  ║
+║  ║   3 espacios       ║  ║
+╠══╣                    ╠══╣
+╚══╩════════════════════╩══╝</pre>
+          <p class="ascii-label">Heritage frame · or-glow</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       ASCII ART — LIGHT SECTION (noir/sepia on ivoire)
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section ascii-section ascii-section--light">
+    <div class="layout-container">
+      <div class="section-label section-label--light" data-reveal>
+        <span class="section-label__text" style="color: #6B5C4E;">ASCII Frames — Light</span>
+        <div class="section-label__line" style="background: #D6C9B8;"></div>
+      </div>
+
+      <div class="ascii-grid" data-reveal data-delay="1">
+
+        <!-- Lace frame on ivoire -->
+        <div class="ascii-card ascii-card--light">
+          <pre class="ascii ascii--sepia">┌─────────────────────────┐
+│ · · · · · · · · · · · · │
+│                          │
+│     SALA PRINCIPAL       │
+│     ─ ─ ─ ─ ─ ─ ─ ─    │
+│     850 personas         │
+│     Barcelona · 1995     │
+│                          │
+│ · · · · · · · · · · · · │
+└─────────────────────────┘</pre>
+          <p class="ascii-label ascii-label--light">Lace frame · ivoire bg · sepia text</p>
+        </div>
+
+        <!-- Ornamental dividers showcase -->
+        <div class="ascii-card ascii-card--light">
+          <pre class="ascii ascii--or-be">◆ ──────────────────────── ◆
+
+❧ ·  ·  ·  ·  ·  ·  ·  ❧
+
+━━━━━━━━ ✦ ━━━━━━━━━━━━━
+
+· · · · · · · · · · · · ·
+
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌</pre>
+          <p class="ascii-label ascii-label--light">Ornamental dividers · all variants</p>
+        </div>
+
+        <!-- Belle Époque event card -->
+        <div class="ascii-card ascii-card--light">
+          <pre class="ascii ascii--bordeaux">╔══════════════════════════╗
+║  ◆  TARDET  ◆            ║
+║  CLOSING TEMPORADA       ║
+║  ─ ─ ─ ─ ─ ─ ─ ─ ─      ║
+║  23 MAY · SALA B         ║
+║  18:00 — 23:30           ║
+║  +18  ·  Pop / Dance     ║
+╚══════════════════════════╝</pre>
+          <p class="ascii-label ascii-label--light">Event card · bordeaux accent</p>
+        </div>
+
+        <!-- ASCII image — arch pattern reference -->
+        <div class="ascii-card ascii-card--light">
+          <pre class="ascii ascii--sepia"> ╓─╖ ╓─╖ ╓─╖ ╓─╖ ╓─╖
+ ║ ║ ║ ║ ║ ║ ║ ║ ║ ║
+ ║ ╚═╝ ╚═╝ ╚═╝ ╚═╝ ║
+ ║ ╔═╗ ╔═╗ ╔═╗ ╔═╗ ║
+ ║ ║ ║ ║ ║ ║ ║ ║ ║ ║
+ ╙─╜ ╙─╜ ╙─╜ ╙─╜ ╙─╜
+ · arch lattice · ref ·</pre>
+          <p class="ascii-label ascii-label--light">Arch lattice ASCII · pattern ref</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       HALFTONE WAVES
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section halftone-section">
+    <div class="layout-container">
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Halftone Waves</span>
+        <div class="section-label__line"></div>
+      </div>
+
+      <p class="halftone-group-label" data-reveal>Interference</p>
+      <div class="halftone-grid" data-reveal data-delay="1">
+        <div class="halftone-card">
+          <canvas id="waveA"></canvas>
+          <p class="halftone-label">Dark · tungsten on void</p>
+        </div>
+        <div class="halftone-card halftone-card--light">
+          <canvas id="waveB"></canvas>
+          <p class="halftone-label halftone-label--light">Arch Form · noir on ivoire</p>
+        </div>
+        <div class="halftone-card">
+          <canvas id="waveC"></canvas>
+          <p class="halftone-label">Theatrical · bordeaux → or · velvet</p>
+        </div>
+      </div>
+
+      <p class="halftone-group-label" data-reveal style="margin-top:56px;">Minimal</p>
+      <div class="halftone-grid" data-reveal data-delay="1">
+        <div class="halftone-card">
+          <canvas id="waveD"></canvas>
+          <p class="halftone-label">Diagonal stripes · ghost on void</p>
+        </div>
+        <div class="halftone-card">
+          <canvas id="waveE"></canvas>
+          <p class="halftone-label">Radial rings · ghost on void</p>
+        </div>
+        <div class="halftone-card halftone-card--light">
+          <canvas id="waveF"></canvas>
+          <p class="halftone-label halftone-label--light">Corner fade · noir on ivoire</p>
+        </div>
+      </div>
+
+      <p class="halftone-group-label" data-reveal style="margin-top:56px;">Belle Époque</p>
+      <div class="halftone-grid" data-reveal data-delay="1">
+        <div class="halftone-card halftone-card--bordeaux">
+          <canvas id="waveG"></canvas>
+          <p class="halftone-label halftone-label--bordeaux">Curtain drape · or on bordeaux</p>
+        </div>
+        <div class="halftone-card halftone-card--light">
+          <canvas id="waveH"></canvas>
+          <p class="halftone-label halftone-label--light">Medallion · or on ivoire</p>
+        </div>
+        <div class="halftone-card halftone-card--charbon">
+          <canvas id="waveI"></canvas>
+          <p class="halftone-label halftone-label--charbon">Ornament · or-glow on charbon</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       DIVIDERS & ORNAMENTAL RULES
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section dividers-section">
+    <div class="layout-container">
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Dividers & Ornamental Rules</span>
+        <div class="section-label__line"></div>
+      </div>
+      <div class="dividers-list" data-reveal data-delay="1">
+
+        <div class="divider-row">
+          <div class="divider-rule rule-simple"></div>
+          <span class="divider-meta">Simple · 1px ghost 20%</span>
+        </div>
+
+        <div class="divider-row">
+          <div class="divider-rule rule-double"></div>
+          <span class="divider-meta">Double · 3px + 1px · 6px gap</span>
+        </div>
+
+        <div class="divider-row">
+          <div class="divider-rule rule-thick-thin"></div>
+          <span class="divider-meta">Thick-thin · 2px + 1px · 3px gap</span>
+        </div>
+
+        <div class="divider-row">
+          <div class="divider-rule rule-gradient"></div>
+          <span class="divider-meta">Gradient fade · void → ghost → void</span>
+        </div>
+
+        <div class="divider-row">
+          <div class="divider-rule rule-dot-diamond">
+            <span class="rule-ornament">◆</span>
+          </div>
+          <span class="divider-meta">Diamond ornament · or accent</span>
+        </div>
+
+        <div class="divider-row">
+          <div class="divider-rule rule-be">
+            <span class="rule-be-text">◆ ─────────────────── ◆</span>
+          </div>
+          <span class="divider-meta">Belle Époque · or · Cormorant</span>
+        </div>
+
+        <div class="divider-row">
+          <div class="divider-rule rule-ascii">
+            <span class="rule-ascii-text">━━━━━━━━━━━━ ✦ ━━━━━━━━━━━━</span>
+          </div>
+          <span class="divider-meta">ASCII ornament · mono · tungsten</span>
+        </div>
+
+        <div class="divider-row">
+          <div class="divider-rule rule-dashes"></div>
+          <span class="divider-meta">Dashed · 8px dash · 4px gap</span>
+        </div>
+
+        <div class="divider-row">
+          <div class="divider-rule rule-dots"></div>
+          <span class="divider-meta">Dotted · 2px dot · 6px gap</span>
+        </div>
+
+        <div class="divider-row">
+          <div class="divider-rule rule-corner-marks">
+            <span class="corner-mark corner-mark--tl"></span>
+            <span class="corner-mark corner-mark--tr"></span>
+            <span class="corner-mark corner-mark--bl"></span>
+            <span class="corner-mark corner-mark--br"></span>
+          </div>
+          <span class="divider-meta">Corner marks · section delimiter</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       BADGES & TAGS
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section badges-section">
+    <div class="layout-container">
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Badges & Tags</span>
+        <div class="section-label__line"></div>
+      </div>
+
+      <p class="halftone-group-label" data-reveal style="margin-top: 32px;">Status</p>
+      <div class="badges-row" data-reveal data-delay="1">
+        <span class="badge badge-sold-out">Agotado</span>
+        <span class="badge badge-live"><span class="badge-dot"></span>En directo</span>
+        <span class="badge badge-tonight">Esta noche</span>
+        <span class="badge badge-soon">Próximamente</span>
+        <span class="badge badge-free">Entrada libre</span>
+        <span class="badge badge-new">Nuevo</span>
+        <span class="badge badge-limited">Últimas entradas</span>
+        <span class="badge badge-cancelled">Cancelado</span>
+      </div>
+
+      <p class="halftone-group-label" data-reveal style="margin-top: 40px;">Genre / Category</p>
+      <div class="badges-row" data-reveal data-delay="1">
+        <span class="badge badge-genre">Jazz</span>
+        <span class="badge badge-genre">Rock</span>
+        <span class="badge badge-genre">Electrónica</span>
+        <span class="badge badge-genre">Pop</span>
+        <span class="badge badge-genre">Flamenco</span>
+        <span class="badge badge-genre">Clásica</span>
+        <span class="badge badge-genre">Indie</span>
+        <span class="badge badge-genre">Reggaeton</span>
+      </div>
+
+      <p class="halftone-group-label" data-reveal style="margin-top: 40px;">Age / Venue</p>
+      <div class="badges-row" data-reveal data-delay="1">
+        <span class="badge badge-age">+18</span>
+        <span class="badge badge-age">+21</span>
+        <span class="badge badge-venue-a">Sala Principal</span>
+        <span class="badge badge-venue-b">Sala B</span>
+        <span class="badge badge-venue-c">Jardín</span>
+        <span class="badge badge-or-outline">VIP</span>
+        <span class="badge badge-time">23:59</span>
+        <span class="badge badge-price">20 €</span>
+      </div>
+
+      <p class="halftone-group-label" data-reveal style="margin-top: 40px;">Belle Époque tags</p>
+      <div class="badges-row badges-row--light" data-reveal data-delay="1">
+        <span class="badge badge-be-bordeaux">Agotado</span>
+        <span class="badge badge-be-or">Esta noche</span>
+        <span class="badge badge-be-ghost">Jazz · Pop</span>
+        <span class="badge badge-be-stamp">Entrada libre</span>
+        <span class="badge badge-be-cut">+18</span>
+        <span class="badge badge-be-arch">Sala Principal</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       BUTTONS & FRAMES
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section btn-section">
+    <div class="layout-container">
+
+      <!-- ── Row 1: Current — SIC corner circles ── -->
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">01 · Corner Circles — SIC Pattern (current)</span>
+        <div class="section-label__line"></div>
+      </div>
+      <div class="btn-row" data-reveal data-delay="1">
+        <a href="#" class="btn btn-primary">
+          <span class="c1"></span><span class="c2"></span>
+          <span class="c3"></span><span class="c4"></span>
+          Ver Agenda
+        </a>
+        <a href="#" class="btn btn-secondary">
+          <span class="c1"></span><span class="c2"></span>
+          <span class="c3"></span><span class="c4"></span>
+          Nuestros Locales
+        </a>
+        <a href="#" class="btn btn-sold-out">Agotado</a>
+        <span class="btn-note">Primary · Secondary · Sold out</span>
+      </div>
+
+      <!-- ── Row 2: Belle Époque — Corner arcs ── -->
+      <div class="section-label" style="margin-top: 56px;" data-reveal>
+        <span class="section-label__text">02 · Corner Arcs — Belle Époque</span>
+        <div class="section-label__line"></div>
+      </div>
+      <div class="btn-row" data-reveal data-delay="1">
+        <a href="#" class="btn btn-be-bordeaux">Ver Agenda</a>
+        <a href="#" class="btn btn-be-dark">Nuestros Locales</a>
+        <a href="#" class="btn btn-be-or">Entradas</a>
+        <a href="#" class="btn btn-be-ghost">Historia</a>
+        <span class="btn-note">Bordeaux · Dark · Or · Ghost</span>
+      </div>
+
+      <!-- ── Row 3: Ticket — concave corners ── -->
+      <div class="section-label" style="margin-top: 56px;" data-reveal>
+        <span class="section-label__text">03 · Ticket — Concave Corners</span>
+        <div class="section-label__line"></div>
+      </div>
+      <div class="btn-row" data-reveal data-delay="1">
+        <a href="#" class="btn btn-ticket-light">Ver Agenda</a>
+        <a href="#" class="btn btn-ticket-dark">Nuestros Locales</a>
+        <a href="#" class="btn btn-ticket-or">Entradas</a>
+        <a href="#" class="btn btn-ticket-bordeaux">Agotado</a>
+        <span class="btn-note">Light · Dark · Or · Bordeaux</span>
+      </div>
+
+      <!-- ── Row 4: Cut corners — diagonal clip ── -->
+      <div class="section-label" style="margin-top: 56px;" data-reveal>
+        <span class="section-label__text">04 · Cut Corners — Diagonal</span>
+        <div class="section-label__line"></div>
+      </div>
+      <div class="btn-row" data-reveal data-delay="1">
+        <a href="#" class="btn btn-cut-primary">Ver Agenda</a>
+        <a href="#" class="btn btn-cut-ghost">Nuestros Locales</a>
+        <a href="#" class="btn btn-cut-top">Entradas</a>
+        <a href="#" class="btn btn-cut-deep">Historia</a>
+        <span class="btn-note">All corners · Ghost · Top-right only · Deep cut</span>
+      </div>
+
+      <!-- ── Row 5: Classical frames / labels ── -->
+      <div class="section-label" style="margin-top: 56px;" data-reveal>
+        <span class="section-label__text">05 · Classical Frames & Labels</span>
+        <div class="section-label__line"></div>
+      </div>
+      <div class="btn-row" data-reveal data-delay="1">
+        <a href="#" class="btn btn-double-border">Ver Agenda</a>
+        <a href="#" class="btn btn-bracket">[ Nuestros Locales ]</a>
+        <a href="#" class="btn btn-stamp">Entradas</a>
+        <a href="#" class="btn btn-arch">Historia</a>
+        <span class="btn-note">Double border · Bracket · Stamp (dashed) · Arch top</span>
+      </div>
+
+      <!-- ── Row 6: Minimal / editorial ── -->
+      <div class="section-label" style="margin-top: 56px;" data-reveal>
+        <span class="section-label__text">06 · Minimal & Editorial</span>
+        <div class="section-label__line"></div>
+      </div>
+      <div class="btn-row" data-reveal data-delay="1">
+        <a href="#" class="btn btn-underline">Ver Agenda</a>
+        <a href="#" class="btn btn-tag">Entradas →</a>
+        <a href="#" class="btn btn-pill-or">Ver Agenda</a>
+        <a href="#" class="btn btn-pill-ghost">Nuestros Locales</a>
+        <span class="btn-note">Underline · Tag/label · Pill or · Pill ghost</span>
+      </div>
+
+      <!-- ── LARGE FRAME SHAPES ── -->
+      <div class="section-label" style="margin-top: 80px;" data-reveal>
+        <span class="section-label__text">Frame Shapes — Large containers</span>
+        <div class="section-label__line"></div>
+      </div>
+      <div class="frames-grid" data-reveal data-delay="1">
+
+        <!-- Ticket frame large -->
+        <div class="frame frame-ticket-lg">
+          <span class="frame-label text-caption">Ticket Frame</span>
+        </div>
+
+        <!-- Arch frame -->
+        <div class="frame frame-arch-lg">
+          <span class="frame-label text-caption">Arch Frame</span>
+        </div>
+
+        <!-- Corner arc frame -->
+        <div class="frame frame-corner-arc-lg">
+          <span class="frame-label text-caption">Corner Arc Frame</span>
+        </div>
+
+        <!-- Double border frame -->
+        <div class="frame frame-double-lg">
+          <span class="frame-label text-caption">Double Border Frame</span>
+        </div>
+
+        <!-- Cut corner frame -->
+        <div class="frame frame-cut-lg">
+          <span class="frame-label text-caption">Cut Corner Frame</span>
+        </div>
+
+        <!-- Stamp frame -->
+        <div class="frame frame-stamp-lg">
+          <span class="frame-label text-caption">Stamp / Perforated Frame</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       TYPOGRAPHY SCALE
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section typo-section">
+    <div class="layout-container">
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Typography</span>
+        <div class="section-label__line"></div>
+      </div>
+
+      <div class="typo-rows">
+
+        <div class="typo-row" data-reveal>
+          <span class="typo-meta">Display · Playfair · clamp(2.5–6rem) · 400</span>
+          <div class="typo-sample text-display">La escena <em>es aquí.</em></div>
+        </div>
+
+        <div class="typo-row" data-reveal>
+          <span class="typo-meta">Headline · Playfair · clamp(1.5–3rem) · 400</span>
+          <div class="typo-sample text-headline">Desde 1995, Barcelona.</div>
+        </div>
+
+        <div class="typo-row" data-reveal>
+          <span class="typo-meta">Subhead · Playfair · clamp(1.1–1.5rem) · 400 italic</span>
+          <div class="typo-sample text-subhead"><em>Una sala de concerts con alma de teatro.</em></div>
+        </div>
+
+        <div class="typo-row" data-reveal>
+          <span class="typo-meta">Body · Playfair · 1rem · 400 · 1.7 lh</span>
+          <div class="typo-sample text-body" style="max-width: 560px; color: var(--color-mist);">
+            Música en vivo, club y teatro en el corazón de Barcelona. Tres espacios únicos, un solo espíritu.
+          </div>
+        </div>
+
+        <div class="typo-row" data-reveal>
+          <span class="typo-meta">Mono · JetBrains · 0.75rem · 400 · 0.08em ls</span>
+          <div class="typo-sample text-mono" style="color: var(--color-tungsten);">21 MAY — 23:59 · SALA PRINCIPAL · +21 · AGOTADO</div>
+        </div>
+
+        <div class="typo-row" data-reveal>
+          <span class="typo-meta">Caption · JetBrains · 0.65rem · 400 · 0.1em ls</span>
+          <div class="typo-sample text-caption" style="color: var(--color-smoke);">
+            DESDE 1995 &nbsp;·&nbsp; BARCELONA &nbsp;·&nbsp; C/ MUNTANER 246 &nbsp;·&nbsp; 850 AFORO
+          </div>
+        </div>
+
+        <div class="typo-row" data-reveal>
+          <span class="typo-meta">Nav · JetBrains · 0.7rem · 500 · uppercase · 0.12em ls</span>
+          <div class="typo-sample text-nav" style="color: var(--color-mist);">Agenda &nbsp; Locales &nbsp; Historia &nbsp; Entradas</div>
+        </div>
+
+      </div>
+
+      <!-- Belle Époque type comparison -->
+      <div class="section-label" style="margin-top: 80px;" data-reveal>
+        <span class="section-label__text">Typography · Belle Époque variant</span>
+        <div class="section-label__line"></div>
+      </div>
+
+      <div class="be-typo-block" data-reveal data-delay="1">
+        <p class="be-display">La escena <em>es aquí.</em></p>
+        <p class="be-meta">Cormorant Garamond · 300 italic · clamp(3.5–7.5rem)</p>
+        <p class="be-headline" style="margin-top: 32px;">Desde 1995 — Barcelona</p>
+        <p class="be-meta">Cormorant Garamond · 400 · clamp(2–4rem)</p>
+        <p class="be-subhead" style="margin-top: 16px;"><em>Una sala de concerts amb ànima de teatre.</em></p>
+        <p class="be-meta">Cormorant Garamond · 300 italic · clamp(1.25–2rem)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       COLOR TOKENS
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section" style="background: var(--color-velvet);">
+    <div class="layout-container">
+
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Color Tokens — Dark Theatrical</span>
+        <div class="section-label__line"></div>
+      </div>
+
+      <div class="color-grid" data-reveal data-delay="1">
+        {[
+          { name: 'void',          hex: '#0F0F0F', label: 'Page base' },
+          { name: 'velvet',        hex: '#141210', label: 'Alternate sections' },
+          { name: 'stage',         hex: '#1A1814', label: 'Cards, panels' },
+          { name: 'curtain',       hex: '#23201B', label: 'Borders, hover' },
+          { name: 'shadow',        hex: '#3D3A35', label: 'Dividers' },
+          { name: 'smoke',         hex: '#6A665E', label: 'Tertiary text' },
+          { name: 'mist',          hex: '#9E9A90', label: 'Secondary text' },
+          { name: 'ghost',         hex: '#EDEAE2', label: 'Primary text' },
+          { name: 'tungsten',      hex: '#C9A96E', label: 'Accent — spotlight' },
+          { name: 'tungsten-dim',  hex: '#9E7A3E', label: 'Hover state' },
+          { name: 'tungsten-glow', hex: '#E8D5B0', label: 'Highlights' },
+          { name: 'sold-out',      hex: '#8B3A3A', label: 'Sold out badge' },
+          { name: 'live',          hex: '#6B8F71', label: 'Live / now playing' },
+        ].map(c => (
+          <div class="color-swatch">
+            <div class="color-swatch__chip" style={`background: ${c.hex};`}></div>
+            <div class="color-swatch__info">
+              <span class="color-swatch__name text-caption">{c.name}</span>
+              <span class="color-swatch__hex text-caption" style="color: var(--color-smoke);">{c.hex}</span>
+              <span class="color-swatch__label text-caption" style="color: var(--color-shadow);">{c.label}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="section-label" style="margin-top: 80px;" data-reveal>
+        <span class="section-label__text">Color Tokens — Belle Époque</span>
+        <div class="section-label__line"></div>
+      </div>
+
+      <div class="color-grid" data-reveal data-delay="1">
+        {[
+          { name: 'ivoire',    hex: '#FAF8F2', label: 'Base parchment' },
+          { name: 'craie',     hex: '#EDE7DD', label: 'Alternate section' },
+          { name: 'dentelle',  hex: '#D6C9B8', label: 'Lace borders' },
+          { name: 'poussière', hex: '#B0A898', label: 'Secondary text' },
+          { name: 'sépia',     hex: '#6B5C4E', label: 'Captions' },
+          { name: 'charbon',   hex: '#1A1714', label: 'Dark sections' },
+          { name: 'cendre',    hex: '#2E2924', label: 'Card bg' },
+          { name: 'noir',      hex: '#0D0B0A', label: 'Primary text' },
+          { name: 'or',        hex: '#C8A84B', label: 'Gold accent' },
+          { name: 'or-dim',    hex: '#9B7A2E', label: 'Gold hover' },
+          { name: 'or-glow',   hex: '#EDD98A', label: 'Gold glow' },
+          { name: 'bordeaux',  hex: '#8B1C3A', label: 'Crimson accent' },
+          { name: 'rouge',     hex: '#C5394A', label: 'Vivid red' },
+          { name: 'rose',      hex: '#E8A0A8', label: 'Pastel accent' },
+        ].map(c => (
+          <div class="color-swatch">
+            <div class="color-swatch__chip" style={`background: ${c.hex}; border: 1px solid var(--color-shadow);`}></div>
+            <div class="color-swatch__info">
+              <span class="color-swatch__name text-caption">{c.name}</span>
+              <span class="color-swatch__hex text-caption" style="color: var(--color-smoke);">{c.hex}</span>
+              <span class="color-swatch__label text-caption" style="color: var(--color-shadow);">{c.label}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+
+<script is:inline>
+(function () {
+  function initHalftone() {
+    /* ── Wave A: interference sine waves — dark gold ── */
+    paint('waveA', {
+      bg: '#0F0F0F',
+      sp: 6,
+      wave: function (nx, ny) {
+        var a = Math.sin(nx * Math.PI * 4 + ny * Math.PI * 2) * 0.40;
+        var b = Math.sin(nx * Math.PI * 2 - ny * Math.PI * 5) * 0.35;
+        var c = Math.sin((nx * 1.2 + ny) * Math.PI * 3) * 0.25;
+        return 0.5 + a + b + c;
+      },
+      col: function (_nx, _ny, t) {
+        return 'rgba(201,169,110,' + (0.08 + t * 0.92) + ')';
+      }
+    });
+
+    /* ── Wave B: arch / curtain form — light ivory ── */
+    paint('waveB', {
+      bg: '#FAF8F2',
+      sp: 6,
+      wave: function (nx, ny) {
+        var archY = 0.22 + Math.sin(nx * Math.PI) * 0.48 + Math.sin(nx * Math.PI * 2) * 0.07;
+        var dist = Math.abs(ny - archY);
+        var env = Math.exp(-dist * dist * 20);
+        var rip = 0.5 + 0.5 * Math.cos(dist * Math.PI * 13);
+        var sc  = Math.sin(nx * Math.PI * 9 - ny * Math.PI * 4) * 0.10 * (1 - env);
+        return Math.max(0, env * rip + sc);
+      },
+      col: function (_nx, _ny, t) {
+        return 'rgba(13,11,10,' + (0.06 + t * 0.94) + ')';
+      }
+    });
+
+    /* ── Wave C: theatrical wave — bordeaux → or ── */
+    paint('waveC', {
+      bg: '#141210',
+      sp: 6,
+      wave: function (nx, ny) {
+        var crest = 0.38 + Math.sin(nx * Math.PI * 2.2) * 0.13 + Math.sin(nx * Math.PI * 5) * 0.05;
+        var d = ny - crest;
+        var peak   = Math.exp(-d * d * 22);
+        var bottom = Math.exp(-Math.pow(ny - 0.92, 2) * 28) * 0.38;
+        return Math.min(1, Math.max(0, peak + bottom));
+      },
+      col: function (nx, _ny, t) {
+        var r = Math.round(139 + 61 * nx);
+        var g = Math.round(28  + 140 * nx);
+        var b = Math.round(58  + 17  * nx);
+        return 'rgba(' + r + ',' + g + ',' + b + ',' + (0.12 + t * 0.88) + ')';
+      }
+    });
+
+    /* ── Wave D: minimal diagonal stripes ── */
+    paint('waveD', {
+      bg: '#0F0F0F',
+      sp: 7,
+      wave: function (nx, ny) {
+        return 0.5 + 0.5 * Math.sin((nx - ny) * Math.PI * 5);
+      },
+      col: function (_nx, _ny, t) {
+        return 'rgba(237,234,226,' + (0.04 + t * 0.96) + ')';
+      }
+    });
+
+    /* ── Wave E: minimal concentric rings ── */
+    paint('waveE', {
+      bg: '#0F0F0F',
+      sp: 7,
+      wave: function (nx, ny) {
+        var dx = nx - 0.5, dy = ny - 0.5;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        return 0.5 + 0.5 * Math.cos(dist * Math.PI * 20);
+      },
+      col: function (_nx, _ny, t) {
+        return 'rgba(237,234,226,' + (0.04 + t * 0.96) + ')';
+      }
+    });
+
+    /* ── Wave F: minimal corner-to-corner gradient ── */
+    paint('waveF', {
+      bg: '#FAF8F2',
+      sp: 7,
+      wave: function (nx, ny) {
+        var d = Math.sqrt(nx * nx + ny * ny) / Math.SQRT2;
+        return Math.max(0, 1 - d * 1.12);
+      },
+      col: function (_nx, _ny, t) {
+        return 'rgba(13,11,10,' + (0.04 + t * 0.96) + ')';
+      }
+    });
+
+    /* ── Wave G: Belle Époque curtain drape — or on bordeaux ── */
+    paint('waveG', {
+      bg: '#8B1C3A',
+      sp: 6,
+      wave: function (nx, ny) {
+        var d1 = Math.sin(nx * Math.PI * 7) * 0.28;
+        var d2 = Math.sin(nx * Math.PI * 11 + 0.9) * 0.18;
+        var d3 = Math.sin(nx * Math.PI * 4  - 0.4) * 0.14;
+        var vfade = 0.82 + Math.sin(ny * Math.PI) * 0.18;
+        return Math.max(0, Math.min(1, (0.55 + d1 + d2 + d3) * vfade));
+      },
+      col: function (_nx, _ny, t) {
+        return 'rgba(237,214,138,' + (0.06 + t * 0.94) + ')';
+      }
+    });
+
+    /* ── Wave H: Belle Époque medallion — or on ivoire ── */
+    paint('waveH', {
+      bg: '#FAF8F2',
+      sp: 5,
+      wave: function (nx, ny) {
+        var dx = nx - 0.5, dy = ny - 0.5;
+        var dist  = Math.sqrt(dx * dx + dy * dy);
+        var angle = Math.atan2(dy, dx);
+        var rings  = 0.5 + 0.5 * Math.cos(dist * Math.PI * 18);
+        var petals = 0.62 + 0.38 * Math.cos(angle * 8);
+        var env = Math.max(0, 1 - dist * 2.1);
+        return rings * petals * env + (1 - env) * 0.04;
+      },
+      col: function (_nx, _ny, t) {
+        return 'rgba(200,168,75,' + (0.06 + t * 0.94) + ')';
+      }
+    });
+
+    /* ── Wave I: Belle Époque ornament/lace — or-glow on charbon ── */
+    paint('waveI', {
+      bg: '#1A1714',
+      sp: 5,
+      wave: function (nx, ny) {
+        var w1 = Math.sin(nx * Math.PI * 8  + ny * Math.PI * 4 ) * 0.26;
+        var w2 = Math.sin(nx * Math.PI * 5  - ny * Math.PI * 7 ) * 0.26;
+        var w3 = Math.cos(nx * Math.PI * 13 + ny * Math.PI * 2 ) * 0.16;
+        var w4 = Math.cos(nx * Math.PI * 3  + ny * Math.PI * 10) * 0.16;
+        return Math.max(0, Math.min(1, 0.5 + w1 + w2 + w3 + w4));
+      },
+      col: function (_nx, _ny, t) {
+        return 'rgba(237,217,138,' + (0.05 + t * 0.95) + ')';
+      }
+    });
+  }
+
+  function paint(id, o) {
+    var c = document.getElementById(id);
+    if (!c) return;
+    var p = c.parentElement;
+    var dpr = window.devicePixelRatio || 1;
+    var W = p.clientWidth;
+    var H = p.clientHeight;
+    if (!W || !H) return;
+    c.width  = W * dpr;
+    c.height = H * dpr;
+    c.style.width  = W + 'px';
+    c.style.height = H + 'px';
+    var ctx = c.getContext('2d');
+    ctx.scale(dpr, dpr);
+    var sp = o.sp;
+    ctx.fillStyle = o.bg;
+    ctx.fillRect(0, 0, W, H);
+    for (var y = sp / 2; y < H; y += sp) {
+      for (var x = sp / 2; x < W; x += sp) {
+        var nx = x / W, ny = y / H;
+        var t  = Math.max(0, Math.min(1, o.wave(nx, ny)));
+        var r  = t * (sp / 2 - 0.3);
+        if (r < 0.15) continue;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = o.col(nx, ny, t);
+        ctx.fill();
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      requestAnimationFrame(initHalftone);
+    });
+  } else {
+    requestAnimationFrame(initHalftone);
+  }
+}());
+</script>
+
+</Layout>
+
+<style>
+  /* ══════════════════════════════════════════════════════
+     HALFTONE WAVES
+     ══════════════════════════════════════════════════════ */
+
+  .halftone-section { background: var(--color-void); }
+
+  .halftone-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 860px) {
+    .halftone-grid { grid-template-columns: 1fr; }
+  }
+
+  .halftone-card {
+    aspect-ratio: 3 / 4;
+    position: relative;
+    overflow: hidden;
+    background: #0F0F0F;
+  }
+
+  .halftone-card--light { background: #FAF8F2; }
+
+  .halftone-card canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .halftone-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-smoke);
+    padding: 8px 14px;
+    background: rgba(15,15,15,0.72);
+    backdrop-filter: blur(6px);
+    margin: 0;
+  }
+
+  .halftone-label--light {
+    color: #9B8E82;
+    background: rgba(250,248,242,0.78);
+  }
+
+  .halftone-card--bordeaux { background: #8B1C3A; }
+  .halftone-card--charbon  { background: #1A1714; }
+
+  .halftone-label--bordeaux {
+    color: #EDD98A;
+    background: rgba(80,10,25,0.72);
+  }
+
+  .halftone-label--charbon {
+    color: #9E9A90;
+    background: rgba(10,9,8,0.78);
+  }
+
+  .halftone-group-label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-shadow);
+    margin: 0 0 12px;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     DIVIDERS
+     ══════════════════════════════════════════════════════ */
+
+  .dividers-section { background: var(--color-void); }
+
+  .dividers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .divider-row {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 32px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-velvet);
+  }
+
+  .divider-meta {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-shadow);
+  }
+
+  .divider-rule { width: 100%; position: relative; }
+
+  /* Simple */
+  .rule-simple {
+    height: 1px;
+    background: rgba(237,234,226,0.18);
+  }
+
+  /* Double */
+  .rule-double {
+    height: 10px;
+    border-top: 2px solid rgba(237,234,226,0.22);
+    border-bottom: 1px solid rgba(237,234,226,0.12);
+  }
+
+  /* Thick-thin */
+  .rule-thick-thin {
+    height: 6px;
+    border-top: 2px solid rgba(237,234,226,0.28);
+    border-bottom: 1px solid rgba(237,234,226,0.12);
+  }
+
+  /* Gradient fade */
+  .rule-gradient {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(237,234,226,0.35) 20%,
+      rgba(237,234,226,0.35) 80%,
+      transparent 100%
+    );
+  }
+
+  /* Diamond ornament */
+  .rule-dot-diamond {
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rule-dot-diamond::before,
+  .rule-dot-diamond::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(237,234,226,0.18);
+  }
+  .rule-ornament {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    color: var(--color-tungsten);
+    margin: 0 10px;
+    line-height: 1;
+  }
+
+  /* Belle Époque */
+  .rule-be {
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rule-be-text {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: var(--color-tungsten);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  /* ASCII ornament */
+  .rule-ascii {
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rule-ascii-text {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--color-smoke);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  /* Dashes */
+  .rule-dashes {
+    height: 1px;
+    background: repeating-linear-gradient(
+      to right,
+      rgba(237,234,226,0.22) 0px,
+      rgba(237,234,226,0.22) 8px,
+      transparent 8px,
+      transparent 12px
+    );
+  }
+
+  /* Dots */
+  .rule-dots {
+    height: 2px;
+    background: repeating-linear-gradient(
+      to right,
+      rgba(237,234,226,0.25) 0px,
+      rgba(237,234,226,0.25) 2px,
+      transparent 2px,
+      transparent 8px
+    );
+  }
+
+  /* Corner marks */
+  .rule-corner-marks {
+    height: 40px;
+    position: relative;
+    border-top: 1px solid rgba(237,234,226,0.12);
+    border-bottom: 1px solid rgba(237,234,226,0.12);
+  }
+  .corner-mark {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: var(--color-tungsten);
+    border-style: solid;
+    opacity: 0.6;
+  }
+  .corner-mark--tl { top: -1px; left: 0; border-width: 1px 0 0 1px; }
+  .corner-mark--tr { top: -1px; right: 0; border-width: 1px 1px 0 0; }
+  .corner-mark--bl { bottom: -1px; left: 0; border-width: 0 0 1px 1px; }
+  .corner-mark--br { bottom: -1px; right: 0; border-width: 0 1px 1px 0; }
+
+  /* ══════════════════════════════════════════════════════
+     BADGES & TAGS
+     ══════════════════════════════════════════════════════ */
+
+  .badges-section { background: var(--color-void); }
+
+  .badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .badges-row--light {
+    background: #FAF8F2;
+    padding: 20px;
+    border-radius: 2px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  /* Status badges */
+  .badge-sold-out   { background: #8B3A3A; color: #F5D5D5; }
+  .badge-live       { background: #1E3A24; color: #6B8F71; border: 1px solid #6B8F71; }
+  .badge-tonight    { background: var(--color-tungsten); color: var(--color-void); }
+  .badge-soon       { background: var(--color-stage); color: var(--color-smoke); border: 1px solid var(--color-shadow); }
+  .badge-free       { background: #1E3A24; color: #8FBF96; }
+  .badge-new        { background: var(--color-void); color: var(--color-tungsten); border: 1px solid var(--color-tungsten); }
+  .badge-limited    { background: #3A2E14; color: #C9A96E; border: 1px solid #6A5530; }
+  .badge-cancelled  { background: transparent; color: var(--color-smoke); border: 1px solid var(--color-shadow); text-decoration: line-through; }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6B8F71;
+    animation: pulse-dot 1.8s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Genre tags */
+  .badge-genre {
+    background: var(--color-stage);
+    color: var(--color-mist);
+    border: 1px solid var(--color-shadow);
+  }
+
+  /* Venue / misc */
+  .badge-age     { background: var(--color-stage); color: var(--color-ghost); border: 1px solid var(--color-shadow); }
+  .badge-venue-a { background: var(--color-tungsten); color: var(--color-void); }
+  .badge-venue-b { background: var(--color-stage); color: var(--color-mist); border: 1px solid var(--color-shadow); }
+  .badge-venue-c { background: transparent; color: var(--color-mist); border: 1px solid var(--color-shadow); }
+  .badge-or-outline { background: transparent; color: var(--color-tungsten); border: 1px solid var(--color-tungsten); }
+  .badge-time    { background: var(--color-void); color: var(--color-smoke); font-variant-numeric: tabular-nums; }
+  .badge-price   { background: var(--color-void); color: var(--color-tungsten); border: 1px solid var(--color-shadow); }
+
+  /* Belle Époque badges */
+  .badge-be-bordeaux {
+    background: #8B1C3A;
+    color: #EDD98A;
+    border-radius: 0;
+  }
+  .badge-be-or {
+    background: #C8A84B;
+    color: #0D0B0A;
+    border-radius: 0;
+  }
+  .badge-be-ghost {
+    background: transparent;
+    color: #6B5C4E;
+    border: 1px solid #D6C9B8;
+    border-radius: 0;
+  }
+  .badge-be-stamp {
+    background: transparent;
+    color: #6B5C4E;
+    border: 1px dashed #B0A898;
+    border-radius: 0;
+  }
+  .badge-be-cut {
+    background: #1A1714;
+    color: #C8A84B;
+    border-radius: 0;
+    clip-path: polygon(6px 0%, 100% 0%, 100% 100%, 0% 100%, 0% 6px);
+  }
+  .badge-be-arch {
+    background: #EDE7DD;
+    color: #6B5C4E;
+    border: 1px solid #D6C9B8;
+    border-radius: 100px 100px 0 0;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     BUTTONS & FRAMES SECTION
+     ══════════════════════════════════════════════════════ */
+
+  .btn-section { background: var(--color-void); }
+
+  .btn-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-block: 8px;
+  }
+
+  .btn-note {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: var(--color-shadow);
+    text-transform: uppercase;
+    margin-left: 8px;
+  }
+
+  /* ── 02: Belle Époque — corner arcs via radial-gradient ── */
+  .btn-be-bordeaux,
+  .btn-be-dark,
+  .btn-be-or,
+  .btn-be-ghost {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding-inline: 28px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 150ms;
+  }
+  .btn-be-bordeaux:hover,
+  .btn-be-dark:hover,
+  .btn-be-or:hover,
+  .btn-be-ghost:hover { opacity: 0.8; }
+
+  .btn-be-bordeaux {
+    background:
+      radial-gradient(circle at 0    0,    transparent 12px, #EDD98A 12px 14px, transparent 14px) 0    0    / 22px 22px no-repeat,
+      radial-gradient(circle at 100% 0,    transparent 12px, #EDD98A 12px 14px, transparent 14px) 100% 0    / 22px 22px no-repeat,
+      radial-gradient(circle at 100% 100%, transparent 12px, #EDD98A 12px 14px, transparent 14px) 100% 100% / 22px 22px no-repeat,
+      radial-gradient(circle at 0    100%, transparent 12px, #EDD98A 12px 14px, transparent 14px) 0    100% / 22px 22px no-repeat,
+      #8B1C3A;
+    color: #EDD98A;
+  }
+
+  .btn-be-dark {
+    background:
+      radial-gradient(circle at 0    0,    transparent 12px, #D6C9B8 12px 14px, transparent 14px) 0    0    / 22px 22px no-repeat,
+      radial-gradient(circle at 100% 0,    transparent 12px, #D6C9B8 12px 14px, transparent 14px) 100% 0    / 22px 22px no-repeat,
+      radial-gradient(circle at 100% 100%, transparent 12px, #D6C9B8 12px 14px, transparent 14px) 100% 100% / 22px 22px no-repeat,
+      radial-gradient(circle at 0    100%, transparent 12px, #D6C9B8 12px 14px, transparent 14px) 0    100% / 22px 22px no-repeat,
+      #1A1714;
+    color: #EDE7DD;
+    border: 1px solid #3D3A35;
+  }
+
+  .btn-be-or {
+    background:
+      radial-gradient(circle at 0    0,    transparent 12px, #7A5010 12px 14px, transparent 14px) 0    0    / 22px 22px no-repeat,
+      radial-gradient(circle at 100% 0,    transparent 12px, #7A5010 12px 14px, transparent 14px) 100% 0    / 22px 22px no-repeat,
+      radial-gradient(circle at 100% 100%, transparent 12px, #7A5010 12px 14px, transparent 14px) 100% 100% / 22px 22px no-repeat,
+      radial-gradient(circle at 0    100%, transparent 12px, #7A5010 12px 14px, transparent 14px) 0    100% / 22px 22px no-repeat,
+      #C8A84B;
+    color: #0D0B0A;
+  }
+
+  .btn-be-ghost {
+    background:
+      radial-gradient(circle at 0    0,    transparent 12px, #C8A84B 12px 14px, transparent 14px) 0    0    / 22px 22px no-repeat,
+      radial-gradient(circle at 100% 0,    transparent 12px, #C8A84B 12px 14px, transparent 14px) 100% 0    / 22px 22px no-repeat,
+      radial-gradient(circle at 100% 100%, transparent 12px, #C8A84B 12px 14px, transparent 14px) 100% 100% / 22px 22px no-repeat,
+      radial-gradient(circle at 0    100%, transparent 12px, #C8A84B 12px 14px, transparent 14px) 0    100% / 22px 22px no-repeat,
+      transparent;
+    color: #EDE7DD;
+    border: 1px solid #C8A84B;
+  }
+
+  /* ── 03: Ticket — concave corners ── */
+  .btn-ticket-light,
+  .btn-ticket-dark,
+  .btn-ticket-or,
+  .btn-ticket-bordeaux {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding-inline: 28px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 150ms;
+  }
+  .btn-ticket-light:hover,
+  .btn-ticket-dark:hover,
+  .btn-ticket-or:hover,
+  .btn-ticket-bordeaux:hover { opacity: 0.8; }
+
+  /* Concave corner = circle cutout from each corner via radial-gradient layers */
+  .btn-ticket-light {
+    background:
+      radial-gradient(circle at 0    0,    #0F0F0F 10px, #9E9A90 10px 12px, #EDE7DD 12px) 0    0    / 24px 24px no-repeat,
+      radial-gradient(circle at 100% 0,    #0F0F0F 10px, #9E9A90 10px 12px, #EDE7DD 12px) 100% 0    / 24px 24px no-repeat,
+      radial-gradient(circle at 100% 100%, #0F0F0F 10px, #9E9A90 10px 12px, #EDE7DD 12px) 100% 100% / 24px 24px no-repeat,
+      radial-gradient(circle at 0    100%, #0F0F0F 10px, #9E9A90 10px 12px, #EDE7DD 12px) 0    100% / 24px 24px no-repeat,
+      #EDE7DD;
+    color: #0F0F0F;
+  }
+
+  .btn-ticket-dark {
+    background:
+      radial-gradient(circle at 0    0,    #0F0F0F 10px, #3D3A35 10px 12px, #1A1814 12px) 0    0    / 24px 24px no-repeat,
+      radial-gradient(circle at 100% 0,    #0F0F0F 10px, #3D3A35 10px 12px, #1A1814 12px) 100% 0    / 24px 24px no-repeat,
+      radial-gradient(circle at 100% 100%, #0F0F0F 10px, #3D3A35 10px 12px, #1A1814 12px) 100% 100% / 24px 24px no-repeat,
+      radial-gradient(circle at 0    100%, #0F0F0F 10px, #3D3A35 10px 12px, #1A1814 12px) 0    100% / 24px 24px no-repeat,
+      #1A1814;
+    color: #EDEAE2;
+  }
+
+  .btn-ticket-or {
+    background:
+      radial-gradient(circle at 0    0,    #0F0F0F 10px, #9E7A3E 10px 12px, #C9A96E 12px) 0    0    / 24px 24px no-repeat,
+      radial-gradient(circle at 100% 0,    #0F0F0F 10px, #9E7A3E 10px 12px, #C9A96E 12px) 100% 0    / 24px 24px no-repeat,
+      radial-gradient(circle at 100% 100%, #0F0F0F 10px, #9E7A3E 10px 12px, #C9A96E 12px) 100% 100% / 24px 24px no-repeat,
+      radial-gradient(circle at 0    100%, #0F0F0F 10px, #9E7A3E 10px 12px, #C9A96E 12px) 0    100% / 24px 24px no-repeat,
+      #C9A96E;
+    color: #0F0F0F;
+  }
+
+  .btn-ticket-bordeaux {
+    background:
+      radial-gradient(circle at 0    0,    #0F0F0F 10px, #5C0F24 10px 12px, #8B1C3A 12px) 0    0    / 24px 24px no-repeat,
+      radial-gradient(circle at 100% 0,    #0F0F0F 10px, #5C0F24 10px 12px, #8B1C3A 12px) 100% 0    / 24px 24px no-repeat,
+      radial-gradient(circle at 100% 100%, #0F0F0F 10px, #5C0F24 10px 12px, #8B1C3A 12px) 100% 100% / 24px 24px no-repeat,
+      radial-gradient(circle at 0    100%, #0F0F0F 10px, #5C0F24 10px 12px, #8B1C3A 12px) 0    100% / 24px 24px no-repeat,
+      #8B1C3A;
+    color: #EDD98A;
+  }
+
+  /* ── 04: Cut corners — clip-path diagonal ── */
+  .btn-cut-primary,
+  .btn-cut-ghost,
+  .btn-cut-top,
+  .btn-cut-deep {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding-inline: 28px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 150ms;
+  }
+  .btn-cut-primary:hover,
+  .btn-cut-ghost:hover,
+  .btn-cut-top:hover,
+  .btn-cut-deep:hover { opacity: 0.8; }
+
+  /* All 4 corners cut 8px */
+  .btn-cut-primary {
+    background: var(--color-tungsten);
+    color: var(--color-void);
+    clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
+  }
+
+  /* Ghost — only border, outline simulation via box-shadow */
+  .btn-cut-ghost {
+    background: transparent;
+    color: var(--color-ghost);
+    clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
+    outline: 1px solid var(--color-shadow);
+    outline-offset: -1px;
+  }
+
+  /* Top-right corner only */
+  .btn-cut-top {
+    background: var(--color-stage);
+    color: var(--color-ghost);
+    border: 1px solid var(--color-shadow);
+    clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 14px, 100% 100%, 0% 100%);
+  }
+
+  /* Deep cut all 4 — more dramatic */
+  .btn-cut-deep {
+    background: #8B1C3A;
+    color: #EDD98A;
+    clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0% calc(100% - 16px), 0% 16px);
+  }
+
+  /* ── 05: Classical frames ── */
+  .btn-double-border,
+  .btn-bracket,
+  .btn-stamp,
+  .btn-arch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding-inline: 28px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 150ms;
+  }
+  .btn-double-border:hover,
+  .btn-bracket:hover,
+  .btn-stamp:hover,
+  .btn-arch:hover { opacity: 0.8; }
+
+  .btn-double-border {
+    background: transparent;
+    color: var(--color-ghost);
+    border: 1px solid var(--color-tungsten);
+    outline: 1px solid var(--color-shadow);
+    outline-offset: 4px;
+  }
+
+  .btn-bracket {
+    background: transparent;
+    color: var(--color-tungsten);
+    border: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    padding-inline: 12px;
+  }
+
+  .btn-stamp {
+    background: transparent;
+    color: var(--color-ghost);
+    border: 2px dashed var(--color-shadow);
+    border-radius: 2px;
+    padding-inline: 32px;
+  }
+
+  .btn-arch {
+    background: var(--color-stage);
+    color: var(--color-ghost);
+    border: 1px solid var(--color-shadow);
+    border-radius: 100px 100px 2px 2px;
+    padding-inline: 32px;
+  }
+
+  /* ── 06: Minimal ── */
+  .btn-underline,
+  .btn-tag,
+  .btn-pill-or,
+  .btn-pill-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding-inline: 28px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .btn-underline {
+    background: transparent;
+    color: var(--color-ghost);
+    border: none;
+    border-bottom: 1px solid var(--color-tungsten);
+    padding-inline: 4px;
+    border-radius: 0;
+    transition: color 150ms, border-color 150ms;
+  }
+  .btn-underline:hover { color: var(--color-tungsten); }
+
+  .btn-tag {
+    background: var(--color-stage);
+    color: var(--color-ghost);
+    border: 1px solid var(--color-shadow);
+    clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%);
+    padding-right: 42px;
+    transition: background-color 150ms;
+  }
+  .btn-tag:hover { background: var(--color-curtain); }
+
+  .btn-pill-or {
+    background: var(--color-tungsten);
+    color: var(--color-void);
+    border-radius: 100px;
+    transition: background-color 150ms;
+  }
+  .btn-pill-or:hover { background: var(--color-tungsten-dim); }
+
+  .btn-pill-ghost {
+    background: transparent;
+    color: var(--color-ghost);
+    border: 1px solid var(--color-shadow);
+    border-radius: 100px;
+    transition: border-color 150ms, color 150ms;
+  }
+  .btn-pill-ghost:hover { border-color: var(--color-tungsten); color: var(--color-tungsten); }
+
+  /* ── Large frame shapes ── */
+  .frames-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 900px) {
+    .frames-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .frame {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .frame-label {
+    color: var(--color-smoke);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.55rem;
+  }
+
+  .frame-ticket-lg {
+    background:
+      radial-gradient(circle at 0    0,    #0F0F0F 14px, #6A665E 14px 17px, #1A1814 17px) 0    0    / 36px 36px no-repeat,
+      radial-gradient(circle at 100% 0,    #0F0F0F 14px, #6A665E 14px 17px, #1A1814 17px) 100% 0    / 36px 36px no-repeat,
+      radial-gradient(circle at 100% 100%, #0F0F0F 14px, #6A665E 14px 17px, #1A1814 17px) 100% 100% / 36px 36px no-repeat,
+      radial-gradient(circle at 0    100%, #0F0F0F 14px, #6A665E 14px 17px, #1A1814 17px) 0    100% / 36px 36px no-repeat,
+      #1A1814;
+  }
+
+  .frame-arch-lg {
+    background: var(--color-stage);
+    border: 1px solid var(--color-shadow);
+    border-radius: 200px 200px 4px 4px;
+  }
+
+  .frame-corner-arc-lg {
+    background:
+      radial-gradient(circle at 0    0,    transparent 16px, #C9A96E 16px 19px, transparent 19px) 0    0    / 36px 36px no-repeat,
+      radial-gradient(circle at 100% 0,    transparent 16px, #C9A96E 16px 19px, transparent 19px) 100% 0    / 36px 36px no-repeat,
+      radial-gradient(circle at 100% 100%, transparent 16px, #C9A96E 16px 19px, transparent 19px) 100% 100% / 36px 36px no-repeat,
+      radial-gradient(circle at 0    100%, transparent 16px, #C9A96E 16px 19px, transparent 19px) 0    100% / 36px 36px no-repeat,
+      var(--color-stage);
+    border: 1px solid var(--color-shadow);
+  }
+
+  .frame-double-lg {
+    background: var(--color-stage);
+    border: 1px solid var(--color-tungsten);
+    outline: 1px solid var(--color-shadow);
+    outline-offset: 6px;
+  }
+
+  .frame-cut-lg {
+    background: var(--color-stage);
+    border: 1px solid var(--color-shadow);
+    clip-path: polygon(20px 0%, calc(100% - 20px) 0%, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0% calc(100% - 20px), 0% 20px);
+  }
+
+  .frame-stamp-lg {
+    background: transparent;
+    border: 2px dashed var(--color-shadow);
+    padding: 6px;
+  }
+  .frame-stamp-lg::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--color-shadow);
+    opacity: 0.4;
+  }
+
+  /* ── Hero ── */
+  .contents-hero {
+    min-height: 40svh;
+    display: flex;
+    align-items: flex-end;
+    padding-top: 140px;
+    padding-bottom: clamp(48px, 8vw, 96px);
+    background: var(--color-void);
+    border-bottom: 1px solid var(--color-shadow);
+  }
+
+  .contents-hero__inner {
+    width: 100%;
+  }
+
+  .contents-hero__label {
+    color: var(--color-smoke);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .contents-hero__title {
+    color: var(--color-ghost);
+    margin-bottom: 16px;
+  }
+
+  .contents-hero__sub {
+    color: var(--color-mist);
+    font-style: italic;
+  }
+
+  /* ── Pattern blocks ── */
+  .pattern-block {
+    position: relative;
+  }
+
+  .pattern-block__canvas {
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pattern-block__canvas svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pattern-block__canvas--light {
+    background: #EDE7DD;
+  }
+
+  .damask-fill {
+    position: absolute;
+    inset: 0;
+    background-color: #FAF8F2;
+    background-image:
+      linear-gradient(45deg,  rgba(200,168,75,0.12) 1px, transparent 1px),
+      linear-gradient(-45deg, rgba(200,168,75,0.12) 1px, transparent 1px),
+      linear-gradient(45deg,  transparent 9px, rgba(200,168,75,0.06) 10px, transparent 11px),
+      linear-gradient(-45deg, transparent 9px, rgba(200,168,75,0.06) 10px, transparent 11px);
+    background-size: 20px 20px;
+  }
+
+  .pinstripe-fill {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-void);
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(214,201,184,0.13) 0px,
+      rgba(214,201,184,0.13) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+  }
+
+  .grain-fill {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-velvet);
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(200,168,75,0.03) 2px,
+        rgba(200,168,75,0.03) 3px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 3px,
+        rgba(200,168,75,0.02) 3px,
+        rgba(200,168,75,0.02) 4px
+      );
+  }
+
+  .pattern-block__label {
+    padding: 12px var(--side-pad);
+    background: var(--color-stage);
+    border-bottom: 1px solid var(--color-shadow);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  /* ── ASCII sections ── */
+  .ascii-section--dark {
+    background: var(--color-void);
+  }
+
+  .ascii-section--light {
+    background: #FAF8F2;
+  }
+
+  .ascii-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--grid-gap);
+  }
+
+  @media (max-width: 860px) {
+    .ascii-grid { grid-template-columns: 1fr; }
+  }
+
+  .ascii-card {
+    background: var(--color-stage);
+    border: 1px solid var(--color-shadow);
+    border-radius: 2px;
+    padding: 24px;
+  }
+
+  .ascii-card--light {
+    background: #EDE7DD;
+    border-color: #D6C9B8;
+  }
+
+  .ascii {
+    font-family: var(--font-mono);
+    font-size: clamp(0.55rem, 1vw, 0.7rem);
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+    white-space: pre;
+    overflow-x: auto;
+    margin: 0;
+  }
+
+  .ascii--or      { color: #C8A84B; }
+  .ascii--or-dim  { color: #9B7A2E; }
+  .ascii--glow    { color: #EDD98A; }
+  .ascii--sepia   { color: #6B5C4E; }
+  .ascii--or-be   { color: #C8A84B; }
+  .ascii--bordeaux{ color: #8B1C3A; }
+
+  .ascii-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-smoke);
+    margin-top: 16px;
+  }
+
+  .ascii-label--light {
+    color: #B0A898;
+  }
+
+  /* ── Typography section ── */
+  .typo-section {
+    background: var(--color-void);
+  }
+
+  .typo-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .typo-row {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 32px;
+    align-items: baseline;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--color-shadow);
+  }
+
+  @media (max-width: 768px) {
+    .typo-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+
+  .typo-meta {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    color: var(--color-shadow);
+    line-height: 1.5;
+    padding-top: 4px;
+  }
+
+  .typo-sample {
+    color: var(--color-ghost);
+  }
+
+  /* Belle Époque type block */
+  .be-typo-block {
+    background: #FAF8F2;
+    padding: 48px;
+    border-radius: 2px;
+  }
+
+  .be-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: #0D0B0A;
+    margin: 0;
+  }
+
+  .be-headline {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: #0D0B0A;
+    margin: 0;
+  }
+
+  .be-subhead {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: #6B5C4E;
+    margin: 0;
+  }
+
+  .be-meta {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: #B0A898;
+    margin: 6px 0 0;
+  }
+
+  /* ── Color tokens ── */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .color-swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .color-swatch__chip {
+    height: 56px;
+    border-radius: 2px;
+  }
+
+  .color-swatch__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .color-swatch__name {
+    color: var(--color-mist);
+    letter-spacing: 0.08em;
+  }
+
+  .color-swatch__hex {
+    letter-spacing: 0.06em;
+  }
+</style>

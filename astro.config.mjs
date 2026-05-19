@@ -3,9 +3,12 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
+const isProd = process.env.NODE_ENV === 'production';
+
 export default defineConfig({
-  base: '/v2',
-  outDir: './dist/v2',
+  base:   isProd ? '/v2' : '/',
+  outDir: isProd ? './dist/v2' : './dist',
+  server: { host: '127.0.0.1' },
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
