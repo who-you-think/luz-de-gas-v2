@@ -20,6 +20,15 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "NoType";
+  src: url("/fonts/NoType.woff2") format("woff2"),
+       url("/fonts/NoType.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ═══════════════════════════════════════════════════════════════
    THEME TOKENS
    ═══════════════════════════════════════════════════════════════ */
@@ -45,6 +54,7 @@
   --font-body:     "Playfair Display", Georgia, serif;
   --font-mono:     "JetBrains Mono", "Courier New", monospace;
   --font-tempting: "Tempting", "Playfair Display", Georgia, serif;
+  --font-notype:   "NoType", "Playfair Display", Georgia, serif;
 
   /* ─── Spacing ─── */
   --space-xs:  8px;

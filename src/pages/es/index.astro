@@ -7,47 +7,43 @@ const locale = 'es';
 const events = [
   {
     slug: '2026-05-21-mimus',
-    date: '21 MAY',
-    day: 'JUE',
+    day: 'JUEVES',
     title: 'MIMUS',
     venue: 'Sala Principal',
-    time: '23:59 — 05:00',
-    age: '+21',
-    soldOut: false,
+    time: '23:59h a 05:00h',
     image: '/referencia/mock-event-1.webp',
-  },
-  {
-    slug: '2026-05-22-olimpo',
-    date: '22 MAY',
-    day: 'VIE',
-    title: 'OLIMPO',
-    venue: 'Sala Principal',
-    time: '00:00 — 06:00',
-    age: '+25',
-    soldOut: false,
-    image: '/referencia/mock-event-2.webp',
+    logo: '/logos/logo-mimus.svg',
+    logoAr: '232 / 47',
   },
   {
     slug: '2026-05-23-nacar',
-    date: '23 MAY',
-    day: 'SÁB',
+    day: 'SÁBADOS',
     title: 'NÁCAR',
     venue: 'Sala Principal',
-    time: '00:30 — 06:00',
-    age: '+18',
-    soldOut: false,
+    time: '00:30h a 06:00h',
     image: '/referencia/mock-event-3.webp',
+    logo: '/logos/logo-nacar.svg',
+    logoAr: '234 / 74',
   },
   {
-    slug: '2026-05-23-tardet',
-    date: '23 MAY',
-    day: 'SÁB',
-    title: 'TARDET CLOSING TEMPORADA',
-    venue: 'Sala B',
-    time: '18:00 — 23:30',
-    age: '+18',
-    soldOut: false,
+    slug: '2026-05-23-la-sobremesa',
+    day: 'SÁBADOS',
+    title: 'La Sobremesa',
+    venue: 'Sala Principal',
+    time: '17:00h a 23:30h',
     image: '/referencia/mock-event-4.webp',
+    logo: '/logos/logo-la-sobremesa.svg',
+    logoAr: '234 / 63',
+  },
+  {
+    slug: '2026-05-22-olimpo',
+    day: 'VIERNES',
+    title: 'OLIMPO',
+    venue: 'Sala Principal',
+    time: '00:00h a 06:00h',
+    image: '/referencia/mock-event-2.webp',
+    logo: '/logos/logo-olimpo.svg',
+    logoAr: '253 / 87',
   },
 ];
 
@@ -98,21 +94,26 @@ const venues = [
       <img class="ctn-layer" id="curtain-valance" src="/curtains/valance.png"          alt="" />
     </div>
 
-    <!-- Decorative gold elements -->
+    <!-- Decorative gold elements — eager + high priority so they're decoded
+         and ready behind the curtains before the reveal (no pop-in). -->
     <div class="hero-deco" aria-hidden="true">
-      <img id="deco-lamp"    class="hero-deco__lamp"  src="/hero/lamp.png"        alt="" />
-      <img id="deco-angel-l" class="hero-deco__angel hero-deco__angel--l" src="/hero/angel-left.png"  alt="" />
-      <img id="deco-angel-r" class="hero-deco__angel hero-deco__angel--r" src="/hero/angel-right.png" alt="" />
-      <img id="deco-crest"   class="hero-deco__crest" src="/hero/angel-logo.svg" alt="" />
+      <img id="deco-lamp"    class="hero-deco__lamp"  src="/hero/lamp.png"        alt="" fetchpriority="high" decoding="async" />
+      <img id="deco-angel-l" class="hero-deco__angel hero-deco__angel--l" src="/hero/angel-left.png"  alt="" fetchpriority="high" decoding="async" />
+      <img id="deco-angel-r" class="hero-deco__angel hero-deco__angel--r" src="/hero/angel-right.png" alt="" fetchpriority="high" decoding="async" />
     </div>
 
-    <div class="hero-v1__content" id="hero-content" style="opacity:0">
-      <p class="hero-v1__welcome">Welcome to</p>
-      <div id="hero-logo-wrap">
-        <img src="/logo-outline.svg" alt="Luz de Gas" class="hero-v1__logo"/>
-      </div>
-      <div class="hero-v1__ctas">
-        <Button href="/es/calendario/" variant="secondary">Ver Calendario</Button>
+    <!-- Crest sits ON the fold: half in hero, half bleeding into the section below -->
+    <img id="deco-crest" class="hero-deco__crest" src="/hero/angel-logo.svg" alt="" aria-hidden="true" fetchpriority="high" />
+
+    <div class="hero-v1__shift">
+      <div class="hero-v1__content" id="hero-content" style="opacity:0">
+        <p class="hero-v1__welcome">Welcome to</p>
+        <div id="hero-logo-wrap">
+          <img src="/logo-outline.svg" alt="Luz de Gas" class="hero-v1__logo"/>
+        </div>
+        <div class="hero-v1__ctas">
+          <Button href="/es/calendario/" variant="secondary">Ver Calendario</Button>
+        </div>
       </div>
     </div>
 
@@ -123,54 +124,42 @@ const venues = [
        ═══════════════════════════════════════════════════════ -->
   <section class="layout-section" style="background: var(--color-velvet);">
     <div class="layout-container">
-      <!-- Section label (SIC: section identifier + line) -->
-      <div class="section-label" data-reveal>
-        <span class="section-label__text">Próximas Fechas</span>
-        <div class="section-label__line"></div>
-        <a href="/es/agenda/" class="text-caption" style="color: var(--color-smoke); transition: color 150ms; white-space: nowrap;">
-          Ver todo
-          <svg width="10" height="10" viewBox="0 0 16 16" fill="none" style="display:inline; vertical-align: middle; margin-left: 4px;">
-            <path d="M1.571 1.571L14.429 1.571M14.429 1.571L14.429 14.429M14.429 1.571L1.571 14.429"
-              stroke="currentColor" stroke-width="1.8" />
-          </svg>
-        </a>
+      <!-- Section heading: Fiestas / PRINCIPALES -->
+      <div class="events-heading" data-reveal>
+        <div class="events-heading__inner">
+          <span class="events-heading__script">Fiestas</span>
+          <span class="events-heading__caps">PRINCIPALES</span>
+        </div>
       </div>
 
-      <!-- Events grid -->
+      <!-- Events grid — outline frames (double · arch · cut · perforated) -->
       <div class="events-grid">
-        {events.map((event, i) => (
-          <article class="card-event" data-reveal data-delay={String(Math.min(i + 1, 4))}>
-            <a href={`/es/agenda/${event.slug}/`} class="card-event__image">
-              <img
-                src={event.image}
-                alt={event.title}
-                loading="lazy"
-                width="400"
-                height="533"
-              />
-            </a>
-            <div class="card-event__body">
-              <div class="card-event__meta">
-                <span>{event.day}</span>
-                <span class="sep">&mdash;</span>
-                <span>{event.date}</span>
-                <span class="sep">&middot;</span>
-                <span>{event.venue}</span>
-              </div>
-
-              <h2 class="card-event__title">
-                <a href={`/es/agenda/${event.slug}/`}>{event.title}</a>
-              </h2>
-
-              <div class="card-event__badges">
-                {event.soldOut && <span class="badge badge-sold-out">Agotado</span>}
-                <span class="badge badge-age">{event.age}</span>
-              </div>
-
-              <div class="card-event__time">{event.time}</div>
-            </div>
-          </article>
-        ))}
+        {events.map((event, i) => {
+          const shape = ['perf', 'arch', 'cut', 'double'][i % 4];
+          return (
+            <article class={`card-event card-event--${shape}`} data-reveal data-delay={String(Math.min(i + 1, 4))}>
+              <a href={`/es/agenda/${event.slug}/`} class="card-event__link">
+                <img
+                  class="card-event__img"
+                  src={event.image}
+                  alt={event.title}
+                  loading="lazy"
+                  width="400"
+                  height="600"
+                />
+                <div class="card-event__center">
+                  {event.logo
+                    ? <span class="card-event__logo" aria-label={event.title} style={`--logo: url(${event.logo}); aspect-ratio: ${event.logoAr};`}></span>
+                    : <h2 class="card-event__title">{event.title}</h2>}
+                </div>
+                <div class="card-event__foot">
+                  <span>{event.day}</span>
+                  <span>{event.time}</span>
+                </div>
+              </a>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -416,10 +405,12 @@ const venues = [
          the name is revealed and the crest seals it. */
       var LAMP_REST_Y = -98;          // resting Y once curtains open (ends higher)
       var ANGEL_OUT   = 0.11 * vpW;   // how far the cherubs sit off the side edges
-      gsap.set(decoLamp,   { xPercent: -50, y: 24, opacity: 0.9 });          // visible, sitting low
-      gsap.set(decoAngelL, { yPercent: -50, x:  0.05 * vpW, opacity: 0.8 }); // start inward (hidden behind curtain)
-      gsap.set(decoAngelR, { yPercent: -50, x: -0.05 * vpW, opacity: 0.8 });
-      gsap.set(decoCrest,  { xPercent: -50, y: 28, opacity: 0 });
+      /* autoAlpha = opacity + visibility: positions and reveals in one frame,
+         so the deco never paints before its centering transform is applied. */
+      gsap.set(decoLamp,   { xPercent: -50, y: 24, autoAlpha: 0.9 });          // visible, sitting low
+      gsap.set(decoAngelL, { yPercent: -50, x:  0.05 * vpW, autoAlpha: 0.8 }); // start inward (hidden behind curtain)
+      gsap.set(decoAngelR, { yPercent: -50, x: -0.05 * vpW, autoAlpha: 0.8 });
+      gsap.set(decoCrest,  { xPercent: -50, yPercent: -50, y: 28, autoAlpha: 0 });
 
       curtainTL = gsap.timeline({ defaults: { ease: 'power2.inOut' } })
         /* ── Stage 1 — tease: everything parts a little, then eases to a stop ── */
@@ -450,7 +441,7 @@ const venues = [
         /* ── the name is revealed ~1s before the cherubs settle ── */
         .to(heroContent, { opacity: 1, y: 0, duration: 1.0 }, 2.4)
         /* ── the crest seals it ── */
-        .to(decoCrest,  { y: 0, opacity: 1, duration: 1.0, ease: 'power2.out' }, 3.2);
+        .to(decoCrest,  { y: 0, autoAlpha: 1, duration: 1.0, ease: 'power2.out' }, 3.2);
 
       /* Play once, on the hero, only at the top. If the page is already scrolled
          past the hero on load (refresh / deep link), skip straight to the open
@@ -468,9 +459,12 @@ const venues = [
         if (el) el.style.visibility = 'visible';
       });
       heroContent.style.opacity = '1';
-      /* no GSAP: apply the centering transforms directly */
+      /* no GSAP: apply the centering transforms directly + reveal deco */
+      [decoLamp, decoAngelL, decoAngelR, decoCrest].forEach(function (el) {
+        if (el) el.style.visibility = 'visible';
+      });
       if (decoLamp)   decoLamp.style.transform   = 'translateX(-50%)';
-      if (decoCrest)  decoCrest.style.transform  = 'translateX(-50%)';
+      if (decoCrest)  decoCrest.style.transform  = 'translate(-50%, -50%)';
       if (decoAngelL) decoAngelL.style.transform = 'translateY(-50%)';
       if (decoAngelR) decoAngelR.style.transform = 'translateY(-50%)';
     }
@@ -692,11 +686,73 @@ const venues = [
     background: var(--color-shadow);
   }
 
+  /* ─── Events heading ─── */
+  .events-heading {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 56px;
+  }
+  .events-heading::before {
+    content: "";
+    position: absolute;
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 50%;
+    height: 1px;
+    background: var(--color-shadow);
+  }
+  .events-heading::after {
+    content: "";
+    position: absolute;
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(
+      to right,
+      var(--color-velvet) 0%,
+      transparent 22%,
+      transparent 78%,
+      var(--color-velvet) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+  .events-heading__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--color-velvet);
+    padding: 0 52px;
+    gap: 0;
+  }
+  .events-heading__script {
+    font-family: var(--font-tempting);
+    font-size: clamp(1.4rem, 2.4vw, 2.4rem);
+    color: #CEC9C9;
+    line-height: 1;
+    display: block;
+    margin-bottom: -0.32em;
+  }
+  .events-heading__caps {
+    font-family: var(--font-notype);
+    font-size: clamp(1.6rem, 3vw, 3rem);
+    letter-spacing: 0.08em;
+    color: #CEC9C9;
+    display: block;
+    line-height: 1;
+  }
+
   /* ─── Events grid ─── */
   .events-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--grid-gap);
+    gap: clamp(24px, 2.6vw, 44px);
   }
 
   @media (max-width: 1024px) {
@@ -704,6 +760,121 @@ const venues = [
   }
   @media (max-width: 600px) {
     .events-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── Event cards — outline frames (4 shapes) ─── */
+  .card-event {
+    --ivory: #CEC9C9;
+    position: relative;
+    aspect-ratio: 2 / 3;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+    display: block;
+  }
+  .card-event__link {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 28px 26px;
+    text-decoration: none;
+    color: var(--ivory);
+    overflow: hidden;             /* clips the photo to the frame shape */
+  }
+  .card-event__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) brightness(0.6) contrast(1.05);
+    transition: filter var(--dur-swift) var(--ease-hover),
+                transform var(--dur-swift) var(--ease-hover);
+    z-index: 0;
+  }
+  .card-event__center,
+  .card-event__foot { position: relative; z-index: 1; }
+  .card-event__center {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 4px;
+  }
+  .card-event__logo {
+    width: min(78%, 12rem);
+    aspect-ratio: 5 / 1;            /* per-logo override via inline style */
+    background: var(--ivory);
+    -webkit-mask: var(--logo) center / contain no-repeat;
+    mask: var(--logo) center / contain no-repeat;
+  }
+  .card-event__title {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    margin: 0;
+  }
+  .card-event__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    border-top: 1px solid rgba(206, 201, 201, 0.4);
+    padding-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ivory);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-event:hover .card-event__img {
+      filter: grayscale(1) brightness(0.74) contrast(1.05);
+      transform: scale(1.03);
+    }
+  }
+
+  /* Frame shapes — all 2px strokes in #CEC9C9 */
+  .card-event--double .card-event__link { border: 2px solid var(--ivory); }
+  .card-event--double .card-event__link::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 2px solid rgba(206, 201, 201, 0.5);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .card-event--arch .card-event__link {
+    border: 2px solid var(--ivory);
+    border-radius: 50% 50% 3px 3px / 33.333% 33.333% 3px 3px;
+    padding-top: 46px;
+  }
+  .card-event--cut .card-event__link {
+    border: 2px solid var(--ivory);
+    clip-path: polygon(
+      22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px),
+      calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px
+    );
+  }
+  .card-event--perf .card-event__link {
+    border-radius: 1.8em;
+  }
+  .card-event--perf::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1.8em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300' preserveAspectRatio='none'%3E%3Crect x='1' y='1' width='198' height='298' rx='18' fill='none' stroke='%23CEC9C9' stroke-width='2' stroke-dasharray='10 8' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    pointer-events: none;
+    z-index: 2;
   }
 
   /* ─── Editorial band ─── */
@@ -871,7 +1042,7 @@ const venues = [
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    overflow: visible;   /* let the crest bleed onto the fold; angels clipped by .hero-deco */
   }
 
   /* ─── PNG curtain layers ─── */
@@ -918,6 +1089,10 @@ const venues = [
     max-width: none;
     height: auto;
     user-select: none;
+    /* Hidden until GSAP has positioned them (xPercent/yPercent centering).
+       Painting before that runs would flash them at the raw CSS position,
+       then snap into place once GSAP loads — the blink. autoAlpha reveals. */
+    visibility: hidden;
   }
   /* NOTE: centering (translate -50%) is applied by GSAP via xPercent/yPercent —
      a CSS transform here would be parsed into GSAP's x/y and double the offset. */
@@ -925,21 +1100,33 @@ const venues = [
     top: -7vh;
     left: 50%;
     width: clamp(210px, 21vw, 390px);
-    opacity: 0.9;
   }
   .hero-deco__angel {
-    top: 58%;
+    top: 64%;
     width: clamp(264px, 28vw, 500px);
-    opacity: 0.8;
   }
   .hero-deco__angel--l { left: 0; }
   .hero-deco__angel--r { right: 0; }
+  /* Crest straddles the hero/next-section fold (top:100% = hero bottom edge,
+     GSAP yPercent:-50 centres it on that line → half above, half below). */
   .hero-deco__crest {
-    bottom: clamp(36px, 7vh, 84px);
+    position: absolute;
+    top: 100%;
     left: 50%;
     width: clamp(86px, 8.5vw, 118px);
+    max-width: none;
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+    visibility: hidden;   /* revealed by GSAP once positioned (see .hero-deco img) */
+    z-index: 6;
   }
 
+  .hero-v1__shift {
+    position: relative;
+    z-index: 10;
+    transform: translateY(5vh);
+  }
   .hero-v1__content {
     position: relative;
     z-index: 10;
