@@ -8,12 +8,25 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════════════
+   FONT FACES
+   ═══════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: "Tempting";
+  src: url("/fonts/Tempting.woff2") format("woff2"),
+       url("/fonts/Tempting.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ═══════════════════════════════════════════════════════════════
    THEME TOKENS
    ═══════════════════════════════════════════════════════════════ */
 
 @theme {
   /* ─── Colors: Theater Palette ─── */
-  --color-void:         #0F0F0F;
+  --color-void:         #000000;
   --color-velvet:       #141210;
   --color-stage:        #1A1814;
   --color-curtain:      #23201B;
@@ -21,16 +34,17 @@
   --color-mist:         #9E9A90;
   --color-smoke:        #6A665E;
   --color-shadow:       #3D3A35;
-  --color-tungsten:     #C9A96E;
-  --color-tungsten-dim: #9E7A3E;
-  --color-tungsten-glow:#E8D5B0;
+  --color-tungsten:     #D4AF37;
+  --color-tungsten-dim: #A6842A;
+  --color-tungsten-glow:#EAD489;
   --color-sold-out:     #8B3A3A;
   --color-live:         #6B8F71;
 
   /* ─── Typography ─── */
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-body:    "Playfair Display", Georgia, serif;
-  --font-mono:    "JetBrains Mono", "Courier New", monospace;
+  --font-display:  "Playfair Display", Georgia, serif;
+  --font-body:     "Playfair Display", Georgia, serif;
+  --font-mono:     "JetBrains Mono", "Courier New", monospace;
+  --font-tempting: "Tempting", "Playfair Display", Georgia, serif;
 
   /* ─── Spacing ─── */
   --space-xs:  8px;
@@ -215,8 +229,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 44px;
-    padding-inline: 24px;
+    height: 54px;
+    padding-inline: 34px;
     font-family: var(--font-mono);
     font-size: 0.7rem;
     font-weight: 500;
@@ -236,83 +250,114 @@
     transform: scale(0.97);
   }
 
-  /* Corner circle decorations (SIC signature) */
-  .btn .c1,
-  .btn .c2,
-  .btn .c3,
-  .btn .c4 {
+  /* Old decorative corner spans are unused — the frame is drawn on ::before */
+  .btn .c1, .btn .c2, .btn .c3, .btn .c4 { display: none; }
+
+  /* Animatable outline colour (custom props don't transition unless registered) */
+  @property --btn-ol {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #3D3A35;
+  }
+
+  /* Inner bitten frame, shared by both variants. Drawn explicitly: 4 straight
+     edge segments + 4 quarter-circle ring segments at the corners. Fixed radius
+     + stroke width → perfectly round bites and a uniform thin line at any size.
+     `inset` keeps the frame inside the button (a bit of padding around it). */
+  /* Filled (primary): the SAME bitten shape as the outline, but solid gold and
+     only the inner region (inset) is filled — "outline shape, full gold". */
+  .btn-primary::before {
+    content: '';
     position: absolute;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    z-index: 2;
-    box-sizing: border-box;
+    inset: 7px;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--color-tungsten);
+    --bite: 7px;
+    -webkit-mask:
+      radial-gradient(circle var(--bite) at 0 0,       #0000 calc(var(--bite) - .5px), #000 var(--bite)) 0 0 / 51% 51% no-repeat,
+      radial-gradient(circle var(--bite) at 100% 0,    #0000 calc(var(--bite) - .5px), #000 var(--bite)) 100% 0 / 51% 51% no-repeat,
+      radial-gradient(circle var(--bite) at 0 100%,    #0000 calc(var(--bite) - .5px), #000 var(--bite)) 0 100% / 51% 51% no-repeat,
+      radial-gradient(circle var(--bite) at 100% 100%, #0000 calc(var(--bite) - .5px), #000 var(--bite)) 100% 100% / 51% 51% no-repeat;
+    mask:
+      radial-gradient(circle var(--bite) at 0 0,       #0000 calc(var(--bite) - .5px), #000 var(--bite)) 0 0 / 51% 51% no-repeat,
+      radial-gradient(circle var(--bite) at 100% 0,    #0000 calc(var(--bite) - .5px), #000 var(--bite)) 100% 0 / 51% 51% no-repeat,
+      radial-gradient(circle var(--bite) at 0 100%,    #0000 calc(var(--bite) - .5px), #000 var(--bite)) 0 100% / 51% 51% no-repeat,
+      radial-gradient(circle var(--bite) at 100% 100%, #0000 calc(var(--bite) - .5px), #000 var(--bite)) 100% 100% / 51% 51% no-repeat;
     transition: background-color var(--dur-instant) var(--ease-hover);
   }
 
-  .btn .c1 { left: -7px; top: -7px;
-    clip-path: polygon(48% 48%, 100% 50%, 100% 100%, 50% 100%); }
-  .btn .c2 { right: -7px; top: -7px;
-    clip-path: polygon(0 50%, 52% 48%, 50% 100%, 0 100%); }
-  .btn .c3 { right: -7px; bottom: -7px;
-    clip-path: polygon(0 0, 50% 0, 52% 52%, 0 50%); }
-  .btn .c4 { left: -7px; bottom: -7px;
-    clip-path: polygon(50% 0, 100% 0, 100% 50%, 48% 52%); }
+  /* Outline (secondary): thin bitten frame */
+  .btn-secondary::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    z-index: 0;
+    pointer-events: none;
+    --r: 7px;     /* bite radius */
+    --w: 1.4px;   /* stroke width (thin) */
+    background:
+      linear-gradient(var(--btn-ol), var(--btn-ol)),
+      linear-gradient(var(--btn-ol), var(--btn-ol)),
+      linear-gradient(var(--btn-ol), var(--btn-ol)),
+      linear-gradient(var(--btn-ol), var(--btn-ol)),
+      radial-gradient(circle var(--r) at 0 0,       #0000 calc(var(--r) - var(--w)), var(--btn-ol) calc(var(--r) - var(--w)), var(--btn-ol) var(--r), #0000 var(--r)),
+      radial-gradient(circle var(--r) at 100% 0,    #0000 calc(var(--r) - var(--w)), var(--btn-ol) calc(var(--r) - var(--w)), var(--btn-ol) var(--r), #0000 var(--r)),
+      radial-gradient(circle var(--r) at 0 100%,    #0000 calc(var(--r) - var(--w)), var(--btn-ol) calc(var(--r) - var(--w)), var(--btn-ol) var(--r), #0000 var(--r)),
+      radial-gradient(circle var(--r) at 100% 100%, #0000 calc(var(--r) - var(--w)), var(--btn-ol) calc(var(--r) - var(--w)), var(--btn-ol) var(--r), #0000 var(--r));
+    background-repeat: no-repeat;
+    background-size:
+      calc(100% - 2 * var(--r)) var(--w),
+      calc(100% - 2 * var(--r)) var(--w),
+      var(--w) calc(100% - 2 * var(--r)),
+      var(--w) calc(100% - 2 * var(--r)),
+      var(--r) var(--r),
+      var(--r) var(--r),
+      var(--r) var(--r),
+      var(--r) var(--r);
+    background-position:
+      50% 0, 50% 100%, 0 50%, 100% 50%,
+      0 0, 100% 0, 0 100%, 100% 100%;
+    transition: --btn-ol var(--dur-instant) var(--ease-hover);
+  }
 
-  /* Primary */
+  /* Primary (filled) — gold lives in the ::before inset shape, so the button
+     itself is transparent (only the inner bitten region shows gold). */
   .btn-primary {
-    background-color: var(--color-tungsten);
+    background-color: transparent;
     color: var(--color-void);
-    border: 1px solid var(--color-tungsten);
+    border: none;
   }
 
-  .btn-primary .c1,
-  .btn-primary .c2,
-  .btn-primary .c3,
-  .btn-primary .c4 {
-    background-color: var(--color-tungsten);
-    border: 1px solid var(--color-void);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .btn-primary:hover {
-      background-color: var(--color-tungsten-dim);
-      border-color: var(--color-tungsten-dim);
-    }
-    .btn-primary:hover .c1,
-    .btn-primary:hover .c2,
-    .btn-primary:hover .c3,
-    .btn-primary:hover .c4 {
-      background-color: var(--color-tungsten-dim);
-    }
-  }
-
-  /* Secondary (ghost) */
+  /* Secondary (ghost) — transparent fill, shadow inner frame */
   .btn-secondary {
     background-color: transparent;
     color: var(--color-ghost);
-    border: 1px solid var(--color-shadow);
-  }
-
-  .btn-secondary .c1,
-  .btn-secondary .c2,
-  .btn-secondary .c3,
-  .btn-secondary .c4 {
-    background-color: var(--color-void);
-    border: 1px solid var(--color-shadow);
+    border: none;
+    --btn-ol: var(--color-shadow);
   }
 
   @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover::before {
+      background-color: var(--color-tungsten-dim);
+    }
     .btn-secondary:hover {
-      border-color: var(--color-tungsten);
       color: var(--color-tungsten);
     }
-    .btn-secondary:hover .c1,
-    .btn-secondary:hover .c2,
-    .btn-secondary:hover .c3,
-    .btn-secondary:hover .c4 {
-      border-color: var(--color-tungsten);
+    .btn-secondary:hover::before {
+      --btn-ol: var(--color-tungsten);
     }
+  }
+
+  /* Compact button in the nav: smaller inset so the gold shape fills more of
+     the (shorter) button and the bite stays proportional. */
+  .nav .btn {
+    height: 40px;
+    padding-inline: 22px;
+  }
+  .nav .btn-primary::before {
+    inset: 4px;
+    --bite: 6px;
   }
 
   /* Sold out */
@@ -334,6 +379,7 @@
     width: 100%;
     z-index: 100;
     pointer-events: none;
+    will-change: transform;
   }
 
   .nav__inner {
@@ -342,7 +388,7 @@
     align-items: center;
     justify-content: space-between;
     padding-inline: var(--side-pad);
-    padding-block: 24px;
+    padding-block: 12px;
     position: relative;
     max-width: 2560px;
     margin-inline: auto;
@@ -456,24 +502,27 @@
      ═══════════════════════════════════════════════════════════════ */
 
   .ribbon {
-    position: relative;
+    position: fixed;
     top: 0;
     width: 100%;
-    background: var(--color-curtain);
+    background: #AA0000;
     overflow: hidden;
-    z-index: 101;
-    border-bottom: 1px solid var(--color-shadow);
+    z-index: 102;
+    border-bottom: 1px solid #7A0000;
     cursor: pointer;
+    will-change: transform;
   }
 
   .ribbon__track {
     display: flex;
     width: max-content;
-    animation: ribbon-scroll 32s linear infinite;
+    will-change: transform;
   }
 
-  .ribbon:hover .ribbon__track {
-    animation-play-state: paused;
+  /* One repeating unit; the marquee script clones it to fill the width */
+  .ribbon__group {
+    display: flex;
+    align-items: center;
   }
 
   .ribbon__content {
@@ -494,22 +543,17 @@
     font-weight: 400;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-mist);
+    color: #F4D9CC;
   }
 
   .ribbon__item svg {
-    color: var(--color-tungsten);
+    color: #F2CE86;
     flex-shrink: 0;
   }
 
   .ribbon__item strong {
-    color: var(--color-ghost);
+    color: #FFF6EF;
     font-weight: 500;
-  }
-
-  @keyframes ribbon-scroll {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
   }
 
   /* ═══════════════════════════════════════════════════════════════

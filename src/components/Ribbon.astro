@@ -8,26 +8,96 @@ interface Props {
 const { locale } = Astro.props;
 const t = getDictionary(locale);
 const items = t.home.ribbon;
-
-// Duplicate for seamless loop
-const doubled = [...items, ...items];
 ---
 
-<div class="ribbon" aria-label="Próximos eventos">
-  <div class="ribbon__track">
-    {doubled.map((item) => (
-      <div class="ribbon__content">
-        <a href={item.href} class="ribbon__item">
-          <!-- Diagonal arrow (SIC signature icon) -->
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M1.571 1.571L14.429 1.571M14.429 1.571L14.429 14.429M14.429 1.571L1.571 14.429"
-              stroke="currentColor" stroke-width="1.8" />
-          </svg>
-          <span>
-            <strong>{item.label}</strong>&nbsp;&mdash;&nbsp;{item.text}
-          </span>
-        </a>
-      </div>
-    ))}
+<div class="ribbon" aria-label="Próximos eventos" style="overflow:hidden">
+  <!-- One group; the marquee script clones it until it overflows, then scrolls
+       by exactly one group width so the loop is seamless at any viewport size.
+       Inline display:flex avoids a first-paint flash where the items stack
+       vertically before the stylesheet applies. -->
+  <div class="ribbon__track" style="display:flex;width:max-content">
+    <div class="ribbon__group" style="display:flex;align-items:center">
+      {items.map((item) => (
+        <div class="ribbon__content" style="display:flex;align-items:center;white-space:nowrap">
+          <a href={item.href} class="ribbon__item">
+            <!-- Diagonal arrow (SIC signature icon) -->
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M1.571 1.571L14.429 1.571M14.429 1.571L14.429 14.429M14.429 1.571L1.571 14.429"
+                stroke="currentColor" stroke-width="1.8" />
+            </svg>
+            <span>
+              <strong>{item.label}</strong>&nbsp;&mdash;&nbsp;{item.text}
+            </span>
+          </a>
+        </div>
+      ))}
+    </div>
   </div>
 </div>
+
+<script is:inline>
+  (function () {
+    var ribbon = document.querySelector('.ribbon');
+    if (!ribbon) return;
+    var track = ribbon.querySelector('.ribbon__track');
+    var group = track && track.querySelector('.ribbon__group');
+    if (!track || !group) return;
+
+    var SPEED  = 55; // px per second — constant regardless of content length
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var anim   = null;
+
+    function build() {
+      // Reset: drop previous clones + animation
+      if (anim) { anim.cancel(); anim = null; }
+      var clones = track.querySelectorAll('[data-clone]');
+      for (var i = 0; i < clones.length; i++) clones[i].remove();
+
+      var groupW = group.offsetWidth;
+      if (!groupW) return;
+
+      // Clone the group until there's at least one full group + one viewport of
+      // content, so nothing is ever blank after the loop shifts by one group.
+      var guard = 0;
+      while (track.scrollWidth < groupW + ribbon.clientWidth && guard++ < 50) {
+        var clone = group.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.setAttribute('data-clone', '');
+        track.appendChild(clone);
+      }
+
+      if (reduce.matches) return; // honour reduced-motion: leave it static
+
+      anim = track.animate(
+        [{ transform: 'translateX(0)' }, { transform: 'translateX(-' + groupW + 'px)' }],
+        { duration: (groupW / SPEED) * 1000, iterations: Infinity, easing: 'linear' }
+      );
+    }
+
+    // Smoothly ease the playback rate (1 = full speed, 0 = stopped) so the
+    // marquee glides to a stop on hover instead of snapping.
+    var rampRAF = null;
+    function rampTo(target, ms) {
+      if (!anim) return;
+      if (rampRAF) cancelAnimationFrame(rampRAF);
+      var start = anim.playbackRate;
+      var t0 = performance.now();
+      (function step(now) {
+        var p = Math.min((now - t0) / ms, 1);
+        var e = 1 - Math.pow(1 - p, 3); // easeOutCubic
+        anim.playbackRate = start + (target - start) * e;
+        rampRAF = p < 1 ? requestAnimationFrame(step) : null;
+      })(t0);
+    }
+    ribbon.addEventListener('mouseenter', function () { rampTo(0, 900); });
+    ribbon.addEventListener('mouseleave', function () { rampTo(1, 700); });
+
+    // Rebuild on resize (debounced) and on reduced-motion / font changes
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); }, { passive: true });
+    reduce.addEventListener('change', build);
+
+    build();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); // re-measure once webfonts load
+  })();
+</script>

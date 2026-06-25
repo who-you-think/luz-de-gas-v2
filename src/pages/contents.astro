@@ -1,5 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import EventModals from '../components/EventModals.jsx';
+import Calendars from '../components/Calendars.jsx';
+import CalendarsModern from '../components/CalendarsModern.jsx';
+import Tickets from '../components/Tickets.jsx';
 ---
 
 <Layout
@@ -823,8 +827,497 @@ import Layout from '../layouts/Layout.astro';
           <span class="frame-tag frame-tag--light">Perforated</span>
         </div>
 
+        <!-- Bordeaux arc frame -->
+        <div class="frame frame-bordeaux-arc">
+          <div class="frame-inner">
+            <span class="frame-venue frame-venue--bordeaux">El Club</span>
+            <p class="frame-title frame-title--bordeaux">Olimpo<br/><em>Noche</em></p>
+            <p class="frame-sub frame-sub--bordeaux">House · Techno</p>
+          </div>
+          <div class="frame-foot frame-foot--bordeaux">
+            <span class="frame-date">22 MAY</span>
+            <span class="frame-time">00:00</span>
+          </div>
+          <span class="frame-tag frame-tag--bordeaux">Bordeaux Arc</span>
+        </div>
+
+        <!-- Belle Époque ivory — arch top -->
+        <div class="frame frame-be-ivory-lg">
+          <div class="frame-inner frame-inner--light">
+            <span class="frame-venue frame-venue--light">Jardín</span>
+            <p class="frame-title frame-title--light">Nit de<br/><em>Flamenco</em></p>
+            <p class="frame-sub frame-sub--light">Tradicional</p>
+          </div>
+          <div class="frame-foot frame-foot--light">
+            <span class="frame-date">15 JUN</span>
+            <span class="frame-time">21:00</span>
+          </div>
+          <span class="frame-tag frame-tag--light">Belle Époque</span>
+        </div>
+
+        <!-- Corner marks frame -->
+        <div class="frame frame-corners-lg">
+          <div class="frame-inner">
+            <span class="frame-venue">Sala B</span>
+            <p class="frame-title">Jazz<br/><em>Session</em></p>
+            <p class="frame-sub">Lliure · Free</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">07 JUN</span>
+            <span class="frame-time">21:00</span>
+          </div>
+          <span class="frame-tag">Corner Marks</span>
+        </div>
+
+        <!-- Side perf frame — scalloped left edge -->
+        <div class="frame frame-side-perf-lg">
+          <div class="frame-inner">
+            <span class="frame-venue">Sala Principal</span>
+            <p class="frame-title">Closing<br/><em>Night</em></p>
+            <p class="frame-sub">All Genres</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">31 MAY</span>
+            <span class="frame-time">23:00</span>
+          </div>
+          <span class="frame-tag">Side Perf</span>
+        </div>
+
+        <!-- Slash frame — top-right diagonal cut -->
+        <div class="frame frame-slash-lg">
+          <div class="frame-inner">
+            <span class="frame-venue">Sala Principal</span>
+            <p class="frame-title">Rock<br/><em>Obert</em></p>
+            <p class="frame-sub">Rock · Indie</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">01 JUN</span>
+            <span class="frame-time">23:00</span>
+          </div>
+          <span class="frame-tag">Slash</span>
+        </div>
+
+        <!-- Or fill frame — gold bg, all-corner cut -->
+        <div class="frame frame-or-fill-lg">
+          <div class="frame-inner">
+            <span class="frame-venue frame-venue--or">Sala B</span>
+            <p class="frame-title frame-title--or">Tardet<br/><em>Sold Out</em></p>
+            <p class="frame-sub frame-sub--or">Pop · Dance</p>
+          </div>
+          <div class="frame-foot frame-foot--or">
+            <span class="frame-date">23 MAY</span>
+            <span class="frame-time">18:00</span>
+          </div>
+          <span class="frame-tag frame-tag--or">Or Fill</span>
+        </div>
+
+        <!-- Filmstrip — sprocket holes top + bottom -->
+        <div class="frame frame-film-lg">
+          <div class="frame-inner">
+            <span class="frame-venue">Sala Principal</span>
+            <p class="frame-title">Cinema<br/><em>Nit</em></p>
+            <p class="frame-sub">Jazz · Swing</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">12 JUN</span>
+            <span class="frame-time">21:30</span>
+          </div>
+          <span class="frame-tag">Filmstrip</span>
+        </div>
+
+        <!-- Polaroid — thick bottom, drop shadow -->
+        <div class="frame frame-polaroid-lg">
+          <div class="frame-inner frame-inner--light">
+            <span class="frame-venue frame-venue--light">Sala B</span>
+            <p class="frame-title frame-title--light">Nit<br/><em>Acústica</em></p>
+            <p class="frame-sub frame-sub--light">Indie · Folk</p>
+          </div>
+          <div class="frame-foot frame-foot--light">
+            <span class="frame-date">19 JUN</span>
+            <span class="frame-time">20:00</span>
+          </div>
+          <span class="frame-tag frame-tag--light">Polaroid</span>
+        </div>
+
+        <!-- Glow — neon border -->
+        <div class="frame frame-glow-lg">
+          <div class="frame-inner">
+            <span class="frame-venue">El Club</span>
+            <p class="frame-title">After<br/><em>Hours</em></p>
+            <p class="frame-sub">Electrónica</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">22 JUN</span>
+            <span class="frame-time">02:00</span>
+          </div>
+          <span class="frame-tag">Glow</span>
+        </div>
+
+        <!-- Stripe — bold left accent bar -->
+        <div class="frame frame-stripe-lg">
+          <div class="frame-inner">
+            <span class="frame-venue">Sala Principal</span>
+            <p class="frame-title">Obertura<br/><em>Estiu</em></p>
+            <p class="frame-sub">Orquestra</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">28 JUN</span>
+            <span class="frame-time">20:30</span>
+          </div>
+          <span class="frame-tag">Stripe</span>
+        </div>
+
+        <!-- Venetian — fine horizontal rules overlay -->
+        <div class="frame frame-venetian-lg">
+          <div class="frame-inner">
+            <span class="frame-venue">Sala B</span>
+            <p class="frame-title">Dub<br/><em>Session</em></p>
+            <p class="frame-sub">Reggae · Dub</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">05 JUL</span>
+            <span class="frame-time">22:00</span>
+          </div>
+          <span class="frame-tag">Venetian</span>
+        </div>
+
+        <!-- Tag — hanging-tag hole at top center -->
+        <div class="frame frame-tag2-lg">
+          <div class="frame-inner">
+            <span class="frame-venue">El Club</span>
+            <p class="frame-title">Sessió<br/><em>Privada</em></p>
+            <p class="frame-sub">Ambient</p>
+          </div>
+          <div class="frame-foot">
+            <span class="frame-date">12 JUL</span>
+            <span class="frame-time">23:00</span>
+          </div>
+          <span class="frame-tag">Tag</span>
+        </div>
+
       </div>
 
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       ICONS & ARROWS
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section icons-section">
+    <div class="layout-container">
+
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Icons & Arrows</span>
+        <div class="section-label__line"></div>
+      </div>
+
+      <!-- Navigation -->
+      <p class="halftone-group-label" data-reveal style="margin-top:32px;">Navigation</p>
+      <div class="icons-grid" data-reveal data-delay="1">
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="32" y1="20" x2="8" y2="20"/><path d="M15,13 L8,20 L15,27"/>
+          </svg><span class="icon-label">Arrow left</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="20" x2="32" y2="20"/><path d="M25,13 L32,20 L25,27"/>
+          </svg><span class="icon-label">Arrow right</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="20" y1="32" x2="20" y2="8"/><path d="M13,15 L20,8 L27,15"/>
+          </svg><span class="icon-label">Arrow up</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="20" y1="8" x2="20" y2="32"/><path d="M13,25 L20,32 L27,25"/>
+          </svg><span class="icon-label">Arrow down</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M25,12 L15,20 L25,28"/>
+          </svg><span class="icon-label">Chev left</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15,12 L25,20 L15,28"/>
+          </svg><span class="icon-label">Chev right</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11,26 L20,16 L29,26"/>
+          </svg><span class="icon-label">Chev up</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11,14 L20,24 L29,14"/>
+          </svg><span class="icon-label">Chev down</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M26,12 L18,20 L26,28"/><path d="M20,12 L12,20 L20,28"/>
+          </svg><span class="icon-label">Double left</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14,12 L22,20 L14,28"/><path d="M20,12 L28,20 L20,28"/>
+          </svg><span class="icon-label">Double right</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="28" x2="28" y2="12"/><path d="M18,12 L28,12 L28,22"/>
+          </svg><span class="icon-label">Arrow NE</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="28" y1="12" x2="12" y2="28"/><path d="M22,28 L12,28 L12,18"/>
+          </svg><span class="icon-label">Arrow SW</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <p class="halftone-group-label" data-reveal style="margin-top:48px;">Controls</p>
+      <div class="icons-grid" data-reveal data-delay="1">
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="8" y1="14" x2="32" y2="14"/><line x1="8" y1="20" x2="32" y2="20"/><line x1="8" y1="26" x2="32" y2="26"/>
+          </svg><span class="icon-label">Menu</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="12" y1="12" x2="28" y2="28"/><line x1="28" y1="12" x2="12" y2="28"/>
+          </svg><span class="icon-label">Close</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="17" cy="17" r="8"/><line x1="23" y1="23" x2="32" y2="32"/>
+          </svg><span class="icon-label">Search</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="20" y1="8" x2="20" y2="32"/><line x1="8" y1="20" x2="32" y2="20"/>
+          </svg><span class="icon-label">Plus</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="8" y1="20" x2="32" y2="20"/>
+          </svg><span class="icon-label">Minus</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6,21 L15,30 L34,10"/>
+          </svg><span class="icon-label">Check</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" stroke="none">
+            <circle cx="11" cy="20" r="2.5" fill="currentColor"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/><circle cx="29" cy="20" r="2.5" fill="currentColor"/>
+          </svg><span class="icon-label">More horiz</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" stroke="none">
+            <circle cx="20" cy="11" r="2.5" fill="currentColor"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/><circle cx="20" cy="29" r="2.5" fill="currentColor"/>
+          </svg><span class="icon-label">More vert</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16,8 L8,8 L8,32 L32,32 L32,24"/><path d="M22,8 L32,8 L32,18"/><line x1="20" y1="20" x2="32" y2="8"/>
+          </svg><span class="icon-label">External</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="14,16 8,8 8,32 32,32 32,8 26,16"/><line x1="20" y1="8" x2="20" y2="26"/>
+          </svg><span class="icon-label">Download</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="20" cy="20" r="12"/><line x1="20" y1="20" x2="20" y2="11"/><line x1="20" y1="20" x2="27" y2="24"/>
+          </svg><span class="icon-label">Clock</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14,20 A8,8 0,1,1 20,28"/><path d="M8,22 L14,28 L20,22"/>
+          </svg><span class="icon-label">Refresh</span>
+        </div>
+      </div>
+
+      <!-- Venue & Events -->
+      <p class="halftone-group-label" data-reveal style="margin-top:48px;">Venue & Events</p>
+      <div class="icons-grid" data-reveal data-delay="1">
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="10" width="28" height="24" rx="2"/><line x1="6" y1="18" x2="34" y2="18"/><line x1="14" y1="6" x2="14" y2="12"/><line x1="26" y1="6" x2="26" y2="12"/>
+          </svg><span class="icon-label">Calendar</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20,8 C24.4,8 28,11.6 28,16 C28,22 20,32 20,32 C20,32 12,22 12,16 C12,11.6 15.6,8 20,8 Z"/><circle cx="20" cy="16" r="3"/>
+          </svg><span class="icon-label">Location</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="13" width="30" height="15" rx="2"/><line x1="15" y1="13" x2="15" y2="28" stroke-dasharray="2 3"/>
+          </svg><span class="icon-label">Ticket</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13,8 L33,20 L13,32 Z"/>
+          </svg><span class="icon-label">Play</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="12" x2="12" y2="28"/><line x1="28" y1="12" x2="28" y2="28"/><line x1="12" y1="12" x2="28" y2="12"/><line x1="12" y1="28" x2="28" y2="28"/>
+          </svg><span class="icon-label">Pause</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="20,7 22.5,15.5 32,15.5 24.5,21 27.5,30 20,24.5 12.5,30 15.5,21 8,15.5 17.5,15.5"/>
+          </svg><span class="icon-label">Star</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20,30 C20,30 7,21 7,14 A6.5,6.5 0,0,1 20,11.5 A6.5,6.5 0,0,1 33,14 C33,21 20,30 20,30 Z"/>
+          </svg><span class="icon-label">Heart</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="30" cy="10" r="4"/><circle cx="10" cy="20" r="4"/><circle cx="30" cy="30" r="4"/><line x1="14" y1="18" x2="26" y2="12"/><line x1="14" y1="22" x2="26" y2="28"/>
+          </svg><span class="icon-label">Share</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8,30 L8,10 L20,6 L32,10 L32,30 L20,34 Z"/><line x1="20" y1="6" x2="20" y2="34"/><line x1="8" y1="14" x2="32" y2="14"/><line x1="8" y1="26" x2="32" y2="26"/>
+          </svg><span class="icon-label">Venue</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="20" cy="16" r="6"/><path d="M10,33 C10,27.5 14.5,23 20,23 C25.5,23 30,27.5 30,33"/>
+          </svg><span class="icon-label">Person</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="14" width="28" height="20" rx="2"/><path d="M14,14 L14,10 C14,7.8 15.8,6 18,6 L22,6 C24.2,6 26,7.8 26,10 L26,14"/>
+          </svg><span class="icon-label">Ticket bag</span>
+        </div>
+        <div class="icon-card">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20,8 L20,32 M8,14 L20,8 L32,14 M8,14 L8,32 M32,14 L32,32 M8,32 L32,32"/>
+          </svg><span class="icon-label">Stage</span>
+        </div>
+      </div>
+
+      <!-- Belle Époque ornamental -->
+      <p class="halftone-group-label" data-reveal style="margin-top:48px;">Belle Époque Ornamental</p>
+      <div class="icons-grid" data-reveal data-delay="1">
+        <div class="icon-card icon-card--or">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="20" x2="28" y2="20"/><path d="M22,14 L28,20 L22,26"/><circle cx="34" cy="20" r="4"/>
+          </svg><span class="icon-label">→ ○</span>
+        </div>
+        <div class="icon-card icon-card--or">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="36" y1="20" x2="12" y2="20"/><path d="M18,14 L12,20 L18,26"/><circle cx="6" cy="20" r="4"/>
+          </svg><span class="icon-label">○ ←</span>
+        </div>
+        <div class="icon-card icon-card--or">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="20,8 31,20 20,32 9,20"/><polygon points="20,14 26,20 20,26 14,20"/>
+          </svg><span class="icon-label">Diamond</span>
+        </div>
+        <div class="icon-card icon-card--or">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round">
+            <line x1="20" y1="5" x2="20" y2="35"/><line x1="5" y1="20" x2="35" y2="20"/>
+            <line x1="9" y1="9" x2="31" y2="31"/><line x1="31" y1="9" x2="9" y2="31"/>
+            <circle cx="20" cy="20" r="5"/>
+          </svg><span class="icon-label">Star compass</span>
+        </div>
+        <div class="icon-card icon-card--or">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6,30 L6,18 A14,14 0,0,1 34,18 L34,30"/><line x1="4" y1="30" x2="36" y2="30"/>
+          </svg><span class="icon-label">Arch</span>
+        </div>
+        <div class="icon-card icon-card--or">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="20" x2="14" y2="20"/><polygon points="20,15 23,20 20,25 17,20" fill="currentColor" stroke="none"/><line x1="26" y1="20" x2="36" y2="20"/>
+          </svg><span class="icon-label">◆ Rule</span>
+        </div>
+        <div class="icon-card icon-card--or">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="20" cy="20" r="13"/><path d="M14,20 C14,16.7 16.7,14 20,14 C23.3,14 26,16.7 26,20"/>
+            <line x1="20" y1="20" x2="20" y2="27"/>
+          </svg><span class="icon-label">Amphitheatre</span>
+        </div>
+        <div class="icon-card icon-card--or">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+            <line x1="4" y1="20" x2="36" y2="20"/><path d="M29,15 L35,20 L29,25"/>
+            <circle cx="4" cy="20" r="2"/><circle cx="36" cy="20" r="2" fill="currentColor"/>
+          </svg><span class="icon-label">Ruled arrow</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       CALENDARIOS
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section" style="background: var(--color-void);">
+    <div class="layout-container">
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Calendarios</span>
+        <div class="section-label__line"></div>
+      </div>
+      <div data-reveal data-delay="1">
+        <Calendars client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       TIQUETS
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section" style="background: var(--color-velvet);">
+    <div class="layout-container">
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Tiquets — Event tickets</span>
+        <div class="section-label__line"></div>
+      </div>
+      <div data-reveal data-delay="1">
+        <Tickets client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       CALENDARIOS — PROPUESTAS MODERNAS
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section" style="background: var(--color-velvet);">
+    <div class="layout-container">
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Calendarios — Propuestas modernas</span>
+        <div class="section-label__line"></div>
+      </div>
+      <div data-reveal data-delay="1">
+        <CalendarsModern client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       EVENT MODALS
+       ══════════════════════════════════════════════════════ -->
+  <section class="layout-section" style="background: var(--color-void);">
+    <div class="layout-container">
+      <div class="section-label" data-reveal>
+        <span class="section-label__text">Event Modals — Popup</span>
+        <div class="section-label__line"></div>
+      </div>
+      <p class="text-caption" style="color: var(--color-smoke); margin-bottom: 32px;" data-reveal data-delay="1">
+        Click an event to open its modal. ESC or click outside to close.
+      </p>
+      <div data-reveal data-delay="2">
+        <EventModals client:load />
+      </div>
     </div>
   </section>
 
@@ -1190,6 +1683,182 @@ import Layout from '../layouts/Layout.astro';
     return b;
   }
 
+
+  /* ── SVG generator: DOM element → native SVG shapes (no foreignObject) ── */
+
+  function xesc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function col(s)  { return (!s || s === 'rgba(0, 0, 0, 0)') ? 'none' : s; }
+
+  /* Split backgroundImage on top-level commas (avoids splitting inside rgb()) */
+  function splitGrads(bg) {
+    var out = [], depth = 0, start = 0;
+    for (var i = 0; i < bg.length; i++) {
+      if (bg[i] === '(') depth++;
+      else if (bg[i] === ')') { if (--depth === 0 && bg.slice(start).indexOf('radial-gradient') === 0) { out.push(bg.slice(start, i+1).trim()); start = i+2; } }
+      else if (bg[i] === ',' && depth === 0) start = i+1;
+    }
+    return out;
+  }
+
+  /* Quarter-ring arc at one corner (i: 0=TL,1=TR,2=BR,3=BL) */
+  function qRing(r1, r2, color, W, H, i) {
+    var d;
+    if (i===0) d='M '+r2+' 0 A '+r2+' '+r2+' 0 0 0 0 '+r2+' L 0 '+r1+' A '+r1+' '+r1+' 0 0 1 '+r1+' 0 Z';
+    if (i===1) d='M '+(W-r2)+' 0 A '+r2+' '+r2+' 0 0 1 '+W+' '+r2+' L '+W+' '+r1+' A '+r1+' '+r1+' 0 0 0 '+(W-r1)+' 0 Z';
+    if (i===2) d='M '+W+' '+(H-r2)+' A '+r2+' '+r2+' 0 0 1 '+(W-r2)+' '+H+' L '+(W-r1)+' '+H+' A '+r1+' '+r1+' 0 0 0 '+W+' '+(H-r1)+' Z';
+    if (i===3) d='M 0 '+(H-r2)+' A '+r2+' '+r2+' 0 0 0 '+r2+' '+H+' L '+r1+' '+H+' A '+r1+' '+r1+' 0 0 1 0 '+(H-r1)+' Z';
+    return d ? '<path d="'+d+'" fill="'+color+'"/>' : '';
+  }
+
+  /* Parse computed backgroundImage radial-gradient layers → SVG corner shapes */
+  function gradBG(bgImg, bgCol, W, H, strAttr, clipA) {
+    var out = '<rect width="'+W+'" height="'+H+'" fill="'+bgCol+'"'+strAttr+clipA+'/>';
+    var grads = splitGrads(bgImg).slice(0, 4);
+    var corners = [{x:0,y:0},{x:W,y:0},{x:W,y:H},{x:0,y:H}];
+    grads.forEach(function(g, i) {
+      var stops = [];
+      var re = /(rgba?\([^)]+\))\s+([\d.]+)px/g, m;
+      while ((m = re.exec(g)) !== null) stops.push({c: m[1], r: parseFloat(m[2])});
+      if (stops.length < 2) return;
+      var isArc = stops[0].c === 'rgba(0, 0, 0, 0)';
+      var r1 = stops[0].r, r2 = stops[stops.length-2].r, ringCol = stops[1].c;
+      out += qRing(r1, r2, ringCol, W, H, i);
+      if (!isArc) {
+        /* ticket: add solid circle at corner to create concave cutout illusion */
+        var cx = corners[i].x, cy = corners[i].y;
+        out += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r1+'" fill="'+stops[0].c+'"/>';
+      }
+    });
+    return out;
+  }
+
+  /* Traverse children, emit SVG text / line elements */
+  function svgKids(el, ox, oy, parts) {
+    function walk(node) {
+      if (!node.tagName) return;
+      var tag = node.tagName.toUpperCase();
+      if (tag === 'BUTTON' || (node.className && typeof node.className === 'string' && node.className.indexOf('copy-micro') >= 0)) return;
+      var cs = window.getComputedStyle(node);
+      var r  = node.getBoundingClientRect();
+      var x  = r.left - ox, y = r.top - oy;
+
+      /* frame-foot border → <line> */
+      if (typeof node.className === 'string' && node.className.indexOf('frame-foot') >= 0) {
+        var lw = parseFloat(cs.borderTopWidth)||0;
+        if (lw > 0) parts.push('<line x1="'+x+'" y1="'+y+'" x2="'+(x+r.width)+'" y2="'+y+'" stroke="'+cs.borderTopColor+'" stroke-width="'+lw+'"/>');
+      }
+
+      /* badge-dot live indicator */
+      if (typeof node.className === 'string' && node.className.indexOf('badge-dot') >= 0) {
+        parts.push('<circle cx="'+(x+r.width/2)+'" cy="'+(y+r.height/2)+'" r="'+(r.width/2)+'" fill="'+cs.backgroundColor+'"/>');
+        return;
+      }
+
+      /* text content of this node (direct text nodes only) */
+      var txt = '';
+      for (var k = 0; k < node.childNodes.length; k++) {
+        if (node.childNodes[k].nodeType === 3) txt += node.childNodes[k].textContent;
+      }
+      txt = txt.trim();
+      if (txt) {
+        var fs = parseFloat(cs.fontSize), ls = parseFloat(cs.letterSpacing)||0;
+        var fw = cs.fontWeight, fi = cs.fontStyle;
+        var ff = cs.fontFamily.split(',')[0].replace(/['"]/g,'').trim();
+        var tc = cs.color, tt = cs.textTransform;
+        if (tt === 'uppercase') txt = txt.toUpperCase();
+        else if (tt === 'lowercase') txt = txt.toLowerCase();
+        var ty = y + r.height/2 + fs * 0.36;
+        var tx = x + (parseFloat(cs.paddingLeft)||0);
+        parts.push('<text x="'+tx+'" y="'+ty+'" font-family="'+xesc(ff)+'" font-size="'+fs+'" font-weight="'+fw+'"'
+          +(fi==='italic'?' font-style="italic"':'')
+          +' fill="'+tc+'" letter-spacing="'+ls+'">'+xesc(txt)+'</text>');
+      }
+      Array.from(node.children).forEach(walk);
+    }
+    Array.from(el.children).forEach(walk);
+
+    /* direct text in root el (badges with text node directly inside) */
+    var dt = '';
+    for (var k = 0; k < el.childNodes.length; k++) {
+      if (el.childNodes[k].nodeType === 3) dt += el.childNodes[k].textContent;
+    }
+    dt = dt.trim();
+    if (dt) {
+      var cs = window.getComputedStyle(el);
+      var fs = parseFloat(cs.fontSize), ls = parseFloat(cs.letterSpacing)||0;
+      var fw = cs.fontWeight, fi = cs.fontStyle;
+      var ff = cs.fontFamily.split(',')[0].replace(/['"]/g,'').trim();
+      var tc = cs.color, tt = cs.textTransform;
+      if (tt === 'uppercase') dt = dt.toUpperCase();
+      var er = el.getBoundingClientRect();
+      var ty = er.height/2 + fs * 0.36;
+      parts.push('<text x="'+(er.width/2)+'" y="'+ty+'" font-family="'+xesc(ff)+'" font-size="'+fs+'" font-weight="'+fw+'"'
+        +(fi==='italic'?' font-style="italic"':'')
+        +' text-anchor="middle" fill="'+tc+'" letter-spacing="'+ls+'">'+xesc(dt)+'</text>');
+    }
+  }
+
+  function buildSVG(el) {
+    var er = el.getBoundingClientRect();
+    var W = er.width, H = er.height;
+    var cs = window.getComputedStyle(el);
+    var defs = [], parts = [];
+
+    /* outline / double-border */
+    var ow = parseFloat(cs.outlineWidth)||0, oo = parseFloat(cs.outlineOffset)||0;
+    var oc = col(cs.outlineColor);
+    if (ow > 0 && oc !== 'none') {
+      var d = ow + oo;
+      parts.push('<rect x="'+(-d)+'" y="'+(-d)+'" width="'+(W+2*d)+'" height="'+(H+2*d)+'" fill="none" stroke="'+oc+'" stroke-width="'+ow+'"/>');
+    }
+
+    /* clip-path polygon → <clipPath> */
+    var clip = cs.clipPath, clipA = '';
+    if (clip && clip !== 'none' && clip.indexOf('polygon') >= 0) {
+      var uid = 'c'+(Math.random()*1e7|0);
+      var pts = clip.replace(/polygon\(|\)/g,'').split(',').map(function(p){
+        var v = p.trim().split(/\s+/);
+        return parseFloat(v[0]).toFixed(1)+','+parseFloat(v[1]).toFixed(1);
+      }).join(' ');
+      defs.push('<clipPath id="'+uid+'"><polygon points="'+pts+'"/></clipPath>');
+      clipA = ' clip-path="url(#'+uid+')"';
+    }
+
+    /* background */
+    var bg    = col(cs.backgroundColor);
+    var bgImg = cs.backgroundImage;
+    var bw    = parseFloat(cs.borderTopWidth)||0;
+    var bc    = bw ? col(cs.borderTopColor) : 'none';
+    var bs    = cs.borderTopStyle;
+    var dash  = bs==='dashed' ? ' stroke-dasharray="8 4"' : bs==='dotted' ? ' stroke-dasharray="2 6"' : '';
+    var str   = (bw>0 && bc!=='none') ? ' stroke="'+bc+'" stroke-width="'+bw+'"'+dash : '';
+    var rx    = Math.max(
+      parseFloat(cs.borderTopLeftRadius)||0, parseFloat(cs.borderTopRightRadius)||0,
+      parseFloat(cs.borderBottomRightRadius)||0, parseFloat(cs.borderBottomLeftRadius)||0
+    );
+
+    if (bgImg && bgImg !== 'none' && bgImg.indexOf('radial-gradient') >= 0) {
+      parts.push(gradBG(bgImg, bg, W, H, str, clipA));
+    } else {
+      parts.push('<rect width="'+W+'" height="'+H+'" fill="'+bg+'"'+(rx?' rx="'+rx+'"':'')+str+clipA+'/>');
+    }
+
+    /* children (text, lines, dots) */
+    svgKids(el, er.left, er.top, parts);
+
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W.toFixed(1)+' '+H.toFixed(1)+'">'
+      +(defs.length?'<defs>'+defs.join('')+'</defs>':'')+parts.join('')+'</svg>';
+  }
+
+  function copyElAsSVG(el, btn) {
+    var svg = buildSVG(el);
+    navigator.clipboard.writeText(svg)
+      .then(function () { flash(btn, 'SVG!'); })
+      .catch(function () { flash(btn, 'Error'); });
+  }
+  /* Expose for React components */
+  window._ldgCopyEl = copyElAsSVG;
+
   /* ── 1. SVG patterns: flat tiled SVG copy ── */
   function initSVGCopy() {
     document.querySelectorAll('.copy-svg-btn:not([data-copy-css])').forEach(function (btn) {
@@ -1317,67 +1986,68 @@ import Layout from '../layouts/Layout.astro';
     });
   }
 
-  /* ── 6. Badges: click to copy HTML ── */
+  /* ── 6. Badges: wrap + hover copy SVG ── */
   function initBadgeCopy() {
     document.querySelectorAll('.badge').forEach(function (badge) {
-      badge.addEventListener('click', function () {
-        navigator.clipboard.writeText(badge.outerHTML).then(function () {
-          var orig = badge.textContent;
-          badge.textContent = '✓';
-          setTimeout(function () { badge.textContent = orig; }, 1200);
-        });
+      var isLight = badge.closest('.badges-row--light') !== null;
+      var wrap = document.createElement('span');
+      wrap.style.cssText = 'position:relative;display:inline-flex;';
+      badge.parentNode.insertBefore(wrap, badge);
+      wrap.appendChild(badge);
+      var btn = makeMicro('SVG', isLight);
+      wrap.appendChild(btn);
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        copyElAsSVG(badge, btn);
       });
-      badge.title = 'Click to copy HTML';
     });
   }
 
-  /* ── 7. Button variants: wrap + hover copy micro ── */
+  /* ── 7. Button variants: wrap + hover copy SVG ── */
   function initButtonCopy() {
     document.querySelectorAll('.btn-section .btn').forEach(function (el) {
       var wrap = document.createElement('span');
       wrap.style.cssText = 'position:relative;display:inline-flex;';
       el.parentNode.insertBefore(wrap, el);
       wrap.appendChild(el);
-      var btn = makeMicro('HTML');
+      var btn = makeMicro('SVG');
       wrap.appendChild(btn);
       btn.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
-        copyText(el.outerHTML, btn);
+        copyElAsSVG(el, btn);
       });
     });
   }
 
-  /* ── 8. Frame cards: click to copy HTML ── */
+  /* ── 8. Frame cards: hover copy SVG ── */
   function initFrameCopy() {
     document.querySelectorAll('.frame').forEach(function (frame) {
-      frame.style.cursor = 'pointer';
-      frame.title = 'Click to copy HTML';
-      var tag = frame.querySelector('.frame-tag');
-      frame.addEventListener('click', function () {
-        navigator.clipboard.writeText(frame.outerHTML).then(function () {
-          if (tag) {
-            var orig = tag.textContent;
-            tag.style.color = 'var(--color-tungsten)';
-            tag.textContent = 'Copied!';
-            setTimeout(function () { tag.textContent = orig; tag.style.color = ''; }, 1800);
-          }
-        });
+      var isLight = frame.classList.contains('frame-stamp-lg') || frame.classList.contains('frame-be-ivory-lg') || frame.classList.contains('frame-polaroid-lg');
+      var btn = makeMicro('SVG', isLight);
+      frame.appendChild(btn);
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        copyElAsSVG(frame, btn);
       });
     });
   }
 
-  /* ── 9. Dividers: click rule area → copy CSS class name ── */
+  /* ── 9. Dividers: hover copy micro on row ── */
   function initDividerCopy() {
     document.querySelectorAll('.divider-row').forEach(function (row) {
       var rule = row.querySelector('.divider-rule');
       var meta = row.querySelector('.divider-meta');
       if (!rule) return;
-      rule.style.cursor = 'pointer';
-      rule.title = 'Click to copy CSS class';
-      rule.addEventListener('click', function () {
-        var cls = Array.from(rule.classList).find(function (c) { return c !== 'divider-rule'; });
-        if (!cls) return;
+      var cls = Array.from(rule.classList).find(function (c) { return c !== 'divider-rule'; });
+      if (!cls) return;
+      row.style.position = 'relative';
+      var btn = makeMicro('CSS');
+      btn.style.top = '50%';
+      btn.style.transform = 'translateY(-50%)';
+      row.appendChild(btn);
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
         navigator.clipboard.writeText('.' + cls).then(function () {
           if (meta) {
             var orig = meta.textContent;
@@ -1385,7 +2055,24 @@ import Layout from '../layouts/Layout.astro';
             meta.textContent = '.' + cls + ' — copied!';
             setTimeout(function () { meta.textContent = orig; meta.style.color = ''; }, 2000);
           }
+          btn.classList.add('is-copied');
+          setTimeout(function () { btn.classList.remove('is-copied'); }, 2000);
         });
+      });
+    });
+  }
+
+  /* ── 10. Icon cards: serialize the <svg> directly ── */
+  function initIconCopy() {
+    document.querySelectorAll('.icon-card').forEach(function (card) {
+      var svg = card.querySelector('.icon-svg');
+      if (!svg) return;
+      var isOr = card.classList.contains('icon-card--or');
+      var btn = makeMicro('SVG', isOr);
+      card.appendChild(btn);
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        copyText(new XMLSerializer().serializeToString(svg), btn);
       });
     });
   }
@@ -1401,6 +2088,7 @@ import Layout from '../layouts/Layout.astro';
     initButtonCopy();
     initFrameCopy();
     initDividerCopy();
+    initIconCopy();
   });
 
 }());
@@ -2228,6 +2916,138 @@ import Layout from '../layouts/Layout.astro';
     padding: 18px 16px 14px;
   }
 
+  /* Bordeaux arc — theatrical red + or corner arcs */
+  .frame-bordeaux-arc {
+    background:
+      radial-gradient(circle at 0    0,    transparent 16px, #EDD98A 16px 19px, transparent 19px) 0    0    / 36px 36px no-repeat,
+      radial-gradient(circle at 100% 0,    transparent 16px, #EDD98A 16px 19px, transparent 19px) 100% 0    / 36px 36px no-repeat,
+      radial-gradient(circle at 100% 100%, transparent 16px, #EDD98A 16px 19px, transparent 19px) 100% 100% / 36px 36px no-repeat,
+      radial-gradient(circle at 0    100%, transparent 16px, #EDD98A 16px 19px, transparent 19px) 0    100% / 36px 36px no-repeat,
+      #8B1C3A;
+    border: 1px solid #6B1030;
+  }
+  .frame-venue--bordeaux { color: rgba(237,217,138,0.55); }
+  .frame-title--bordeaux { color: #EDD98A; font-family: "Cormorant Garamond", serif; font-weight: 300; }
+  .frame-sub--bordeaux   { color: rgba(237,217,138,0.3); }
+  .frame-foot--bordeaux  { border-top-color: rgba(237,217,138,0.2); }
+  .frame-foot--bordeaux .frame-date { color: #EDD98A; }
+  .frame-foot--bordeaux .frame-time { color: rgba(237,217,138,0.45); }
+  .frame-tag--bordeaux   { color: rgba(237,217,138,0.3); }
+
+  /* Belle Époque ivory — arch top, dentelle border */
+  .frame-be-ivory-lg {
+    background: #FAF8F2;
+    border: 1px solid #D6C9B8;
+    border-radius: 200px 200px 2px 2px;
+  }
+
+  /* Corner marks — L-brackets drawn via stacked CSS gradients */
+  .frame-corners-lg {
+    background:
+      linear-gradient(#C9A96E, #C9A96E) 14px 14px / 18px 1.5px no-repeat,
+      linear-gradient(#C9A96E, #C9A96E) 14px 14px / 1.5px 18px no-repeat,
+      linear-gradient(#C9A96E, #C9A96E) calc(100% - 32px) 14px / 18px 1.5px no-repeat,
+      linear-gradient(#C9A96E, #C9A96E) calc(100% - 15.5px) 14px / 1.5px 18px no-repeat,
+      linear-gradient(#C9A96E, #C9A96E) 14px calc(100% - 15.5px) / 18px 1.5px no-repeat,
+      linear-gradient(#C9A96E, #C9A96E) 14px calc(100% - 32px) / 1.5px 18px no-repeat,
+      linear-gradient(#C9A96E, #C9A96E) calc(100% - 32px) calc(100% - 15.5px) / 18px 1.5px no-repeat,
+      linear-gradient(#C9A96E, #C9A96E) calc(100% - 15.5px) calc(100% - 32px) / 1.5px 18px no-repeat,
+      var(--color-stage);
+    border: 1px solid var(--color-shadow);
+  }
+
+  /* Side perforation — scalloped left edge, like a ticket stub */
+  .frame-side-perf-lg {
+    background:
+      radial-gradient(circle at 0 50%, #0F0F0F 11px, #C9A96E 11px 13px, #1A1814 13px) 0 0 / 24px 24px repeat-y,
+      #1A1814;
+    border: 1px solid var(--color-shadow);
+    border-left: none;
+    padding-left: 28px;
+  }
+
+  /* Top-right diagonal slash cut */
+  .frame-slash-lg {
+    background: var(--color-stage);
+    border: 1px solid var(--color-shadow);
+    clip-path: polygon(0% 0%, calc(100% - 32px) 0%, 100% 32px, 100% 100%, 0% 100%);
+    padding-top: 28px;
+  }
+
+  /* Or fill — gold bg, all-corner octagon cut, dark text */
+  .frame-or-fill-lg {
+    background: #C9A96E;
+    clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0% calc(100% - 16px), 0% 16px);
+    padding: 28px 24px 22px;
+  }
+  .frame-venue--or { color: rgba(15,15,15,0.5); }
+  .frame-title--or { color: #0F0F0F; }
+  .frame-sub--or   { color: rgba(15,15,15,0.38); }
+  .frame-foot--or  { border-top-color: rgba(15,15,15,0.2); }
+  .frame-foot--or .frame-date { color: #0F0F0F; }
+  .frame-foot--or .frame-time { color: rgba(15,15,15,0.55); }
+  .frame-tag--or   { color: rgba(15,15,15,0.32); }
+
+  /* Filmstrip — sprocket holes along top + bottom via repeat-x radial-gradient */
+  .frame-film-lg {
+    background:
+      radial-gradient(circle at 50% 0,   #0F0F0F 7px, #C9A96E 7px 9px, #1A1814 9px) 0 0   / 24px 20px repeat-x,
+      radial-gradient(circle at 50% 100%, #0F0F0F 7px, #C9A96E 7px 9px, #1A1814 9px) 0 100% / 24px 20px repeat-x,
+      #1A1814;
+    border: 1px solid var(--color-shadow);
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  /* Polaroid — photo print, thick white bottom, drop shadow */
+  .frame-polaroid-lg {
+    background: #FAF8F2;
+    padding: 10px 10px 52px;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.45);
+    border: none;
+  }
+
+  /* Glow — neon gold border with inner + outer bloom */
+  .frame-glow-lg {
+    background: var(--color-void);
+    border: 1px solid rgba(201,169,110,0.55);
+    box-shadow:
+      inset 0 0 28px rgba(201,169,110,0.07),
+      0 0 0 1px rgba(201,169,110,0.18),
+      0 0 24px rgba(201,169,110,0.18);
+  }
+
+  /* Stripe — 5 px gold left bar via linear-gradient */
+  .frame-stripe-lg {
+    background: linear-gradient(to right, #C9A96E 0, #C9A96E 5px, #1A1814 5px);
+    border: 1px solid var(--color-shadow);
+    padding-left: 23px;
+  }
+
+  /* Venetian — fine 1 px horizontal rules as texture */
+  .frame-venetian-lg {
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 13px,
+        rgba(201,169,110,0.08) 13px,
+        rgba(201,169,110,0.08) 14px
+      ),
+      var(--color-stage);
+    border: 1px solid var(--color-shadow);
+  }
+
+  /* Tag — hanging-tag hole at top center via radial-gradient */
+  .frame-tag2-lg {
+    background:
+      radial-gradient(circle at 50% 0, #0F0F0F 10px, #6A665E 10px 12px, #1A1814 12px) center top / 100% 26px no-repeat,
+      #1A1814;
+    border: 1px solid var(--color-shadow);
+    border-top: none;
+    padding-top: 32px;
+  }
+
   /* ── Hero ── */
   .contents-hero {
     min-height: 40svh;
@@ -2363,7 +3183,18 @@ import Layout from '../layouts/Layout.astro';
     border-color: var(--color-tungsten);
   }
 
-  /* ── Injected micro copy buttons (halftone, ASCII, badges, etc.) ── */
+  /* ── Color swatch click-to-copy ── */
+  .color-swatch { cursor: pointer; position: relative; }
+  .color-swatch:hover .color-swatch__chip { outline: 1px solid var(--color-shadow); outline-offset: 2px; }
+
+  /* ── Badge / btn copy on hover ── */
+  .badge  { position: relative; cursor: pointer; }
+  .btn[class] { position: relative; }
+</style>
+
+<!-- Injected micro copy buttons are created dynamically via JS and don't receive
+     Astro's scoped data-astro-cid-* attribute, so these rules must be global. -->
+<style is:global>
   .copy-micro {
     position: absolute;
     top: 10px;
@@ -2390,19 +3221,14 @@ import Layout from '../layouts/Layout.astro';
   }
   *:hover > .copy-micro,
   .halftone-card:hover .copy-micro,
-  .ascii-card:hover .copy-micro { opacity: 1; }
+  .ascii-card:hover .copy-micro,
+  .divider-row:hover .copy-micro { opacity: 1; }
   .copy-micro:hover { color: var(--color-tungsten); border-color: var(--color-tungsten); }
   .copy-micro.is-copied { opacity: 1; color: var(--color-tungsten); border-color: var(--color-tungsten); }
-
-  /* ── Color swatch click-to-copy ── */
-  .color-swatch { cursor: pointer; position: relative; }
   .color-swatch .copy-micro { top: 4px; right: 0; }
-  .color-swatch:hover .color-swatch__chip { outline: 1px solid var(--color-shadow); outline-offset: 2px; }
+</style>
 
-  /* ── Badge / btn copy on hover ── */
-  .badge  { position: relative; cursor: pointer; }
-  .btn[class] { position: relative; }
-
+<style>
   /* ── ASCII sections ── */
   .ascii-section--dark {
     background: var(--color-void);
@@ -2579,5 +3405,50 @@ import Layout from '../layouts/Layout.astro';
 
   .color-swatch__hex {
     letter-spacing: 0.06em;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     ICONS & ARROWS
+     ══════════════════════════════════════════════════════ */
+  .icons-section { background: var(--color-void); }
+
+  .icons-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .icon-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 16px 10px 10px;
+    background: var(--color-stage);
+    border: 1px solid var(--color-shadow);
+    width: 76px;
+    position: relative;
+    transition: border-color 150ms;
+  }
+  .icon-card:hover { border-color: var(--color-tungsten); }
+
+  .icon-svg {
+    width: 36px;
+    height: 36px;
+    color: var(--color-ghost);
+    flex-shrink: 0;
+  }
+  .icon-card--or .icon-svg { color: var(--color-tungsten); }
+
+  .icon-label {
+    font-family: var(--font-mono);
+    font-size: 0.36rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-smoke);
+    text-align: center;
+    line-height: 1.4;
+    white-space: nowrap;
   }
 </style>

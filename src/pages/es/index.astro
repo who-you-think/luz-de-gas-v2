@@ -82,55 +82,40 @@ const venues = [
   locale={locale}
 >
   <!-- ═══════════════════════════════════════════════════════
-       HERO — SIC-pattern: large serif + subline + dual CTA
+       HERO — portado de v1 HeroScene
        ═══════════════════════════════════════════════════════ -->
-  <section class="hero">
-    <!-- Ambient spotlight (CSS only, no JS) -->
-    <div class="hero__spotlight" aria-hidden="true"></div>
+  <section id="hero-scene" class="hero-v1">
 
-    <div class="layout-container hero__inner">
-      <div class="hero__content" data-reveal>
-        <p class="text-caption hero__tagline">Desde 1995 &mdash; Barcelona</p>
+    <div class="hero-v1__bg"></div>
 
-        <h1 class="text-display hero__headline">
-          La escena<br />
-          <em>es aquí.</em>
-        </h1>
+    <!-- PNG curtain layers — all 2752×1536 canvases, sized/positioned by JS -->
+    <div class="ctn-scene" aria-hidden="true">
+      <img class="ctn-layer" id="curtain-panel-l" src="/curtains/panel-left-tall.png"  alt="" />
+      <img class="ctn-layer" id="curtain-panel-r" src="/curtains/panel-right-tall.png" alt="" />
+      <img class="ctn-layer" id="curtain-col-l"   src="/curtains/col-left.png"         alt="" />
+      <img class="ctn-layer" id="curtain-col-r"   src="/curtains/col-right.png"        alt="" />
+      <img class="ctn-layer" id="curtain-valance-2" src="/curtains/valance-back.png"   alt="" />
+      <img class="ctn-layer" id="curtain-valance" src="/curtains/valance.png"          alt="" />
+    </div>
 
-        <p class="text-subhead hero__sub" data-reveal data-delay="1">
-          Música en vivo, club y teatro<br />
-          en el corazón de Barcelona.
-        </p>
+    <!-- Decorative gold elements -->
+    <div class="hero-deco" aria-hidden="true">
+      <img id="deco-lamp"    class="hero-deco__lamp"  src="/hero/lamp.png"        alt="" />
+      <img id="deco-angel-l" class="hero-deco__angel hero-deco__angel--l" src="/hero/angel-left.png"  alt="" />
+      <img id="deco-angel-r" class="hero-deco__angel hero-deco__angel--r" src="/hero/angel-right.png" alt="" />
+      <img id="deco-crest"   class="hero-deco__crest" src="/hero/angel-logo.svg" alt="" />
+    </div>
 
-        <div class="hero__ctas" data-reveal data-delay="2">
-          <Button href="/es/agenda/" variant="primary">Ver Agenda</Button>
-          <Button href="/es/venues/" variant="secondary">Nuestros Locales</Button>
-        </div>
+    <div class="hero-v1__content" id="hero-content" style="opacity:0">
+      <p class="hero-v1__welcome">Welcome to</p>
+      <div id="hero-logo-wrap">
+        <img src="/logo-outline.svg" alt="Luz de Gas" class="hero-v1__logo"/>
       </div>
-
-      <!-- Hero ambient stat strip (SIC-style detail) -->
-      <div class="hero__stats" data-reveal data-delay="3">
-        <div class="hero__stat">
-          <span class="hero__stat-num">1995</span>
-          <span class="hero__stat-label">Fundación</span>
-        </div>
-        <div class="hero__stat-sep"></div>
-        <div class="hero__stat">
-          <span class="hero__stat-num">850</span>
-          <span class="hero__stat-label">Aforo principal</span>
-        </div>
-        <div class="hero__stat-sep"></div>
-        <div class="hero__stat">
-          <span class="hero__stat-num">3</span>
-          <span class="hero__stat-label">Espacios</span>
-        </div>
-        <div class="hero__stat-sep"></div>
-        <div class="hero__stat">
-          <span class="hero__stat-num">30+</span>
-          <span class="hero__stat-label">Años de historia</span>
-        </div>
+      <div class="hero-v1__ctas">
+        <Button href="/es/calendario/" variant="secondary">Ver Calendario</Button>
       </div>
     </div>
+
   </section>
 
   <!-- ═══════════════════════════════════════════════════════
@@ -308,7 +293,7 @@ const venues = [
         Programación, entradas anticipadas y noticias exclusivas.
       </p>
 
-      <form class="subscribe-form" data-reveal data-delay="3" onsubmit="return false;">
+      <form class="subscribe-form" data-reveal data-delay="3" onsubmit="event.preventDefault();">
         <input
           type="email"
           placeholder="tu@email.com"
@@ -320,6 +305,290 @@ const venues = [
       </form>
     </div>
   </section>
+
+  <script is:inline>
+(function () {
+  /* Hide nav logo immediately — flying clone is the only visible logo on home page */
+  var _navLogo = document.getElementById('nav-logo');
+  if (_navLogo) _navLogo.style.visibility = 'hidden';
+
+  function initHero() {
+    var logoWrap    = document.getElementById('hero-logo-wrap');
+    var heroContent = document.getElementById('hero-content');
+    var navLogoLink = document.getElementById('nav-logo-link');
+
+    if (!heroContent) return;
+
+    /* ── 1. GSAP: curtain open → stage lights → content ── */
+    var gsap = window.gsap || null;
+    var curtainTL = null;          // the one-time hero curtain timeline
+
+    var panelL   = document.getElementById('curtain-panel-l');
+    var panelR   = document.getElementById('curtain-panel-r');
+    var valance  = document.getElementById('curtain-valance');
+    var valance2 = document.getElementById('curtain-valance-2');
+    var colL     = document.getElementById('curtain-col-l');
+    var colR     = document.getElementById('curtain-col-r');
+
+    var decoLamp   = document.getElementById('deco-lamp');
+    var decoAngelL = document.getElementById('deco-angel-l');
+    var decoAngelR = document.getElementById('deco-angel-r');
+    var decoCrest  = document.getElementById('deco-crest');
+
+    if (gsap) {
+      var vpW = window.innerWidth;
+      var vpH = window.innerHeight;
+
+      /* All 7 PNGs are the SAME 2752×1536 canvas (AR ≈ 1.792) with their
+         curtain content CENTERED at 50% x. They are layers of one composite:
+         valance on top, two tied-back panels meeting at centre, framing columns.
+
+         Strategy: anchor every layer by its CONTENT-CENTRE (always 50% of its
+         own width) to a target viewport fraction — symmetric by construction.
+         A single SCALE makes the panels wide enough to reach the screen edges. */
+      var AR = 2752 / 1536;
+
+      /* Everything is scaled to fit WITHIN 100svh — nothing overflows the fold:
+         • Panels: drape content (y=4-86%, 82% of canvas) == 100svh exactly, so
+           the full curtain (header → tieback → bottom fall) is visible.
+         • Columns: pillar (y=10-90%, 80% of canvas) == 100svh.
+         • Valance: its own, slightly-wider scale so the two swag halves still
+           span the full width; only the top swag shows, so the tall (mostly
+           transparent) element never adds height on screen. */
+      /* Panels: drape content (y=4-86%, 82% of canvas) is sized to ~1.2× the
+         viewport height. This makes each panel wide enough that the two meet
+         with only a narrow stage opening (no wide transparent gap) while the
+         columns still reach the edges — the trade is the bottom hem falling a
+         little below the fold (nothing like the earlier oversized version, and
+         no aspect-ratio distortion). */
+      var pFill = 1.15;             // drape height as a fraction of the viewport
+      var pH = pFill * vpH / 0.82;
+      var pW = pH * AR;
+      var vW = 1.45 * vpW;          // valance width → halves reach full width
+      var vH = vW / AR;
+      var cH = vpH / 0.80;          // column height → pillar == 100svh
+      var cW = cH * AR;             // natural aspect ratio (no stretch)
+
+      function size(el, w, h) { if (el) { el.style.width = w + 'px'; el.style.height = h + 'px'; } }
+      size(panelL, pW, pH); size(panelR, pW, pH);
+      size(valance, vW, vH); size(valance2, vW, vH);
+      size(colL, cW, cH);   size(colR, cW, cH);
+
+      /* place: centre content (always 50% of element width) at viewport
+         fraction cx; shift up so the content top sits near viewport y=0. */
+      function place(el, w, h, cx, topFrac) {
+        if (!el) return;
+        el.style.left = (cx * vpW - w / 2) + 'px';
+        el.style.top  = (-topFrac * h) + 'px';
+      }
+
+      /* Panels meet near the centre with a narrow opening; their outer edges
+         reach the columns. topFrac 0.13 pulls them up so the headers tuck under
+         the valance with no gap at the top (extra height overflows below). */
+      place(panelL, pW, pH, 0.265, 0.13);
+      place(panelR, pW, pH, 0.735, 0.13);
+
+      /* Columns hug the far edges; pillar fills 100svh top-to-bottom. */
+      place(colL, cW, cH, 0.038, 0.10);
+      place(colR, cW, cH, 0.962, 0.10);
+
+      /* Valance is TWO swag halves: part 1 left-of-centre, part 4 right-of-centre.
+         Centres kept close (0.35 / 0.65) so the halves OVERLAP across the middle —
+         never a transparent gap between them. Pushed up 5px past the top edge so
+         the swag tops always touch the viewport top (no transparent strip above). */
+      var valanceTop = -0.42 * vH - 5;
+      place(valance,  vW, vH, 0.35, 0.00);   // left half
+      place(valance2, vW, vH, 0.65, 0.00);   // right half
+      gsap.set(valance,  { y: valanceTop });
+      gsap.set(valance2, { y: valanceTop });
+
+      /* Reveal all layers now that they're positioned */
+      [panelL, panelR, valance, valance2, colL, colR].forEach(function(el) {
+        if (el) el.style.visibility = 'visible';
+      });
+
+      gsap.set(heroContent, { opacity: 0, y: 20 });
+
+      /* Deco starting poses (xPercent/yPercent supply the centering — no CSS
+         transform, or GSAP would double it). Story: the chandelier and cherubs
+         are already there behind the closed curtains; as the curtains part the
+         lamp eases up a touch and the cherubs drift outward to the edges, then
+         the name is revealed and the crest seals it. */
+      var LAMP_REST_Y = -98;          // resting Y once curtains open (ends higher)
+      var ANGEL_OUT   = 0.11 * vpW;   // how far the cherubs sit off the side edges
+      gsap.set(decoLamp,   { xPercent: -50, y: 24, opacity: 0.9 });          // visible, sitting low
+      gsap.set(decoAngelL, { yPercent: -50, x:  0.05 * vpW, opacity: 0.8 }); // start inward (hidden behind curtain)
+      gsap.set(decoAngelR, { yPercent: -50, x: -0.05 * vpW, opacity: 0.8 });
+      gsap.set(decoCrest,  { xPercent: -50, y: 28, opacity: 0 });
+
+      curtainTL = gsap.timeline({ defaults: { ease: 'power2.inOut' } })
+        /* ── Stage 1 — tease: everything parts a little, then eases to a stop ── */
+        .to(panelL,  { x: -0.12 * vpW, duration: 0.9, ease: 'power2.out' }, 0.4)
+        .to(panelR,  { x:  0.12 * vpW, duration: 0.9, ease: 'power2.out' }, 0.4)
+        .to(colL,    { x: -0.05 * vpW, duration: 0.9, ease: 'power2.out' }, 0.4)
+        .to(colR,    { x:  0.05 * vpW, duration: 0.9, ease: 'power2.out' }, 0.4)
+        /* valance halves part outward from the centre + lift a touch */
+        .to(valance,  { x: -0.10 * vpW, y: valanceTop - 0.04 * vpH, duration: 0.9, ease: 'power2.out' }, 0.4)
+        .to(valance2, { x:  0.10 * vpW, y: valanceTop - 0.04 * vpH, duration: 0.9, ease: 'power2.out' }, 0.4)
+        /* ── brief hold (≈0.5s) ── then ── */
+        /* ── Stage 2 — full open: valance straight up, panels & columns off the sides ── */
+        .to(valance,  { y: -(vpH + 0.42 * vH), duration: 1.2, ease: 'power2.in' }, 1.8)
+        .to(valance2, { y: -(vpH + 0.42 * vH), duration: 1.2, ease: 'power2.in' }, 1.8)
+        .to(panelL,  { x: -vpW, duration: 1.6, ease: 'power2.in' }, 1.9)
+        .to(panelR,  { x:  vpW, duration: 1.6, ease: 'power2.in' }, 1.9)
+        .to(colL,    { x: -vpW * 0.6, duration: 1.1, ease: 'power3.in' }, 2.5)
+        .to(colR,    { x:  vpW * 0.6, duration: 1.1, ease: 'power3.in' }, 2.5)
+        /* ── the chandelier eases up with the curtain: tease from the start, then up ── */
+        .to(decoLamp,   { y: 8,            duration: 0.9, ease: 'power2.out' }, 0.4)
+        .to(decoLamp,   { y: LAMP_REST_Y,  duration: 1.6, ease: 'power2.inOut' }, 1.8)
+        /* ── the cherubs part outward in lock-step with the curtains:
+           a small tease at the start, then all the way to the edges on full open ── */
+        .to(decoAngelL, { x:  0.0,        duration: 0.9, ease: 'power2.out' }, 0.4)
+        .to(decoAngelR, { x:  0.0,        duration: 0.9, ease: 'power2.out' }, 0.4)
+        .to(decoAngelL, { x: -ANGEL_OUT,  duration: 1.6, ease: 'power2.inOut' }, 1.8)
+        .to(decoAngelR, { x:  ANGEL_OUT,  duration: 1.6, ease: 'power2.inOut' }, 1.8)
+        /* ── the name is revealed ~1s before the cherubs settle ── */
+        .to(heroContent, { opacity: 1, y: 0, duration: 1.0 }, 2.4)
+        /* ── the crest seals it ── */
+        .to(decoCrest,  { y: 0, opacity: 1, duration: 1.0, ease: 'power2.out' }, 3.2);
+
+      /* Play once, on the hero, only at the top. If the page is already scrolled
+         past the hero on load (refresh / deep link), skip straight to the open
+         state so the fixed curtain layer never covers the content below. */
+      if ((window.scrollY || window.pageYOffset) > 10) curtainTL.progress(1);
+
+      var quickContent = gsap.quickTo(heroContent, 'x,y', { duration: 2.5, ease: 'power2.out' });
+      window.addEventListener('mousemove', function (e) {
+        var dx = (e.clientX / window.innerWidth  - 0.5) * 2;
+        var dy = (e.clientY / window.innerHeight - 0.5) * 2;
+        quickContent(dx * 3, dy * 1.5);
+      });
+    } else {
+      [panelL, panelR, valance, valance2, colL, colR].forEach(function(el) {
+        if (el) el.style.visibility = 'visible';
+      });
+      heroContent.style.opacity = '1';
+      /* no GSAP: apply the centering transforms directly */
+      if (decoLamp)   decoLamp.style.transform   = 'translateX(-50%)';
+      if (decoCrest)  decoCrest.style.transform  = 'translateX(-50%)';
+      if (decoAngelL) decoAngelL.style.transform = 'translateY(-50%)';
+      if (decoAngelR) decoAngelR.style.transform = 'translateY(-50%)';
+    }
+
+    /* ── 2. Scroll: flying logo ── */
+    var flyingLogo = null;
+    var ticking    = false;
+
+    /* Cache the nav logo's docked (translateY=0) position ONCE at init.
+       initNavScroll may have already translated the nav down by ribbonH.
+       We subtract that offset so the target never moves during transitions. */
+    var dockedNavLogo = (function() {
+      if (!navLogoLink) return null;
+      var rawR   = navLogoLink.getBoundingClientRect();
+      var navEl2 = document.getElementById('nav');
+      var curTx  = 0;
+      if (navEl2 && navEl2.style.transform) {
+        var m = navEl2.style.transform.match(/translateY\(([-\d.]+)px\)/);
+        if (m) curTx = parseFloat(m[1]);
+      }
+      return { top: rawR.top - curTx, left: rawR.left, width: rawR.width, height: rawR.height };
+    }());
+
+    function onScroll() {
+      var scrollY  = window.scrollY || window.pageYOffset;
+      var progress = Math.min(scrollY / 300, 1);
+
+      /* Scrolling down off the hero → fast-forward the curtain so it opens
+         quickly and never blocks the content below. Done once. */
+      if (curtainTL && scrollY > 5 && curtainTL.timeScale() < 3) {
+        curtainTL.timeScale(5);
+      }
+
+      /* ── chandelier drifts up and fades as you scroll off the hero ── */
+      if (gsap && decoLamp) {
+        var lp = Math.min(scrollY / (vpH * 0.8), 1);
+        gsap.set(decoLamp, { y: LAMP_REST_Y - lp * 340, opacity: 0.9 * (1 - lp) });
+      }
+
+      /* ── flying logo ── */
+      if (progress < 0.01) {
+        if (flyingLogo) { flyingLogo.remove(); flyingLogo = null; }
+        if (logoWrap)   logoWrap.style.visibility = '';
+        if (_navLogo)   _navLogo.style.visibility = 'hidden';
+        ticking = false;
+        return;
+      }
+
+      if (!navLogoLink || !logoWrap || !dockedNavLogo) { ticking = false; return; }
+
+      /* Fully docked — swap flying clone for nav logo img */
+      if (progress >= 0.99) {
+        if (flyingLogo) { flyingLogo.remove(); flyingLogo = null; }
+        logoWrap.style.visibility = 'hidden';
+        if (_navLogo) _navLogo.style.visibility = '';
+        ticking = false;
+        return;
+      }
+
+      /* Create clone on first scroll past threshold */
+      if (!flyingLogo) {
+        var srcImg = logoWrap.querySelector('img');
+        if (!srcImg) { ticking = false; return; }
+        var r      = logoWrap.getBoundingClientRect();
+        flyingLogo = srcImg.cloneNode(true);
+        flyingLogo.removeAttribute('id');
+        flyingLogo.removeAttribute('class');
+        flyingLogo.style.cssText = [
+          'position:fixed',
+          'z-index:200',
+          'pointer-events:none',
+          'left:'   + r.left   + 'px',
+          'top:'    + r.top    + 'px',
+          'width:'  + r.width  + 'px',
+          'height:' + r.height + 'px',
+          'margin:0',
+          'padding:0',
+          'object-fit:contain',
+        ].join(';');
+        document.body.appendChild(flyingLogo);
+        logoWrap.style.visibility = 'hidden';
+        if (_navLogo) _navLogo.style.visibility = 'hidden';
+      }
+
+      /* Interpolate toward cached docked target — never calls getBoundingClientRect
+         on the nav, so nav hide/show transitions don't affect the target */
+      var fromR = logoWrap.getBoundingClientRect();
+      var p     = progress;
+
+      flyingLogo.style.left   = (fromR.left   + (dockedNavLogo.left   - fromR.left)   * p) + 'px';
+      flyingLogo.style.top    = (fromR.top    + (dockedNavLogo.top    - fromR.top)    * p) + 'px';
+      flyingLogo.style.width  = (fromR.width  + (dockedNavLogo.width  - fromR.width)  * p) + 'px';
+      flyingLogo.style.height = (fromR.height + (dockedNavLogo.height - fromR.height) * p) + 'px';
+
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+    }, { passive: true });
+  }
+
+  /* Load patched GSAP (window.gsap = ...) then init */
+  var s    = document.createElement('script');
+  s.src    = '/gsap.min.js';
+  s.onload = function () {
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initHero)
+      : initHero();
+  };
+  s.onerror = function () {
+    document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', initHero)
+      : initHero();
+  };
+  document.head.appendChild(s);
+}());
+  </script>
 </Layout>
 
 <style>
@@ -593,5 +862,126 @@ const venues = [
 
   .subscribe-input:focus {
     border-color: var(--color-tungsten);
+  }
+
+  /* ─── Hero v1 ─── */
+  .hero-v1 {
+    position: relative;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* ─── PNG curtain layers ─── */
+  /* Size + position set entirely by JS (depends on viewport px).
+     visibility:hidden prevents a flash before JS runs. */
+  .ctn-scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100svw;
+    height: 100svh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 500;
+  }
+  .ctn-layer {
+    position: absolute;
+    visibility: hidden;
+    will-change: transform;
+    /* Override global `img { max-width: 100% }` — JS sets exact px width,
+       and clamping it to the container squashes the curtain horizontally. */
+    max-width: none;
+    height: auto;
+  }
+
+  .hero-v1__bg {
+    position: absolute;
+    inset: 0;
+    background: #000;
+  }
+  /* ─── Hero decorative gold elements ─── */
+  .hero-deco {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100svw;            /* match the svw curtains so 50% = true viewport centre */
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;               /* above bg, below content */
+  }
+  .hero-deco img {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    user-select: none;
+  }
+  /* NOTE: centering (translate -50%) is applied by GSAP via xPercent/yPercent —
+     a CSS transform here would be parsed into GSAP's x/y and double the offset. */
+  .hero-deco__lamp {
+    top: -7vh;
+    left: 50%;
+    width: clamp(210px, 21vw, 390px);
+    opacity: 0.9;
+  }
+  .hero-deco__angel {
+    top: 58%;
+    width: clamp(264px, 28vw, 500px);
+    opacity: 0.8;
+  }
+  .hero-deco__angel--l { left: 0; }
+  .hero-deco__angel--r { right: 0; }
+  .hero-deco__crest {
+    bottom: clamp(36px, 7vh, 84px);
+    left: 50%;
+    width: clamp(86px, 8.5vw, 118px);
+  }
+
+  .hero-v1__content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 24px;
+    gap: clamp(18px, 3vh, 32px);
+  }
+  .hero-v1__welcome {
+    font-family: var(--font-tempting);
+    font-weight: 400;
+    color: #CEC9C9;
+    font-size: clamp(2.4rem, 7vw, 5.5rem);
+    line-height: 0.9;
+    margin: 0 0 -0.45em;
+    top: 0;
+    position: relative;
+    z-index: 1;               /* script sits over the logo */
+    pointer-events: none;
+  }
+  .hero-v1__logo {
+    width: clamp(300px, 58vw, 780px);
+    height: auto;
+    margin-bottom: 16px;
+  }
+  .hero-v1__sub {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(0.9rem, 1.6vw, 1.15rem);
+    color: var(--color-mist);
+    margin: 0;
+    max-width: 380px;
+    line-height: 1.6;
+  }
+  .hero-v1__ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 8px;
   }
 </style>
