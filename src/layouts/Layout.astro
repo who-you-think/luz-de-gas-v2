@@ -61,6 +61,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://luzdegas
       rel="stylesheet"
     />
 
+    <!-- Per-page <head> additions (e.g. hero asset preloads) -->
+    <slot name="head" />
+
     <!-- JSON-LD -->
     <script type="application/ld+json" is:inline>
       {

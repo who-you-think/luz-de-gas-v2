@@ -77,6 +77,21 @@ const venues = [
   description="Sala de concerts, club i teatre al cor de Barcelona des de 1995. Música en viu, sessions de club i programació cultural."
   locale={locale}
 >
+  <!-- Preload the hero so the curtains + GSAP are ready at first paint and the
+       black gap before the curtain reveal is collapsed (no first-load blink). -->
+  <Fragment slot="head">
+    <link rel="preload" as="script" href="/gsap.min.js" />
+    <link rel="preload" as="image" href="/curtains/panel-left-tall.png" />
+    <link rel="preload" as="image" href="/curtains/panel-right-tall.png" />
+    <link rel="preload" as="image" href="/curtains/col-left.png" />
+    <link rel="preload" as="image" href="/curtains/col-right.png" />
+    <link rel="preload" as="image" href="/curtains/valance-back.png" />
+    <link rel="preload" as="image" href="/curtains/valance.png" />
+    <link rel="preload" as="image" href="/hero/lamp.png" />
+    <link rel="preload" as="image" href="/hero/angel-left.png" />
+    <link rel="preload" as="image" href="/hero/angel-right.png" />
+  </Fragment>
+
   <!-- ═══════════════════════════════════════════════════════
        HERO — portado de v1 HeroScene
        ═══════════════════════════════════════════════════════ -->
@@ -305,6 +320,7 @@ const venues = [
     var logoWrap    = document.getElementById('hero-logo-wrap');
     var heroContent = document.getElementById('hero-content');
     var navLogoLink = document.getElementById('nav-logo-link');
+    var welcomeEl   = document.querySelector('.hero-v1__welcome');
 
     if (!heroContent) return;
 
@@ -474,16 +490,29 @@ const venues = [
     var ticking    = false;
 
     /* Cache the nav logo's docked (translateY=0) position ONCE at init.
-       initNavScroll may have already translated the nav down by ribbonH.
-       We subtract that offset so the target never moves during transitions. */
+       The nav is offset down by ribbonH — from CSS on first paint, then from
+       initNavScroll's inline style. Read the COMPUTED transform matrix (covers
+       both sources) and subtract its translateY so the target is the docked
+       position regardless of which script ran first. */
     var dockedNavLogo = (function() {
-      if (!navLogoLink) return null;
-      var rawR   = navLogoLink.getBoundingClientRect();
+      /* Measure the nav <img> itself (not the <a> link, which is taller) so the
+         clone's object-fit box matches the image exactly — no letterbox offset. */
+      var navImg = _navLogo || navLogoLink;
+      if (!navImg) return null;
+      var rawR   = navImg.getBoundingClientRect();
       var navEl2 = document.getElementById('nav');
       var curTx  = 0;
-      if (navEl2 && navEl2.style.transform) {
-        var m = navEl2.style.transform.match(/translateY\(([-\d.]+)px\)/);
-        if (m) curTx = parseFloat(m[1]);
+      if (navEl2) {
+        var cs = getComputedStyle(navEl2).transform;
+        if (cs && cs !== 'none') {
+          var mm = cs.match(/matrix3d\(([^)]+)\)/);
+          if (mm) {
+            curTx = parseFloat(mm[1].split(',')[13]);
+          } else {
+            var m2 = cs.match(/matrix\(([^)]+)\)/);
+            if (m2) curTx = parseFloat(m2[1].split(',')[5]);
+          }
+        }
       }
       return { top: rawR.top - curTx, left: rawR.left, width: rawR.width, height: rawR.height };
     }());
@@ -498,14 +527,38 @@ const venues = [
         curtainTL.timeScale(5);
       }
 
-      /* ── chandelier drifts up and fades as you scroll off the hero ── */
-      if (gsap && decoLamp) {
+      /* ── hero deco exits as you scroll off: chandelier drifts up, cherubs
+         part further out + sink a touch, the welcome script fades + rises ── */
+      if (gsap) {
         var lp = Math.min(scrollY / (vpH * 0.8), 1);
-        gsap.set(decoLamp, { y: LAMP_REST_Y - lp * 340, opacity: 0.9 * (1 - lp) });
+        if (decoLamp) {
+          gsap.set(decoLamp, { y: LAMP_REST_Y - lp * 340, opacity: 0.9 * (1 - lp) });
+        }
+        if (decoAngelL) {
+          gsap.set(decoAngelL, { x: -ANGEL_OUT - lp * 0.14 * vpW, y: lp * 70, opacity: 0.8 * (1 - lp) });
+        }
+        if (decoAngelR) {
+          gsap.set(decoAngelR, { x:  ANGEL_OUT + lp * 0.14 * vpW, y: lp * 70, opacity: 0.8 * (1 - lp) });
+        }
+        if (welcomeEl) {
+          /* the script dissolves into light: rises, scales up + blurs as it fades */
+          var we = Math.min(lp * 1.5, 1);
+          gsap.set(welcomeEl, {
+            y: -lp * 64,
+            scale: 1 + lp * 0.22,
+            filter: 'blur(' + (lp * 9) + 'px)',
+            opacity: 1 - we,
+            transformOrigin: '50% 40%',
+          });
+        }
       }
 
-      /* ── flying logo ── */
-      if (progress < 0.01) {
+      /* ── flying logo ──
+         Swap to the real elements ONLY at the exact endpoints (p==0 / p==1),
+         where the lerp below lands exactly on the source/target. Snapping a
+         frame early (e.g. 0.01 / 0.99) leaves a 1%-of-distance gap → the few-px
+         jump at the dock and the small hop when returning to the big logo. */
+      if (progress <= 0) {
         if (flyingLogo) { flyingLogo.remove(); flyingLogo = null; }
         if (logoWrap)   logoWrap.style.visibility = '';
         if (_navLogo)   _navLogo.style.visibility = 'hidden';
@@ -516,7 +569,7 @@ const venues = [
       if (!navLogoLink || !logoWrap || !dockedNavLogo) { ticking = false; return; }
 
       /* Fully docked — swap flying clone for nav logo img */
-      if (progress >= 0.99) {
+      if (progress >= 1) {
         if (flyingLogo) { flyingLogo.remove(); flyingLogo = null; }
         logoWrap.style.visibility = 'hidden';
         if (_navLogo) _navLogo.style.visibility = '';
@@ -528,7 +581,10 @@ const venues = [
       if (!flyingLogo) {
         var srcImg = logoWrap.querySelector('img');
         if (!srcImg) { ticking = false; return; }
-        var r      = logoWrap.getBoundingClientRect();
+        /* Measure the <img> itself (the wrap div is 16px taller from the img's
+           margin-bottom; using it would letterbox the contain'd clone ~8px low
+           and the logo would hop up at the swap). */
+        var r      = srcImg.getBoundingClientRect();
         flyingLogo = srcImg.cloneNode(true);
         flyingLogo.removeAttribute('id');
         flyingLogo.removeAttribute('class');
@@ -550,9 +606,11 @@ const venues = [
       }
 
       /* Interpolate toward cached docked target — never calls getBoundingClientRect
-         on the nav, so nav hide/show transitions don't affect the target */
-      var fromR = logoWrap.getBoundingClientRect();
-      var p     = progress;
+         on the nav, so nav hide/show transitions don't affect the target.
+         Use the <img> rect (not the wrap div) to match the clone's contain box. */
+      var fromImg = logoWrap.querySelector('img');
+      var fromR   = (fromImg || logoWrap).getBoundingClientRect();
+      var p       = progress;
 
       flyingLogo.style.left   = (fromR.left   + (dockedNavLogo.left   - fromR.left)   * p) + 'px';
       flyingLogo.style.top    = (fromR.top    + (dockedNavLogo.top    - fromR.top)    * p) + 'px';
