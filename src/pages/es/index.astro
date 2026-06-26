@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Button from '../../components/Button.astro';
+import DynamicCalendar from '../../components/DynamicCalendar.jsx';
 
 const locale = 'es';
 
@@ -47,6 +48,19 @@ const events = [
   },
 ];
 
+// ── Modal content for the first card (MIMUS) ──
+const mimusModal = {
+  title: 'MIMUS',
+  logo: '/logos/logo-mimus.svg',
+  logoAr: '232 / 47',
+  image: '/referencia/mock-event-1.webp',
+  dateLabel: 'JUEVES - 23:59h a 05:00h',
+  genre: 'REGGAETON - URBAN',
+  schedule: '23:59 — 05:00',
+  venue: 'Sala Principal',
+  age: '+21',
+  about: 'MIMUS es el ritual de los jueves. El reggaeton más puro de Barcelona reunidos bajo una misma luz.',
+};
 const venues = [
   {
     name: 'Sala Principal',
@@ -152,7 +166,7 @@ const venues = [
         {events.map((event, i) => {
           const shape = ['perf', 'arch', 'cut', 'double'][i % 4];
           return (
-            <article class={`card-event card-event--${shape}`} data-reveal data-delay={String(Math.min(i + 1, 4))}>
+            <article class={`card-event card-event--${shape}`} data-reveal data-delay={String(Math.min(i + 1, 4))} data-modal={i === 0 ? 'mimus' : undefined}>
               <a href={`/es/agenda/${event.slug}/`} class="card-event__link">
                 <img
                   class="card-event__img"
@@ -178,6 +192,57 @@ const venues = [
       </div>
     </div>
   </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       EVENT MODAL (MIMUS) — opens from the first card
+       ═══════════════════════════════════════════════════════ -->
+  <dialog class="ev-modal" id="ev-modal-mimus" aria-label={mimusModal.title} data-lenis-prevent>
+    <svg class="ev-modal__dash" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" fill="none" stroke="#CEC9C9" stroke-width="4" stroke-dasharray="10 8" />
+    </svg>
+    <div class="ev-modal__content" style="display: contents;">
+      <button class="ev-modal__close" data-modal-close aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </button>
+
+      <!-- Left: portrait media -->
+      <div class="ev-modal__media">
+        <img src={mimusModal.image} alt={mimusModal.title} />
+        <span class="ev-modal__date">{mimusModal.dateLabel}</span>
+        <div class="ev-modal__id">
+          <span class="ev-modal__logo" aria-label={mimusModal.title} style={`--logo: url(${mimusModal.logo}); aspect-ratio: ${mimusModal.logoAr};`}></span>
+          <span class="ev-modal__genre">{mimusModal.genre}</span>
+        </div>
+      </div>
+
+      <!-- Right: calendar + details -->
+      <div class="ev-modal__body">
+        <DynamicCalendar client:only="react" />
+
+        <div class="ev-modal__meta">
+          <div class="ev-meta">
+            <span class="ev-meta__label">HORARIO</span>
+            <span class="ev-meta__value">{mimusModal.schedule}</span>
+          </div>
+          <div class="ev-meta">
+            <span class="ev-meta__label">SALA</span>
+            <span class="ev-meta__value">{mimusModal.venue}</span>
+          </div>
+          <div class="ev-meta">
+            <span class="ev-meta__label">EDAD</span>
+            <span class="ev-meta__value">{mimusModal.age}</span>
+          </div>
+        </div>
+
+        <div class="ev-modal__about">
+          <span class="ev-meta__label">SOBRE EL EVENTO</span>
+          <p>{mimusModal.about}</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- ═══════════════════════════════════════════════════════
        EDITORIAL BAND — "The Experience" (SIC: mission statement)
@@ -297,7 +362,7 @@ const venues = [
         Programación, entradas anticipadas y noticias exclusivas.
       </p>
 
-      <form class="subscribe-form" data-reveal data-delay="3" onsubmit="event.preventDefault();">
+      <form class="subscribe-form" data-reveal data-delay="3" onsubmit="return false;">
         <input
           type="email"
           placeholder="tu@email.com"
@@ -464,11 +529,13 @@ const venues = [
          state so the fixed curtain layer never covers the content below. */
       if ((window.scrollY || window.pageYOffset) > 10) curtainTL.progress(1);
 
-      var quickContent = gsap.quickTo(heroContent, 'x,y', { duration: 2.5, ease: 'power2.out' });
+      var quickX = gsap.quickTo(heroContent, 'x', { duration: 2.5, ease: 'power2.out' });
+      var quickY = gsap.quickTo(heroContent, 'y', { duration: 2.5, ease: 'power2.out' });
       window.addEventListener('mousemove', function (e) {
         var dx = (e.clientX / window.innerWidth  - 0.5) * 2;
         var dy = (e.clientY / window.innerHeight - 0.5) * 2;
-        quickContent(dx * 3, dy * 1.5);
+        quickX(dx * 3);
+        quickY(dy * 1.5);
       });
     } else {
       [panelL, panelR, valance, valance2, colL, colR].forEach(function(el) {
@@ -541,12 +608,13 @@ const venues = [
           gsap.set(decoAngelR, { x:  ANGEL_OUT + lp * 0.14 * vpW, y: lp * 70, opacity: 0.8 * (1 - lp) });
         }
         if (welcomeEl) {
-          /* the script dissolves into light: rises, scales up + blurs as it fades */
-          var we = Math.min(lp * 1.5, 1);
+          /* the script lifts (echoing the logo's flight), grows + blurs and
+             fades out as it dissolves into light */
+          var we = Math.min(lp * 3.2, 1);
           gsap.set(welcomeEl, {
-            y: -lp * 64,
-            scale: 1 + lp * 0.22,
-            filter: 'blur(' + (lp * 9) + 'px)',
+            y: -lp * 170,
+            scale: 1 + lp * 0.32,
+            filter: 'blur(' + (lp * 8) + 'px)',
             opacity: 1 - we,
             transformOrigin: '50% 40%',
           });
@@ -639,6 +707,67 @@ const venues = [
       : initHero();
   };
   document.head.appendChild(s);
+}());
+  </script>
+
+  <!-- Event modal: the first card (MIMUS) photo morphs into the modal photo via
+       the View Transitions API — GPU-composited (no main-thread scaling) and a
+       true shared-element transform, not a panel scaling in on top. -->
+  <script is:inline>
+(function () {
+  var dialog  = document.getElementById('ev-modal-mimus');
+  var trigger = document.querySelector('[data-modal="mimus"]');
+  if (!dialog || !trigger) return;
+  var link = trigger.querySelector('a') || trigger;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Native <dialog>.showModal() handles focus-trap, inert background, Esc and
+     top-layer; GSAP just fades + scales the panel. The backdrop fades via the
+     .is-open class so it stays in sync with the tween (esp. on close, where we
+     defer dialog.close() until the out-tween finishes). */
+  function lockScroll() {
+    if (window.lenis && window.lenis.stop) window.lenis.stop();   // pause Lenis engine
+    document.documentElement.classList.add('ev-modal-open');      // hard-lock native scroll
+  }
+  function unlockScroll() {
+    document.documentElement.classList.remove('ev-modal-open');
+    if (window.lenis && window.lenis.start) window.lenis.start();
+  }
+
+  function openModal(e) {
+    if (e) e.preventDefault();
+    if (dialog.open) return;
+    if (link.focus) link.focus({ preventScroll: true });   // focus-return target after close
+    dialog.showModal();
+    lockScroll();
+    requestAnimationFrame(function () { dialog.classList.add('is-open'); });
+    var gsap = window.gsap;
+    if (!gsap || reduce) return;
+    gsap.killTweensOf(dialog);
+    gsap.fromTo(dialog,
+      { opacity: 0, scale: 0.96 },
+      { opacity: 1, scale: 1, duration: 0.42, ease: 'power3.out', clearProps: 'opacity,transform' });
+  }
+
+  function closeModal() {
+    if (!dialog.open) return;
+    dialog.classList.remove('is-open');                    // backdrop fades out
+    var gsap = window.gsap;
+    if (!gsap || reduce) { dialog.close(); unlockScroll(); return; }
+    gsap.killTweensOf(dialog);
+    gsap.to(dialog, {
+      opacity: 0, scale: 0.96, duration: 0.3, ease: 'power3.in',
+      onComplete: function () { dialog.close(); unlockScroll(); gsap.set(dialog, { clearProps: 'opacity,transform' }); }
+    });
+  }
+
+  link.addEventListener('click', openModal);
+  var closers = dialog.querySelectorAll('[data-modal-close]');
+  for (var i = 0; i < closers.length; i++) closers[i].addEventListener('click', closeModal);
+  // click on the ::backdrop (target is the dialog itself, not its content)
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) closeModal(); });
+  // native Esc fires cancel + closes instantly — route it through the tween
+  dialog.addEventListener('cancel', function (e) { e.preventDefault(); closeModal(); });
 }());
   </script>
 </Layout>
@@ -933,6 +1062,379 @@ const venues = [
     background-size: 100% 100%;
     pointer-events: none;
     z-index: 2;
+  }
+
+  /* ─── Event modal (MIMUS) — native <dialog> ─── */
+  /* The <dialog> IS the panel; showModal() puts it in the top layer (UA centres
+     it: position:fixed; inset:0; margin:auto) and gives focus-trap + inert bg. */
+  .ev-modal {
+    /* Explicit centring — a global margin reset (Tailwind preflight) overrides
+       the UA's `margin:auto` that normally centres a modal <dialog>. */
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(94vw, 1040px);
+    aspect-ratio: 1100 / 673;
+    max-height: 90vh;
+    padding: 0;
+    border: none;
+    background: #0F0F0F;
+    border-radius: clamp(24px, 3vw, 45px);
+    overflow: hidden;
+    clip-path: inset(0 round clamp(24px, 3vw, 45px));
+    color: inherit;
+    /* one inner padding for both columns → equal insets all the way around */
+    --ev-pad: clamp(22px, 2.6vw, 38px);
+    /* opacity + transform are driven by GSAP (see the modal script) */
+  }
+  .ev-modal[open] {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+  }
+  .ev-modal__dash {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .ev-modal__dash rect {
+    width: 100%;
+    height: 100%;
+    rx: clamp(24px, 3vw, 45px);
+  }
+  .ev-modal::backdrop {
+    background: rgba(0, 0, 0, 0.74);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.32s ease;        /* toggled in sync with the GSAP panel */
+  }
+  .ev-modal.is-open::backdrop { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .ev-modal::backdrop { transition: none; }
+  }
+  .ev-modal__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 6;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid rgba(242, 240, 235, 0.18);
+    color: rgba(242, 240, 235, 0.7);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ev-modal__close:hover {
+    background: #D4AF37;
+    border-color: #D4AF37;
+    color: #0F0F0F;
+    transform: scale(1.1);
+  }
+
+  /* Left: portrait media */
+  .ev-modal__media { position: relative; overflow: hidden; }
+  .ev-modal__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+  }
+  .ev-modal__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(9, 8, 7, 0.22) 0%, rgba(9, 8, 7, 0) 30%, rgba(9, 8, 7, 0.78) 100%),
+      linear-gradient(180deg, rgba(102, 102, 102, 0.30) 0%, rgba(0, 0, 0, 0.5) 100%);
+    background-blend-mode: multiply, normal;
+    pointer-events: none;
+  }
+  .ev-modal__date {
+    position: absolute;
+    top: var(--ev-pad);
+    left: var(--ev-pad);
+    z-index: 1;
+    font-family: var(--font-mono);
+    font-size: clamp(10px, 1.1vw, 12px);
+    letter-spacing: 0.08em;
+    color: rgba(237, 234, 226, 0.5);
+  }
+  .ev-modal__id {
+    position: absolute;
+    left: var(--ev-pad);
+    right: var(--ev-pad);
+    bottom: var(--ev-pad);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ev-modal__logo {
+    display: block;
+    width: clamp(120px, 17vw, 205px);
+    background: #EDEAE2;
+    -webkit-mask: var(--logo) left center / contain no-repeat;
+    mask: var(--logo) left center / contain no-repeat;
+  }
+  .ev-modal__genre {
+    font-family: var(--font-mono);
+    font-size: clamp(10px, 1.1vw, 12px);
+    letter-spacing: 0.12em;
+    color: #C9A96E;
+  }
+
+  /* Right: calendar + details */
+  .ev-modal__body {
+    display: flex;
+    flex-direction: column;
+    padding: var(--ev-pad);
+    padding-bottom: calc(var(--ev-pad) + 48px);
+    gap: clamp(16px, 2vw, 26px);
+    border-radius: 0 clamp(24px, 3vw, 45px) clamp(24px, 3vw, 45px) 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(158, 154, 144, 0.35) transparent;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent 100%);
+  }
+  .ev-modal__body::-webkit-scrollbar { width: 4px; }
+  .ev-modal__body::-webkit-scrollbar-track { background: transparent; }
+  .ev-modal__body::-webkit-scrollbar-thumb {
+    background: rgba(158, 154, 144, 0.35);
+    border-radius: 2px;
+  }
+  .ev-modal__body::-webkit-scrollbar-thumb:hover { background: rgba(158, 154, 144, 0.55); }
+  .ev-modal__tags { display: flex; gap: 8px; }
+  .ev-tag {
+    font-family: var(--font-mono);
+    font-size: clamp(7px, 0.78vw, 8.5px);
+    letter-spacing: 0.06em;
+    padding: 6px 12px;
+  }
+  .ev-tag--light { background: #9E9A90; color: #0F0F0F; }
+  .ev-tag--dark { background: #23201B; color: #EDEAE2; }
+</style>
+
+<style is:global>
+  .ev-cal__head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 16px;
+  }
+  .ev-cal__nav-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .ev-cal__title {
+    font-family: var(--font-mono);
+    font-size: clamp(12px, 1.3vw, 14px);
+    letter-spacing: 0.06em;
+    color: #EDEAE2;
+  }
+  .ev-cal__title b { font-weight: 700; color: #F2F0EB; }
+  .ev-cal__year { color: rgba(242, 240, 235, 0.25); font-weight: 400; }
+  .ev-cal__nav {
+    background: transparent;
+    border: 1px solid rgba(242, 240, 235, 0.18);
+    color: rgba(242, 240, 235, 0.7);
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    border-radius: 2px;
+    display: grid;
+    place-items: center;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ev-cal__nav svg {
+    width: 7px;
+    height: auto;
+  }
+  .ev-cal__nav:hover:not(:disabled) {
+    background: #D4AF37;
+    border-color: #D4AF37;
+    color: #0F0F0F;
+    transform: scale(1.1);
+  }
+  .ev-cal__nav:disabled {
+    opacity: 0.2;
+    cursor: default;
+  }
+  .ev-cal__dows {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: clamp(6px, 1vw, 10px);
+  }
+  .ev-cal__dow {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: clamp(10px, 1.1vw, 12px);
+    color: #6A665E;
+  }
+  .ev-cal__dow--accent { color: #D4AF37; }
+  .ev-cal__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: clamp(8px, 1vw, 12px);
+    row-gap: 4px;
+  }
+  .ev-cal__cell {
+    position: relative;
+    aspect-ratio: 1.15;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: clamp(11px, 1.2vw, 14px);
+    color: #6A665E;
+  }
+  .ev-cal__num { position: relative; z-index: 1; }
+  .ev-cal__cell.is-bold { color: #fff; }
+  /* Vertical ticket — rounded-rect body (clean corners via border-radius) with
+     two semicircular side bites. ::before is the bordered body with the bites
+     masked out; ::after redraws the gold curve of each bite. Pure CSS, no SVG. */
+  .ev-cal__cell.is-bold::before,
+  .ev-cal__cell.is-bold::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-sizing: border-box;   /* border drawn INSIDE the box edge → inner stroke */
+    width: 70%;
+    aspect-ratio: 73 / 85;
+    --cr: 0.5em;     /* ~7px proportional corner-bite radius */
+    --nr: 0.35em;    /* ~5px proportional side-notch radius */
+    --w:  0.15em;    /* ~2px proportional stroke width */
+    pointer-events: none;
+    opacity: 0.65;
+  }
+  .ev-cal__cell.is-bold {
+    transition: color 0.3s ease;
+    cursor: pointer;
+  }
+  .ev-cal__cell.is-bold::before,
+  .ev-cal__cell.is-bold::after {
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+  }
+  .ev-cal__cell.is-bold:hover,
+  .ev-cal__cell.is-active { color: #0F0F0F; }
+  .ev-cal__cell.is-bold:hover::before,
+  .ev-cal__cell.is-bold:hover::after,
+  .ev-cal__cell.is-active::before,
+  .ev-cal__cell.is-active::after { opacity: 1; }
+  .ev-cal__cell.is-bold:hover::before,
+  .ev-cal__cell.is-bold.is-active::before {
+    background-color: #D4AF37;
+    --m-cr: calc(var(--cr) - 0.07em);
+    --m-nr: calc(var(--nr) - 0.07em);
+    -webkit-mask:
+      radial-gradient(circle var(--m-cr) at 0 0,       #0000 var(--m-cr), #000 var(--m-cr)),
+      radial-gradient(circle var(--m-cr) at 100% 0,    #0000 var(--m-cr), #000 var(--m-cr)),
+      radial-gradient(circle var(--m-cr) at 0 100%,    #0000 var(--m-cr), #000 var(--m-cr)),
+      radial-gradient(circle var(--m-cr) at 100% 100%, #0000 var(--m-cr), #000 var(--m-cr)),
+      radial-gradient(circle var(--m-nr) at 0 65%,     #0000 var(--m-nr), #000 var(--m-nr)),
+      radial-gradient(circle var(--m-nr) at 100% 65%,  #0000 var(--m-nr), #000 var(--m-nr));
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(circle var(--m-cr) at 0 0,       #0000 var(--m-cr), #000 var(--m-cr)),
+      radial-gradient(circle var(--m-cr) at 100% 0,    #0000 var(--m-cr), #000 var(--m-cr)),
+      radial-gradient(circle var(--m-cr) at 0 100%,    #0000 var(--m-cr), #000 var(--m-cr)),
+      radial-gradient(circle var(--m-cr) at 100% 100%, #0000 var(--m-cr), #000 var(--m-cr)),
+      radial-gradient(circle var(--m-nr) at 0 65%,     #0000 var(--m-nr), #000 var(--m-nr)),
+      radial-gradient(circle var(--m-nr) at 100% 65%,  #0000 var(--m-nr), #000 var(--m-nr));
+    mask-composite: intersect;
+  }
+
+  /* body: dark fill + gold rectangle border (sharp), minus 4 corner bites +
+     2 side notches — all concave circular cuts. */
+  .ev-cal__cell.is-bold::before {
+    background-color: #141210;
+    border: 2px solid #D4AF37;
+    clip-path: polygon(0.25em 0, calc(100% - 0.25em) 0, 100% 0.25em, 100% calc(100% - 0.25em), calc(100% - 0.25em) 100%, 0.25em 100%, 0 calc(100% - 0.25em), 0 0.25em);
+    -webkit-mask:
+      radial-gradient(circle var(--cr) at 0 0,       #0000 var(--cr), #000 var(--cr)),
+      radial-gradient(circle var(--cr) at 100% 0,    #0000 var(--cr), #000 var(--cr)),
+      radial-gradient(circle var(--cr) at 0 100%,    #0000 var(--cr), #000 var(--cr)),
+      radial-gradient(circle var(--cr) at 100% 100%, #0000 var(--cr), #000 var(--cr)),
+      radial-gradient(circle var(--nr) at 0 65%,     #0000 var(--nr), #000 var(--nr)),
+      radial-gradient(circle var(--nr) at 100% 65%,  #0000 var(--nr), #000 var(--nr));
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(circle var(--cr) at 0 0,       #0000 var(--cr), #000 var(--cr)),
+      radial-gradient(circle var(--cr) at 100% 0,    #0000 var(--cr), #000 var(--cr)),
+      radial-gradient(circle var(--cr) at 0 100%,    #0000 var(--cr), #000 var(--cr)),
+      radial-gradient(circle var(--cr) at 100% 100%, #0000 var(--cr), #000 var(--cr)),
+      radial-gradient(circle var(--nr) at 0 65%,     #0000 var(--nr), #000 var(--nr)),
+      radial-gradient(circle var(--nr) at 100% 65%,  #0000 var(--nr), #000 var(--nr));
+    mask-composite: intersect;
+  }
+  /* the inward gold bite curves (only the inside-box quadrant/half is visible) */
+  .ev-cal__cell.is-bold::after {
+    background:
+      radial-gradient(circle var(--cr) at 0 0,       #0000 calc(var(--cr) - var(--w)), #D4AF37 calc(var(--cr) - var(--w)), #D4AF37 var(--cr), #0000 var(--cr)),
+      radial-gradient(circle var(--cr) at 100% 0,    #0000 calc(var(--cr) - var(--w)), #D4AF37 calc(var(--cr) - var(--w)), #D4AF37 var(--cr), #0000 var(--cr)),
+      radial-gradient(circle var(--cr) at 0 100%,    #0000 calc(var(--cr) - var(--w)), #D4AF37 calc(var(--cr) - var(--w)), #D4AF37 var(--cr), #0000 var(--cr)),
+      radial-gradient(circle var(--cr) at 100% 100%, #0000 calc(var(--cr) - var(--w)), #D4AF37 calc(var(--cr) - var(--w)), #D4AF37 var(--cr), #0000 var(--cr)),
+      radial-gradient(circle var(--nr) at 0 65%,     #0000 calc(var(--nr) - var(--w)), #D4AF37 calc(var(--nr) - var(--w)), #D4AF37 var(--nr), #0000 var(--nr)),
+      radial-gradient(circle var(--nr) at 100% 65%,  #0000 calc(var(--nr) - var(--w)), #D4AF37 calc(var(--nr) - var(--w)), #D4AF37 var(--nr), #0000 var(--nr));
+  }
+</style>
+
+<style>
+  .ev-modal__meta {
+    display: flex;
+    gap: clamp(20px, 4vw, 56px);
+    margin-top: auto;                       /* anchor details to the bottom */
+    padding-top: clamp(14px, 1.8vw, 22px);
+    border-top: 1px solid rgba(158, 154, 144, 0.18);
+  }
+  .ev-meta { display: flex; flex-direction: column; gap: 6px; }
+  .ev-meta__label {
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 0.9vw, 11px);
+    letter-spacing: 0.08em;
+    color: #6A665E;
+  }
+  .ev-meta__value {
+    font-family: var(--font-mono);
+    font-size: clamp(12px, 1.2vw, 14px);
+    color: #EDEAE2;
+  }
+  .ev-modal__about { display: flex; flex-direction: column; gap: 6px; }
+  .ev-modal__about p {
+    margin: 0;
+    max-width: 46ch;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: clamp(12px, 1.3vw, 15px);
+    line-height: 1.5;
+    color: #9E9A90;
+  }
+
+  /* Stack on small screens */
+  @media (max-width: 720px) {
+    .ev-modal {
+      aspect-ratio: auto;
+      width: 96vw;
+      height: 88vh;
+      max-height: 88vh;
+    }
+    .ev-modal[open] {
+      grid-template-columns: 1fr;
+      grid-template-rows: 38% 1fr;
+    }
+    .ev-modal__logo { width: clamp(110px, 34vw, 170px); }
   }
 
   /* ─── Editorial band ─── */
@@ -1230,3 +1732,5 @@ const venues = [
     margin-top: 8px;
   }
 </style>
+
+

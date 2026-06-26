@@ -1,0 +1,484 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { CalGrid, CalSplit, CalPosters, CalAgenda, CalVitrina, CalInterSplit, CalToolbarA, CalToolbarB, CalToolbarC } from '../components/CalendarioFull.jsx';
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap">
+
+<Layout
+  title="Calendario — Luz de Gas Design Lab"
+  description="6 propuestas de diseño de página de calendario para Luz de Gas."
+  locale="es"
+>
+
+  <!-- Hero -->
+  <section class="calpage-hero">
+    <div class="layout-container">
+      <p class="calpage-hero__eyebrow">Design Lab &nbsp;/&nbsp; Calendario</p>
+      <h1 class="calpage-hero__title">Propuestas Calendario</h1>
+      <p class="calpage-hero__sub">6 propuestas de página completa · patrón A.4 + variantes orientadas a conversión.</p>
+    </div>
+  </section>
+
+  <!-- Proposal 01 -->
+  <section class="calpage-section">
+    <div class="layout-container calpage-meta">
+      <span class="calpage-meta__num">01</span>
+      <span class="calpage-meta__name">Immersive Grid</span>
+      <span class="calpage-meta__desc">Cuadrícula de fotos · clic en evento despliega panel</span>
+      <button class="cal-copy-btn" data-target="proposal-01">Copy SVG</button>
+    </div>
+    <div id="proposal-01"><CalGrid client:load/></div>
+  </section>
+
+  <!-- Proposal 02 -->
+  <section class="calpage-section">
+    <div class="layout-container calpage-meta">
+      <span class="calpage-meta__num">02</span>
+      <span class="calpage-meta__name">Split Editorial</span>
+      <span class="calpage-meta__desc">Calendario compacto + hero lateral · selección persistente</span>
+      <button class="cal-copy-btn" data-target="proposal-02">Copy SVG</button>
+    </div>
+    <div id="proposal-02"><CalSplit client:load/></div>
+  </section>
+
+  <!-- Proposal 02b — Inter Split -->
+  <section class="calpage-section">
+    <div class="layout-container calpage-meta">
+      <span class="calpage-meta__num">02b</span>
+      <span class="calpage-meta__name">Inter Split</span>
+      <span class="calpage-meta__desc">Split 55/45 · solo Inter · peso dramático · número fantasma</span>
+      <button class="cal-copy-btn" data-target="proposal-02b">Copy SVG</button>
+    </div>
+    <div id="proposal-02b"><CalInterSplit client:load/></div>
+  </section>
+
+  <!-- Proposal 03 -->
+  <section class="calpage-section">
+    <div class="layout-container calpage-meta">
+      <span class="calpage-meta__num">03</span>
+      <span class="calpage-meta__name">Event Posters</span>
+      <span class="calpage-meta__desc">Mini calendario de referencia · eventos como pósters de concierto</span>
+      <button class="cal-copy-btn" data-target="proposal-03">Copy SVG</button>
+    </div>
+    <div id="proposal-03"><CalPosters client:load/></div>
+  </section>
+
+  <!-- Proposal 04 -->
+  <section class="calpage-section">
+    <div class="layout-container calpage-meta">
+      <span class="calpage-meta__num">04</span>
+      <span class="calpage-meta__name">Agenda Editorial</span>
+      <span class="calpage-meta__desc">Lista cronológica · toda la info visible sin clics · filtro por sala · optimizado para conversión</span>
+      <button class="cal-copy-btn" data-target="proposal-04">Copy SVG</button>
+    </div>
+    <div id="proposal-04"><CalAgenda client:load/></div>
+  </section>
+
+  <!-- Proposal 05 -->
+  <section class="calpage-section">
+    <div class="layout-container calpage-meta">
+      <span class="calpage-meta__num">05</span>
+      <span class="calpage-meta__name">Vitrina</span>
+      <span class="calpage-meta__desc">Hero destacado con CTA inmediato · cuadrícula de pósters fotográficos · estilo festival</span>
+      <button class="cal-copy-btn" data-target="proposal-05">Copy SVG</button>
+    </div>
+    <div id="proposal-05"><CalVitrina client:load/></div>
+  </section>
+
+  <!-- Proposal 07 -->
+  <section class="calpage-section">
+    <div class="layout-container calpage-meta">
+      <span class="calpage-meta__num">07</span>
+      <span class="calpage-meta__name">Toolbar A · Compact Inline</span>
+      <span class="calpage-meta__desc">Una sola línea · filtros con subrayado activo · iconos de vista</span>
+      <button class="cal-copy-btn" data-target="proposal-07">Copy SVG</button>
+    </div>
+    <div id="proposal-07"><CalToolbarA client:load/></div>
+  </section>
+
+  <!-- Proposal 08 -->
+  <section class="calpage-section">
+    <div class="layout-container calpage-meta">
+      <span class="calpage-meta__num">08</span>
+      <span class="calpage-meta__name">Toolbar B · Split Header</span>
+      <span class="calpage-meta__desc">Dos filas · pills de venue · toggle etiquetado calendario/lista</span>
+      <button class="cal-copy-btn" data-target="proposal-08">Copy SVG</button>
+    </div>
+    <div id="proposal-08"><CalToolbarB client:load/></div>
+  </section>
+
+  <!-- Proposal 09 -->
+  <section class="calpage-section">
+    <div class="layout-container calpage-meta">
+      <span class="calpage-meta__num">09</span>
+      <span class="calpage-meta__name">Toolbar C · Segmented</span>
+      <span class="calpage-meta__desc">Barra agrupada · 3 secciones con divisores · toggle izquierda · nav derecha</span>
+      <button class="cal-copy-btn" data-target="proposal-09">Copy SVG</button>
+    </div>
+    <div id="proposal-09"><CalToolbarC client:load/></div>
+  </section>
+
+</Layout>
+
+<style>
+  /* ── Hero ── */
+  .calpage-hero {
+    background: var(--color-void);
+    padding: 72px 0 48px;
+    border-bottom: 1px solid var(--color-shadow);
+  }
+  .calpage-hero__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-smoke);
+    margin: 0 0 16px;
+  }
+  .calpage-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 8vw, 4.8rem);
+    font-weight: 400;
+    color: var(--color-ghost);
+    margin: 0 0 16px;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+  }
+  .calpage-hero__sub {
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+    color: var(--color-mist);
+    margin: 0;
+  }
+
+  /* ── Sections ── */
+  .calpage-section {
+    background: var(--color-void);
+    border-top: 1px solid var(--color-curtain);
+  }
+
+  /* ── Proposal meta label ── */
+  .calpage-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-curtain);
+    flex-wrap: wrap;
+  }
+  .calpage-meta__num {
+    font-family: var(--font-mono);
+    font-size: 0.42rem;
+    letter-spacing: 0.16em;
+    color: var(--color-tungsten);
+  }
+  .calpage-meta__name {
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ghost);
+  }
+  .calpage-meta__desc {
+    font-family: var(--font-mono);
+    font-size: 0.44rem;
+    letter-spacing: 0.06em;
+    color: var(--color-smoke);
+  }
+
+  /* ── Inline micro copy buttons (injected by React) ── */
+  .copy-micro {
+    position: absolute;
+    top: 8px; right: 8px;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-smoke, #6A665E);
+    background: rgba(15,15,15,0.85);
+    border: 1px solid var(--color-shadow, #3D3A35);
+    padding: 3px 9px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 120ms, color 120ms, border-color 120ms;
+    z-index: 20;
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
+  }
+  .copy-micro.is-light {
+    background: rgba(250,248,242,0.88);
+    color: #6B5C4E;
+    border-color: #D6C9B8;
+  }
+  *:hover > .copy-micro { opacity: 1; }
+  .copy-micro:hover { color: var(--color-tungsten, #C9A96E); border-color: var(--color-tungsten, #C9A96E); }
+  .copy-micro.is-copied { opacity: 1; color: var(--color-tungsten, #C9A96E); border-color: var(--color-tungsten, #C9A96E); }
+
+  /* ── Copy button ── */
+  .cal-copy-btn {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.44rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-smoke);
+    background: none;
+    border: 1px solid var(--color-shadow);
+    padding: 5px 14px;
+    cursor: pointer;
+    border-radius: 1px;
+    transition: color 120ms, border-color 120ms;
+    flex-shrink: 0;
+  }
+  .cal-copy-btn:hover {
+    color: var(--color-tungsten);
+    border-color: var(--color-tungsten);
+  }
+  .cal-copy-btn.is-copied {
+    color: var(--color-tungsten);
+    border-color: var(--color-tungsten);
+  }
+  .cal-copy-btn:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+</style>
+
+<script is:inline>
+(function () {
+
+  /* ── Micro helpers ── */
+  function flash(btn, msg) {
+    var orig = btn.dataset.orig || (btn.dataset.orig = btn.textContent);
+    btn.textContent = msg;
+    btn.classList.add('is-copied');
+    btn.disabled = true;
+    setTimeout(function () {
+      btn.textContent = orig;
+      btn.classList.remove('is-copied');
+      btn.disabled = false;
+    }, 2400);
+  }
+
+  function xesc(s) {
+    return String(s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function col(v) {
+    return (!v || v === 'rgba(0, 0, 0, 0)' || v === 'transparent') ? '' : v;
+  }
+
+  /* Fetch a same-origin image → base64 data URL */
+  async function imgToData(src) {
+    try {
+      const b = await (await fetch(src)).blob();
+      return await new Promise(function (res) {
+        var fr = new FileReader();
+        fr.onload = function () { res(fr.result); };
+        fr.readAsDataURL(b);
+      });
+    } catch (_) { return null; }
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     buildSVG  —  DOM element → native SVG string
+     Same approach as /contents buildSVG but extended:
+     • <img>  →  <image href="data:…"> with clip for circles
+     • borders rendered as <line>/<rect stroke>
+     • text extracted from direct text-nodes only
+  ───────────────────────────────────────────────────────── */
+  async function buildSVG(root) {
+
+    /* 1 — Pre-fetch all images as data URLs */
+    var imgEls   = Array.from(root.querySelectorAll('img'));
+    var imgDatas = await Promise.all(imgEls.map(function (i) { return imgToData(i.src); }));
+    var imgMap   = new Map();
+    imgEls.forEach(function (img, i) { if (imgDatas[i]) imgMap.set(img, imgDatas[i]); });
+
+    /* 2 — Measure root */
+    var base = root.getBoundingClientRect();
+    var W    = base.width;
+    var H    = root.scrollHeight;   /* full content height, not clipped */
+    var ox   = base.left;
+    var oy   = base.top;
+
+    var defs  = [];
+    var parts = [];
+
+    /* Root fill */
+    var rootBg = col(window.getComputedStyle(root).backgroundColor);
+    if (rootBg) parts.push('<rect width="' + W + '" height="' + H + '" fill="' + rootBg + '"/>');
+
+    /* 3 — Walk the tree */
+    function walk(node) {
+      if (!node || node.nodeType !== 1) return;
+
+      var tag = node.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE') return;
+      if (node.classList && node.classList.contains('cal-copy-btn')) return;
+
+      var cs = window.getComputedStyle(node);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return;
+
+      var r = node.getBoundingClientRect();
+
+      /* Astro sets display:contents on <astro-island> wrappers → zero bounding rect.
+         Recurse through transparent containers so we reach the actual React output. */
+      if (r.width < 0.5 || r.height < 0.5) {
+        for (var ci = 0; ci < node.children.length; ci++) walk(node.children[ci]);
+        return;
+      }
+
+      var x = +(r.left - ox).toFixed(2);
+      var y = +(r.top  - oy).toFixed(2);
+      var w = +r.width.toFixed(2);
+      var h = +r.height.toFixed(2);
+
+      /* ── <img> → <image> ── */
+      if (tag === 'IMG') {
+        var src = imgMap.get(node);
+        if (!src) return;
+        /* detect circular clip from parent border-radius */
+        var pcs = node.parentElement ? window.getComputedStyle(node.parentElement) : null;
+        var br  = pcs ? Math.max(
+          parseFloat(pcs.borderTopLeftRadius)     || 0,
+          parseFloat(pcs.borderTopRightRadius)    || 0,
+          parseFloat(pcs.borderBottomLeftRadius)  || 0,
+          parseFloat(pcs.borderBottomRightRadius) || 0
+        ) : 0;
+        if (br >= Math.min(w, h) * 0.45) {
+          var cid = 'ci' + (Math.random() * 1e7 | 0);
+          var cx  = (x + w / 2).toFixed(2);
+          var cy  = (y + h / 2).toFixed(2);
+          var cr  = (Math.min(w, h) / 2).toFixed(2);
+          defs.push('<clipPath id="' + cid + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + cr + '"/></clipPath>');
+          parts.push('<image x="' + x + '" y="' + y + '" width="' + w + '" height="' + h
+            + '" href="' + src + '" preserveAspectRatio="xMidYMid slice"'
+            + ' clip-path="url(#' + cid + ')"/>');
+        } else {
+          parts.push('<image x="' + x + '" y="' + y + '" width="' + w + '" height="' + h
+            + '" href="' + src + '" preserveAspectRatio="xMidYMid slice"/>');
+        }
+        return; /* don't recurse into img */
+      }
+
+      /* ── Background fill ── */
+      var bg = col(cs.backgroundColor);
+      if (bg) {
+        var rx = Math.max(
+          parseFloat(cs.borderTopLeftRadius)    || 0,
+          parseFloat(cs.borderTopRightRadius)   || 0,
+          parseFloat(cs.borderBottomLeftRadius) || 0,
+          parseFloat(cs.borderBottomRightRadius)|| 0
+        );
+        parts.push('<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h
+          + '" fill="' + bg + '"' + (rx > 0 ? ' rx="' + rx.toFixed(1) + '"' : '') + '/>');
+      }
+
+      /* ── Borders (top / left / right / bottom) ── */
+      var sides = [
+        { w: parseFloat(cs.borderTopWidth)||0,    c: cs.borderTopColor,    x1:x,   y1:y,   x2:x+w, y2:y   },
+        { w: parseFloat(cs.borderBottomWidth)||0, c: cs.borderBottomColor, x1:x,   y1:y+h, x2:x+w, y2:y+h },
+        { w: parseFloat(cs.borderLeftWidth)||0,   c: cs.borderLeftColor,   x1:x,   y1:y,   x2:x,   y2:y+h },
+        { w: parseFloat(cs.borderRightWidth)||0,  c: cs.borderRightColor,  x1:x+w, y1:y,   x2:x+w, y2:y+h },
+      ];
+      sides.forEach(function (s) {
+        var bc = col(s.c);
+        if (s.w > 0 && bc) {
+          var dash = cs.borderTopStyle === 'dashed' ? ' stroke-dasharray="8 4"'
+                   : cs.borderTopStyle === 'dotted' ? ' stroke-dasharray="2 6"' : '';
+          parts.push('<line x1="' + s.x1.toFixed(2) + '" y1="' + s.y1.toFixed(2)
+            + '" x2="' + s.x2.toFixed(2) + '" y2="' + s.y2.toFixed(2)
+            + '" stroke="' + bc + '" stroke-width="' + s.w + '"' + dash + '/>');
+        }
+      });
+
+      /* ── Direct text nodes → <text> ── */
+      var txt = '';
+      for (var k = 0; k < node.childNodes.length; k++) {
+        if (node.childNodes[k].nodeType === 3) txt += node.childNodes[k].textContent;
+      }
+      txt = txt.trim();
+      if (txt) {
+        var fs = parseFloat(cs.fontSize) || 12;
+        var ff = cs.fontFamily.split(',')[0].replace(/['"]/g, '').trim();
+        var fw = cs.fontWeight;
+        var fi = cs.fontStyle === 'italic' ? ' font-style="italic"' : '';
+        var tc = cs.color || '#EDEAE2';
+        var ls = parseFloat(cs.letterSpacing) || 0;
+        var tt = cs.textTransform;
+        var ta = cs.textAlign;
+        var pl = parseFloat(cs.paddingLeft) || 0;
+        if (tt === 'uppercase') txt = txt.toUpperCase();
+        else if (tt === 'lowercase') txt = txt.toLowerCase();
+        var ty = (y + h / 2 + fs * 0.36).toFixed(2);
+        var tx = (ta === 'center' ? x + w / 2 : x + pl).toFixed(2);
+        var anchor = ta === 'center' ? ' text-anchor="middle"' : '';
+        parts.push('<text x="' + tx + '" y="' + ty
+          + '" font-family="' + xesc(ff) + '" font-size="' + fs
+          + '" font-weight="' + fw + '"' + fi + anchor
+          + ' fill="' + tc + '" letter-spacing="' + ls + '">'
+          + xesc(txt) + '</text>');
+      }
+
+      /* ── Recurse ── */
+      for (var i = 0; i < node.children.length; i++) walk(node.children[i]);
+    }
+
+    for (var i = 0; i < root.children.length; i++) walk(root.children[i]);
+
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '
+      + W.toFixed(1) + ' ' + H.toFixed(1) + '">'
+      + (defs.length ? '<defs>' + defs.join('') + '</defs>' : '')
+      + parts.join('')
+      + '</svg>';
+  }
+
+  /* ── Copy a proposal as SVG ── */
+  async function copyAsSVG(el, btn) {
+    flash(btn, '…');
+    try {
+      var svg = await buildSVG(el);
+      try {
+        await navigator.clipboard.writeText(svg);
+        flash(btn, 'Copied!');
+      } catch (clipErr) {
+        /* Clipboard can fail on oversized SVGs (embedded images). Fallback to download. */
+        console.warn('Clipboard failed, downloading instead:', clipErr);
+        var blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+        var url  = URL.createObjectURL(blob);
+        var a    = document.createElement('a');
+        var name = (el.closest('.calpage-section').querySelector('.calpage-meta__name').textContent || 'propuesta')
+                   .toLowerCase().replace(/\s+/g, '-');
+        a.href = url;
+        a.download = name + '.svg';
+        a.click();
+        URL.revokeObjectURL(url);
+        flash(btn, 'Saved ↓');
+      }
+    } catch (e) {
+      flash(btn, 'Error');
+      console.error('cal-copy-svg error:', e);
+    }
+  }
+
+  /* ── Expose globally for React component copy buttons ── */
+  window._ldgCalCopy = copyAsSVG;
+
+  /* ── Wire up section meta-bar buttons ── */
+  document.querySelectorAll('.cal-copy-btn[data-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.dataset.target);
+      if (target) copyAsSVG(target, btn);
+    });
+  });
+
+}());
+</script>

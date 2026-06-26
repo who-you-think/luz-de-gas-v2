@@ -53,6 +53,7 @@
   --font-display:  "Playfair Display", Georgia, serif;
   --font-body:     "Playfair Display", Georgia, serif;
   --font-mono:     "JetBrains Mono", "Courier New", monospace;
+  --font-sans:     "Inter", system-ui, sans-serif;
   --font-tempting: "Tempting", "Playfair Display", Georgia, serif;
   --font-notype:   "NoType", "Playfair Display", Georgia, serif;
 
@@ -103,7 +104,12 @@
     -moz-osx-font-smoothing: grayscale;
     scrollbar-width: thin;
     scrollbar-color: var(--color-shadow) var(--color-void);
+    /* reserve the scrollbar space always, so locking it (overflow:hidden when a
+       modal is open) doesn't shift the page or the centred dialog */
+    scrollbar-gutter: stable;
   }
+  /* page scroll locked while the event modal is open (only the modal scrolls) */
+  html.ev-modal-open { overflow: hidden; }
 
   body {
     background-color: var(--color-void);
@@ -289,15 +295,15 @@
     background: var(--color-tungsten);
     --bite: 7px;
     -webkit-mask:
-      radial-gradient(circle var(--bite) at 0 0,       #0000 calc(var(--bite) - .5px), #000 var(--bite)) 0 0 / 51% 51% no-repeat,
-      radial-gradient(circle var(--bite) at 100% 0,    #0000 calc(var(--bite) - .5px), #000 var(--bite)) 100% 0 / 51% 51% no-repeat,
-      radial-gradient(circle var(--bite) at 0 100%,    #0000 calc(var(--bite) - .5px), #000 var(--bite)) 0 100% / 51% 51% no-repeat,
-      radial-gradient(circle var(--bite) at 100% 100%, #0000 calc(var(--bite) - .5px), #000 var(--bite)) 100% 100% / 51% 51% no-repeat;
+      radial-gradient(circle var(--bite) at 0 0,       #0000 calc(var(--bite) - .5px), #000 var(--bite)) 0 0 / 75% 75% no-repeat,
+      radial-gradient(circle var(--bite) at 100% 0,    #0000 calc(var(--bite) - .5px), #000 var(--bite)) 100% 0 / 75% 75% no-repeat,
+      radial-gradient(circle var(--bite) at 0 100%,    #0000 calc(var(--bite) - .5px), #000 var(--bite)) 0 100% / 75% 75% no-repeat,
+      radial-gradient(circle var(--bite) at 100% 100%, #0000 calc(var(--bite) - .5px), #000 var(--bite)) 100% 100% / 75% 75% no-repeat;
     mask:
-      radial-gradient(circle var(--bite) at 0 0,       #0000 calc(var(--bite) - .5px), #000 var(--bite)) 0 0 / 51% 51% no-repeat,
-      radial-gradient(circle var(--bite) at 100% 0,    #0000 calc(var(--bite) - .5px), #000 var(--bite)) 100% 0 / 51% 51% no-repeat,
-      radial-gradient(circle var(--bite) at 0 100%,    #0000 calc(var(--bite) - .5px), #000 var(--bite)) 0 100% / 51% 51% no-repeat,
-      radial-gradient(circle var(--bite) at 100% 100%, #0000 calc(var(--bite) - .5px), #000 var(--bite)) 100% 100% / 51% 51% no-repeat;
+      radial-gradient(circle var(--bite) at 0 0,       #0000 calc(var(--bite) - .5px), #000 var(--bite)) 0 0 / 75% 75% no-repeat,
+      radial-gradient(circle var(--bite) at 100% 0,    #0000 calc(var(--bite) - .5px), #000 var(--bite)) 100% 0 / 75% 75% no-repeat,
+      radial-gradient(circle var(--bite) at 0 100%,    #0000 calc(var(--bite) - .5px), #000 var(--bite)) 0 100% / 75% 75% no-repeat,
+      radial-gradient(circle var(--bite) at 100% 100%, #0000 calc(var(--bite) - .5px), #000 var(--bite)) 100% 100% / 75% 75% no-repeat;
     transition: background-color var(--dur-instant) var(--ease-hover);
   }
 
@@ -827,3 +833,4 @@
   [data-reveal][data-delay="3"] { transition-delay: 240ms; }
   [data-reveal][data-delay="4"] { transition-delay: 320ms; }
 }
+
