@@ -48,6 +48,73 @@ const events = [
   },
 ];
 
+const proximosEvents = [
+  {
+    slug: 'tardet',
+    day: 'HOY',
+    title: 'Tardet',
+    venue: 'Jardín',
+    time: '21:00',
+    image: '/referencia/mock-event-1.webp',
+  },
+  {
+    slug: 'jazz-night',
+    day: '23 MAY',
+    title: 'Jazz Night',
+    venue: 'Sala B',
+    time: '22:00',
+    image: '/referencia/mock-event-3.webp',
+  },
+  {
+    slug: 'opening-night',
+    day: '01 JUN',
+    title: 'Opening Night',
+    venue: 'Sala Principal',
+    time: '23:00',
+    image: '/referencia/mock-event-4.webp',
+  },
+  {
+    slug: 'concert-miki-hug',
+    day: 'VIERNES',
+    title: 'Concert Miki Hug',
+    venue: 'Sala Principal',
+    time: '00:00h a 06:00h',
+    image: '/referencia/mock-event-2.webp',
+  },
+  {
+    slug: 'tardet-2',
+    day: 'SÁBADO',
+    title: 'Tardet',
+    venue: 'Jardín',
+    time: '21:00',
+    image: '/referencia/mock-event-1.webp',
+  },
+  {
+    slug: 'jazz-night-2',
+    day: '30 MAY',
+    title: 'Jazz Night',
+    venue: 'Sala B',
+    time: '22:00',
+    image: '/referencia/mock-event-3.webp',
+  },
+  {
+    slug: 'opening-night-2',
+    day: '08 JUN',
+    title: 'Opening Night',
+    venue: 'Sala Principal',
+    time: '23:00',
+    image: '/referencia/mock-event-4.webp',
+  },
+  {
+    slug: 'concert-miki-hug-2',
+    day: 'VIERNES',
+    title: 'Concert Miki Hug',
+    venue: 'Sala Principal',
+    time: '00:00h a 06:00h',
+    image: '/referencia/mock-event-2.webp',
+  },
+];
+
 // ── Modal content for the first card (MIMUS) ──
 const mimusModal = {
   title: 'MIMUS',
@@ -105,6 +172,9 @@ const venues = [
     <link rel="preload" as="image" href="/hero/angel-left.png" />
     <link rel="preload" as="image" href="/hero/angel-right.png" />
   </Fragment>
+  <style>
+    footer { display: none !important; }
+  </style>
 
   <!-- ═══════════════════════════════════════════════════════
        HERO — portado de v1 HeroScene
@@ -194,6 +264,57 @@ const venues = [
   </section>
 
   <!-- ═══════════════════════════════════════════════════════
+       UPCOMING EVENTS — Secondary Grid
+       ═══════════════════════════════════════════════════════ -->
+  <section class="layout-section" style="background: var(--color-velvet); padding-top: clamp(20px, 4vw, 60px);">
+    <div class="layout-container">
+      <!-- Section heading: Próximos / EVENTOS -->
+      <div class="events-heading" data-reveal>
+        <div class="events-heading__inner">
+          <span class="events-heading__script">Próximos</span>
+          <span class="events-heading__caps">EVENTOS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Events slider — horizontal scrolling (full bleed) -->
+    <div class="events-slider-wrap">
+      <div class="events-slider events-slider--full" id="proximos-slider">
+        {proximosEvents.map((event, i) => {
+          const shape = ['perf', 'arch', 'cut', 'double'][i % 4];
+          return (
+            <article class={`card-event card-event--${shape}`} data-reveal data-delay={String(Math.min(i + 1, 4))}>
+              <a href={`/es/agenda/${event.slug}/`} class="card-event__link">
+                <img
+                  class="card-event__img"
+                  src={event.image}
+                  alt={event.title}
+                  loading="lazy"
+                  width="400"
+                  height="600"
+                />
+                <div class="card-event__center">
+                  <h2 class="card-event__title card-event__title--sans">{event.title}</h2>
+                </div>
+                <div class="card-event__foot">
+                  <span>{event.day}</span>
+                  <span>{event.time}</span>
+                </div>
+              </a>
+            </article>
+          );
+        })}
+      </div>
+      <button class="slider-arrow slider-arrow--prev" aria-label="Previous events">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="slider-arrow slider-arrow--next" aria-label="Next events">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
        EVENT MODAL (MIMUS) — opens from the first card
        ═══════════════════════════════════════════════════════ -->
   <dialog class="ev-modal" id="ev-modal-mimus" aria-label={mimusModal.title} data-lenis-prevent>
@@ -247,6 +368,7 @@ const venues = [
   <!-- ═══════════════════════════════════════════════════════
        EDITORIAL BAND — "The Experience" (SIC: mission statement)
        ═══════════════════════════════════════════════════════ -->
+  <div style="display: none;">
   <section class="layout-section editorial-band">
     <div class="layout-narrow">
       <div class="section-label" data-reveal>
@@ -374,6 +496,7 @@ const venues = [
       </form>
     </div>
   </section>
+  </div>
 
   <script is:inline>
 (function () {
@@ -949,6 +1072,87 @@ const venues = [
     .events-grid { grid-template-columns: 1fr; }
   }
 
+  .events-slider--full {
+    --gap: clamp(24px, 2.6vw, 44px);
+    --card-w: clamp(240px, 22vw, 300px);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--card-w);
+    gap: var(--gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 24px;
+    width: 100vw;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    padding-left: max(var(--side-pad), calc((100vw - var(--container-max)) / 2 + var(--side-pad)));
+    padding-right: max(var(--side-pad), calc((100vw - var(--container-max)) / 2 + var(--side-pad)));
+  }
+  .events-slider--full::-webkit-scrollbar {
+    display: none;
+  }
+  .events-slider--full > .card-event {
+    scroll-snap-align: start;
+    scroll-margin-left: max(var(--side-pad), calc((100vw - var(--container-max)) / 2 + var(--side-pad)));
+  }
+
+  /* ─── Slider Arrows ─── */
+  .events-slider-wrap {
+    position: relative;
+    width: 100vw;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+  .events-slider-wrap .events-slider--full {
+    width: 100%;
+    margin-left: 0;
+    transform: none;
+  }
+  .slider-arrow {
+    position: absolute;
+    top: calc(50% - 12px);
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    background: rgba(15, 15, 15, 0.68);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(237, 234, 226, 0.18);
+    color: var(--color-ghost);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--dur-swift) var(--ease-hover);
+    z-index: 10;
+  }
+  .slider-arrow:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  .slider-arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+  .slider-arrow--prev {
+    left: max(16px, calc((100vw - var(--container-max)) / 2 - 24px));
+  }
+  .slider-arrow--next {
+    right: max(16px, calc((100vw - var(--container-max)) / 2 - 24px));
+  }
+  @media (hover: none) {
+    .slider-arrow {
+      display: none; /* Hide arrows on touch devices where swiping is natural */
+    }
+  }
+  @media (max-width: 1024px) {
+    .events-slider { grid-auto-columns: calc(50% - (var(--gap) / 2)); }
+  }
+  @media (max-width: 600px) {
+    .events-slider { grid-auto-columns: 85%; }
+  }
+
   /* ─── Event cards — outline frames (4 shapes) ─── */
   .card-event {
     --ivory: #CEC9C9;
@@ -1006,6 +1210,16 @@ const venues = [
     text-transform: uppercase;
     color: var(--ivory);
     margin: 0;
+  }
+  .card-event__title--sans {
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    max-width: 9ch;
+    margin: 0 auto;
   }
   .card-event__foot {
     display: flex;
@@ -1733,4 +1947,26 @@ const venues = [
   }
 </style>
 
-
+<script>
+  // Slider Arrows Logic
+  document.addEventListener('DOMContentLoaded', () => {
+    const slider = document.getElementById('proximos-slider');
+    const prevBtn = document.querySelector('.slider-arrow--prev');
+    const nextBtn = document.querySelector('.slider-arrow--next');
+    
+    if (slider && prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', () => {
+        const card = slider.querySelector('.card-event');
+        if (!card) return;
+        const scrollAmount = card.offsetWidth + 24; // card + gap approx
+        slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+      });
+      nextBtn.addEventListener('click', () => {
+        const card = slider.querySelector('.card-event');
+        if (!card) return;
+        const scrollAmount = card.offsetWidth + 24;
+        slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      });
+    }
+  });
+</script>

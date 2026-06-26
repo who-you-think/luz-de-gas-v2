@@ -19,6 +19,19 @@ export default defineConfig({
       prefixDefaultLocale: true,
     },
   },
+  redirects: {
+    '/es/about': '/es',
+    '/ca/about': '/ca',
+    '/en/about': '/en',
+    '/es/agenda': '/es',
+    '/es/venues': '/es',
+    '/es/heritage': '/es',
+    '/contents': '/es',
+    '/contents-about': '/es',
+    '/contents-calendario': '/es',
+    '/contents-icons': '/es',
+    '/new': '/es'
+  },
   image: {
     remotePatterns: [{ protocol: 'https' }],
   },
